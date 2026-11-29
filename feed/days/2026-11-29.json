@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-29",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-11-29T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-11-29-midnight-01",
+          "type": "video",
+          "title": "What If Life Has No Destination? | Why Purpose Is a Dance",
+          "summary": "Mormon News Roundup features a short video exploring whether life has a destination and why purpose can be viewed as a dance.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/Hf7tzOLfKFw",
+          "publishedAt": "2026-11-29T05:00:00.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/Hf7tzOLfKFw/hqdefault.jpg"
+        },
+        {
+          "id": "2026-11-29-midnight-02",
+          "type": "article",
+          "title": "College Football Rankings: Alabama, UCLA Tumble As Ohio State, BYU Rise After Week 13",
+          "summary": "FOX Sports reports that BYU rose in the college football rankings following week 13.",
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/college-football/college-football-rankings-alabama-ohio-state-byu-usc-ucla",
+          "publishedAt": "2026-11-29T08:13:18.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/11/1294/728/top25.jpg?ve=1&tl=1"
+        },
+        {
+          "id": "2026-11-29-midnight-03",
+          "type": "article",
+          "title": "What BYU Needs to Secure a Home First Round Playoff Game",
+          "summary": "Sports Illustrated reports saturday couldn't have gone much better for the BYU football program.",
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/college/byu/football/what-byu-needs-to-secure-a-home-first-round-playoff-game",
+          "publishedAt": "2026-11-29T06:03:04.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_98,w_2823,h_1587/c_fill,w_1440,ar_1440:810,f_auto,q_auto,g_auto/images/voltaxMediaLibrary/mmsport/cougs_daily/01m8jv4k0ynnvjs4dsj4.jpg"
+        }
+      ]
+    }
+  ]
+}

@@ -9,17 +9,17 @@
         {
           "id": "2026-11-28-midnight-01",
           "type": "video",
-          "title": "Joseph Smith Claimed He Outdid Jesus Christ — His UNREAL Arrogance",
-          "summary": "Mormon News Roundup details how Joseph Smith made a public claim regarding his leadership and compared himself to Jesus Christ before his death in June 1844.",
+          "title": "The Solomon Spalding Theory: Who Really Wrote the Book of Mormon? | Mormon News Roundup",
+          "summary": "Mormon News Roundup presents an episode examining the authorship mystery of the Book of Mormon and the Solomon Spalding theory.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/t6qFGXKKrKU",
-          "publishedAt": "2026-11-28T05:00:39.000Z",
+          "url": "https://www.youtube.com/watch?v=-fUc583Yv6I",
+          "thumbnailUrl": "https://i2.ytimg.com/vi/-fUc583Yv6I/hqdefault.jpg",
+          "publishedAt": "2026-11-29T02:30:08.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i1.ytimg.com/vi/t6qFGXKKrKU/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-11-28-midnight-02",
@@ -74,6 +74,42 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://ogden_images.s3.amazonaws.com/www.heraldextra.com/images/2026/11/25161103/BYU-Photo-2.jpeg"
+        },
+        {
+          "id": "2026-11-28-noon-03",
+          "type": "article",
+          "title": "Judge signals skepticism at hearing in church trademark suit against Mormon Stories",
+          "summary": "The Mormon Newscast reports that U.S. District Judge Robert Shelby heard arguments on a motion to dismiss the Church's trademark lawsuit over the Mormon Stories podcast.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/dehlin-mormon-stories-trademark-hearing-2026/",
+          "publishedAt": "2026-11-28T22:48:46.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/fallback/article.jpg"
+        },
+        {
+          "id": "2026-11-28-noon-04",
+          "type": "article",
+          "title": "The Church of Jesus Christ of Latter-day Saints hold \"Light the World\" event - WHIZ - Fox 5 / Marquee Broadcasting",
+          "summary": "WHIZ reports zANESVILLE, Ohio – The Church of Jesus Christ of Latter-day Saints in Zanesville held their third annual Light the World event on Friday.",
+          "source": "WHIZ",
+          "url": "https://www.whiznews.com/the-church-of-jesus-christ-of-latter-day-saints-hold-light-the-world-event/",
+          "publishedAt": "2026-11-29T03:01:41.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://wpcdn.us-midwest-1.vip.tn-cloud.net/www.whiznews.com/content/uploads/2026/11/o/s/screenshot-2026-11-28-215418.png?etag=%226b0b93f3-f8078%22"
+        },
+        {
+          "id": "2026-11-28-noon-05",
+          "type": "article",
+          "title": "Watch Cincinnati vs BYU Live Today: Streaming, TV Channel & Start Time - Nov 28, 2026 | CFB Week 13",
+          "summary": "Watch Cincinnati vs BYU highlights from CFB Week 13 on FOX One.",
+          "source": "FOX One",
+          "url": "https://www.fox.com/sports/football/college-football/watch-cincinnati-bearcats-vs-byu-cougars-nov-28-2026",
+          "publishedAt": "2026-11-29T00:04:57.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://images.api.fox.com/dtc/pmt/assets/cfb_2026_11_28_cin_vs_byu_series_detail_1200x630_1795028406910.jpg"
         }
       ]
     }
