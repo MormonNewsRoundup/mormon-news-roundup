@@ -46,6 +46,72 @@
           "thumbnailUrl": "https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_98,w_2823,h_1587/c_fill,w_1440,ar_1440:810,f_auto,q_auto,g_auto/images/voltaxMediaLibrary/mmsport/cougs_daily/01m8jv4k0ynnvjs4dsj4.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-11-29T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-11-29-noon-01",
+          "type": "video",
+          "title": "Mormonism’s Dirty Secret: What Survivors Are Telling Us!",
+          "summary": "Mormon Discussion Inc. reports what happens after someone tells their bishop they’ve been abused?",
+          "source": "Mormon Discussion Inc.",
+          "url": "https://www.youtube.com/watch?v=AsXhyaI8V4o",
+          "publishedAt": "2026-11-29T16:00:09.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/AsXhyaI8V4o/hqdefault.jpg"
+        },
+        {
+          "id": "2026-11-29-noon-02",
+          "type": "video",
+          "title": "Has the LDS Church Actually Been a Peacemaker?",
+          "summary": "Mormonish Podcast reports bill Reel, Rebecca Bibliotheca and Radio Free Mormon discuss a Christmas message calling for LDS members to be peacemakers.",
+          "source": "Mormonish Podcast",
+          "url": "https://www.youtube.com/watch?v=PV5RVKdVyNk",
+          "publishedAt": "2026-11-29T17:38:01.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/PV5RVKdVyNk/hqdefault.jpg"
+        },
+        {
+          "id": "2026-11-29-noon-03",
+          "type": "article",
+          "title": "BYU moves up in the AP poll. Is a playoff spot secure?",
+          "summary": "The Salt Lake Tribune reports that BYU climbed two spots to No. 9 in the AP Top 25 after beating Cincinnati 42-10.",
+          "source": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/sports/byu-cougars/2026/11/29/where-did-utah-byu-land-latest-ap/",
+          "publishedAt": "2026-11-29T19:13:43.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.sltrib.com/resizer/v2/RRQB3GMJSFCXJI66MXNFKJ6H34.jpg?auth=1d29bd3f34788e6d6bfd094d316ed2cf9ddec1efd1fc84b2bf358425e178461f&width=1200&height=630&quality=88&smart=true"
+        },
+        {
+          "id": "2026-11-29-noon-04",
+          "type": "article",
+          "title": "Video: THE BOOK OF MORMON Performs 'Tomorrow Is A Latter Day' At Macy's Thanksgiving Parade",
+          "summary": "BroadwayWorld reports cast members from THE BOOK OF MORMON performed in the All-Star Broadway Thanksgiving Day Celebration medley, a 10-minute performance with eight other….",
+          "source": "BroadwayWorld",
+          "url": "https://www.broadwayworld.com/article/Video-THE-BOOK-OF-MORMON-Performs-Tomorrow-Is-A-Latter-Day-At-Macys-Thanksgiving-Parade-20261129",
+          "publishedAt": "2026-11-29T15:01:06.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://cloudimages2.broadwayworld.com/columnpiccloud/Video-THE-BOOK-OF-MORMON-at-Macy-s-100th-Thanksgiving-Day-Parade-1795964067.jpg?format=jpeg&quality=80&width=1200"
+        },
+        {
+          "id": "2026-11-29-noon-05",
+          "type": "article",
+          "title": "Mormon News",
+          "summary": "Wheat & Tares writes in a post that there is a plethora of places to get up-to-date news about Mormons found on the internet.",
+          "source": "Wheat & Tares",
+          "url": "https://wheatandtares.org/2026/11/29/mormon-news/",
+          "publishedAt": "2026-11-29T12:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://wheatandtares.org/wp-content/uploads/2026/11/mormon-news-temple-edition.png"
+        }
+      ]
     }
   ]
 }
