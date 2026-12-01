@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-01",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-01T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-01-midnight-01",
+          "type": "video",
+          "title": "When Faith Replaces Morality: 3 Dark Chapters of Early Mormon History",
+          "summary": "Mormon News Roundup examines three controversial chapters of early Mormon history where religious doctrines and claims of divine authority intersected with violence, racial exclusion, and coercive practices.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/NpXnsluLz6Y",
+          "publishedAt": "2026-12-01T17:00:21.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/NpXnsluLz6Y/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-01-midnight-02",
+          "type": "video",
+          "title": "Mormon Apologist Tells Me to Come Back to Church | 12.1.26",
+          "summary": "Generally Unquotable reports apparently, I need to get rebaptized before I can advocate for children in the Mormon Church!",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=KCxH7O-EtXE",
+          "publishedAt": "2026-12-01T16:00:19.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/KCxH7O-EtXE/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-01-midnight-03",
+          "type": "article",
+          "title": "LDS church launches Light of the World Giving Machines",
+          "summary": "Yahoo reports that the LDS church has launched Light of the World Giving Machines.",
+          "source": "Yahoo",
+          "url": "https://www.yahoo.com/news/videos/lds-church-launches-light-world-183853733.html",
+          "publishedAt": "2026-12-01T18:38:53.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://s.yimg.com/lo/mysterio/api/9b118a301c32630cbee00d1d494200199303d522a37bdb1e7a39660a9de72920/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fkpnx_tegna_videos_436%2Ffb99cda8c45d6d293b86961447c18bcc.jpg"
+        },
+        {
+          "id": "2026-12-01-midnight-04",
+          "type": "article",
+          "title": "Researchers say Latter-day Saint women report high flourishing in U.S. study",
+          "summary": "The Mormon Newscast reports three researchers writing in The Salt Lake Tribune say results from the Global Flourishing Study show Latter-day Saint women reported the highest average flourishing among U.S. women surveyed.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/lds-women-global-flourishing-study-commentary/",
+          "publishedAt": "2026-12-01T16:48:46.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/fallback/article.jpg"
+        },
+        {
+          "id": "2026-12-01-midnight-05",
+          "type": "article",
+          "title": "What Thanksgiving looked like for 1,400 missionaries at the Provo MTC",
+          "summary": "LDS Living reports more than 1,400 missionaries of The Church of Jesus Christ of Latter-day Saints at the Provo Missionary Training Center spent Thanksgiving Day serving others.",
+          "source": "LDS Living",
+          "url": "https://www.ldsliving.com/what-thanksgiving-looked-like-for-1-400-missionaries-at-the-provo-mtc/s/13524",
+          "publishedAt": "2026-12-01T18:10:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://cdn.ldsliving.com/dims4/default/931ae66/2147483647/strip/true/crop/1600x840+0+113/resize/1200x630!/quality/90/?url=http%3A%2F%2Flds-living-brightspot-us-east-2.s3.us-east-2.amazonaws.com%2F0b%2Fa6%2F10f5815c4e9eb3d6baf0076e11e6%2Fyour-paragraph-text-15.png"
+        },
+        {
+          "id": "2026-12-01-midnight-06",
+          "type": "article",
+          "title": "Advent Week 1: Hospitality",
+          "summary": "By Common Consent writes in a post that advent—basically, the liturgical month preceding Christmas—started on Sunday.",
+          "source": "By Common Consent",
+          "url": "https://bycommonconsent.com/2026/12/01/advent-week-1-hospitality/",
+          "publishedAt": "2026-12-01T16:19:13.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/max-beck-c72eCrOstC4-unsplash.jpg"
+        },
+        {
+          "id": "2026-12-01-midnight-07",
+          "type": "article",
+          "title": "Nic Rouleau Reports for Mission Duty in Broadway’s The Book of Mormon Tonight",
+          "summary": "Record-setting The Book of Mormon star Nic Rouleau rejoins the Broadway company as Elder Price on December 1.",
+          "source": "Broadway Shows",
+          "url": "https://www.broadway.com/buzz/208040/nic-rouleau-reports-for-mission-duty-in-broadways-the-book-of-mormon-tonight/",
+          "publishedAt": "2026-12-01T15:23:20.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://imaging.broadway.com/images/widescreen-169/w1280/90693-15.jpg"
+        },
+        {
+          "id": "2026-12-01-midnight-08",
+          "type": "video",
+          "title": "Has John Dehlin already done everything the LDS church asked Mormon Stories to do? Why the lawsuit?",
+          "summary": "Mormonish Podcast asks whether John Dehlin has already done everything the LDS church asked Mormon Stories to do and discusses the lawsuit.",
+          "source": "Mormonish Podcast",
+          "url": "https://www.youtube.com/shorts/4ZQgh7jX0Cw",
+          "publishedAt": "2026-12-01T16:43:49.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/4ZQgh7jX0Cw/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-01-midnight-09",
+          "type": "article",
+          "title": "Latter-day Saint creators use humor to respond to criticism and share their faith",
+          "summary": "The Mormon Newscast reports deseret News describes how Latter-day Saint creators use satire and lighthearted memes to answer criticism of their faith and connect with audiences.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/lds-humor-faith-defense/",
+          "publishedAt": "2026-12-01T17:48:45.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/fallback/article.jpg"
+        },
+        {
+          "id": "2026-12-01-midnight-10",
+          "type": "article",
+          "title": "Why more Latter-day Saints are defending their faith with a punchline",
+          "summary": "Deseret News reports a new generation of believers is discovering that laughter can disarm critics and build bridges in ways that solemn arguments may not.",
+          "source": "Deseret News",
+          "url": "https://www.deseret.com/faith/2026/12/01/latter-day-saints-laughing/",
+          "publishedAt": "2026-12-01T11:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.deseret.com/resizer/v2/CA6XVGDFYVECNETZZKEYPZUYQQ.JPG?focal=0%2C0&auth=ec731b791a97e6d3a7c80340a04d8329b359d3ceaddb6d23e2a42054050cf8d1&width=630&height=331"
+        }
+      ]
+    }
+  ]
+}
