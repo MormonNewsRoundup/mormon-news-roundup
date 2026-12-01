@@ -1,6 +1,7 @@
 import * as WebBrowser from 'expo-web-browser';
 import { Linking, Platform, Share } from 'react-native';
 
+import { recordMeaningfulTap } from '@/lib/interstitial';
 import { tell } from '@/lib/notice';
 import type { FeedItem } from '@/lib/types';
 
@@ -44,6 +45,7 @@ export async function shareItem(item: FeedItem): Promise<void> {
 
 /** SFSafariViewController on iPhone, so the original page stays inside the app. */
 export async function openInAppBrowser(url: string): Promise<void> {
+  void recordMeaningfulTap();
   try {
     await WebBrowser.openBrowserAsync(url, {
       presentationStyle: WebBrowser.WebBrowserPresentationStyle.FULL_SCREEN,

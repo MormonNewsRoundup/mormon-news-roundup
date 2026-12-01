@@ -1,5 +1,6 @@
 import { router, type Href } from 'expo-router';
 
+import { recordMeaningfulTap } from '@/lib/interstitial';
 import type { FeedItem } from '@/lib/types';
 import { getDay, getIndex } from '@/lib/feed';
 
@@ -15,6 +16,7 @@ export function rememberedStory(id: string): FeedItem | null {
 
 export function openStory(item: FeedItem): void {
   rememberStory(item);
+  void recordMeaningfulTap();
   router.push(`/story/${item.id}` as Href);
 }
 

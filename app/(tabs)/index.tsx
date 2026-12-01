@@ -19,6 +19,7 @@ import { useTheme } from '@/components/useTheme';
 import { ADS_ENABLED, APP_PITCH, isBundledFeed } from '@/constants/config';
 import { serifFamily } from '@/constants/theme';
 import { maybeNotifyNewEdition } from '@/lib/alerts';
+import { recordMeaningfulTap } from '@/lib/interstitial';
 import { getDay, getIndex, subscribeFeedRefresh } from '@/lib/feed';
 import {
   datesNewestFirst,
@@ -122,6 +123,7 @@ export default function LatestScreen() {
   }, [load]);
 
   const onRefresh = useCallback(async () => {
+    void recordMeaningfulTap();
     setRefreshing(true);
     setError(null);
     try {

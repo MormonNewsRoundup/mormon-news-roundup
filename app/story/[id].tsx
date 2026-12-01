@@ -15,6 +15,7 @@ import { formatPublishedDate } from '@/lib/format';
 import { openInAppBrowser, shareItem } from '@/lib/links';
 import { resolveAudio, youtubeVideoId, type ResolvedAudio } from '@/lib/playback';
 import { extractArticleText } from '@/lib/reader';
+import { maybeShowInterstitial } from '@/lib/interstitial';
 import { maybeRequestReview, recordStoryOpened } from '@/lib/review';
 import { findStory, rememberedStory } from '@/lib/stories';
 import { textMultiplier } from '@/lib/textSize';
@@ -42,7 +43,11 @@ export default function StoryScreen() {
     return events.addListener('beforeRemove', () => {
       if (!sawStory.current) return;
       setTimeout(() => {
-        void maybeRequestReview();
+        void (async () => {
+          const reviewed = await maybeRequestReview();
+          if (reviewed) return;
+          await maybeShowInterstitial(false);
+        })();
       }, 600);
     });
   }, [navigation]);
