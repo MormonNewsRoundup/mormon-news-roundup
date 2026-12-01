@@ -58,6 +58,85 @@
           "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/fallback/article.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-11-30T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-11-30-noon-01",
+          "type": "podcast",
+          "title": "Mormonism’s Dirty Secret: What Survivors Are Telling Us!",
+          "summary": "Mormon Discussions features an interview with abuse survivor and author Suzie Greco regarding what happens after someone reports abuse to their bishop.",
+          "source": "Mormon Discussions",
+          "url": "https://mormondiscussionpodcast.org/2026/11/episode-video-asxhyai8v4o/",
+          "publishedAt": "2026-11-30T16:38:27.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormondiscussionpodcast.org/wp-content/uploads/sites/2/2026/11/c2padefault-1.jpg"
+        },
+        {
+          "id": "2026-11-30-noon-02",
+          "type": "podcast",
+          "title": "The Mormon Plan of Happiness Broke Me - Madi And AJ Johanson Pt. 1 | Ep. 2239",
+          "summary": "We are excited today to bring you a two-part Mormon Stories interview with Madi and AJ Johanson.",
+          "source": "Mormon Stories Podcast",
+          "url": "https://podcasters.spotify.com/pod/show/mormonstories/episodes/The-Mormon-Plan-of-Happiness-Broke-Me---Madi-And-AJ-Johanson-Pt--1--Ep--2239-e3t9o3m",
+          "publishedAt": "2026-11-30T19:26:06.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo400/41473873/41473873-1774439840527-6498221cff4b5.jpg",
+          "audioUrl": "https://traffic.megaphone.fm/APO1288007100.mp3"
+        },
+        {
+          "id": "2026-11-30-noon-03",
+          "type": "video",
+          "title": "Mormon Demon Detection | Mormon News Update 11.30.26",
+          "summary": "Generally Unquotable reports can a secret Mormon handshake help you distinguish an angel from a demon?",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=VyBm966e8_U",
+          "publishedAt": "2026-11-30T16:00:37.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/VyBm966e8_U/hqdefault.jpg"
+        },
+        {
+          "id": "2026-11-30-noon-04",
+          "type": "video",
+          "title": "Biggest Game at Lavell Edwards Stadium EVER?! | Articles of News | Episode 1080",
+          "summary": "The Cultural Hall reports the episode kicks off with the host welcoming Molly “the Ash Ashton” and Verlin for a news-focused discussion.",
+          "source": "The Cultural Hall",
+          "url": "https://www.youtube.com/watch?v=3vUsgvzH16Q",
+          "publishedAt": "2026-11-30T13:00:38.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/3vUsgvzH16Q/hqdefault.jpg"
+        },
+        {
+          "id": "2026-11-30-noon-05",
+          "type": "article",
+          "title": "BYU flips linebacker from Michigan currently on LDS mission",
+          "summary": "Yahoo Sports reports bYU football remains in the College Football Playoff picture, even after avoiding the Kansas upset.",
+          "source": "Yahoo Sports",
+          "url": "https://sports.yahoo.com/college-football/articles/byu-flips-linebacker-michigan-currently-004701817.html",
+          "publishedAt": "2026-12-01T00:47:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://s.yimg.com/lo/mysterio/api/949391c4a690de70dad35fcb6314dba3afd2240246569f4608ffd7e7a68e8bb3/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fclutchpoints_articles_939%2F684eca34c2b5158401e1d0d8bc237569.jpg_up.jpg"
+        },
+        {
+          "id": "2026-11-30-noon-06",
+          "type": "article",
+          "title": "Michigan LB commit Weston Port flips from Michigan to BYU",
+          "summary": "Maize n Brew reports michigan just lost a LB commit to BYU.",
+          "source": "Maize n Brew",
+          "url": "https://www.maizenbrew.com/michigan-football-recruiting/130118/michigan-football-recruiting-weston-port-byu-cougars-kyle-whittingham-kalani-sitake",
+          "publishedAt": "2026-11-30T23:10:31.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://platform.maizenbrew.com/wp-content/uploads/sites/102/2026/11/gettyimages-2301854324.jpg?quality=90&strip=all&crop=0%2C10.678917805176%2C100%2C78.642164389648&w=1200"
+        }
+      ]
     }
   ]
 }
