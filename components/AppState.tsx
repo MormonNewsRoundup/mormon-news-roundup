@@ -1,7 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AppState } from 'react-native';
 
 import { disableAlerts, enableAlerts, ensureAlertsRegistered, readAlertsEnabled } from '@/lib/alerts';
+import { recordAppOpen } from '@/lib/review';
 import { rememberStory } from '@/lib/stories';
 import { parseTextSize, type TextSize } from '@/lib/textSize';
 import type { FeedItem } from '@/lib/types';
@@ -56,6 +58,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [textSize, setTextSizeState] = useState<TextSize>('default');
   const [alertsEnabled, setAlertsEnabledState] = useState(false);
   const savedRef = useRef<SavedRecord[]>([]);
+
+  useEffect(() => {
+    void recordAppOpen();
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void recordAppOpen();
+    });
+    return () => subscription.remove();
+  }, []);
 
   useEffect(() => {
     let cancelled = false;

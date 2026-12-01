@@ -1,5 +1,5 @@
 import Constants from 'expo-constants';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { useAppState } from '@/components/AppState';
 import { BottomAdSlot } from '@/components/BottomAdSlot';
@@ -7,12 +7,13 @@ import { BrandHeader } from '@/components/BrandHeader';
 import { PurchasePanel } from '@/components/PurchasePanel';
 import { ScreenDisclaimer } from '@/components/ScreenDisclaimer';
 import { useTheme } from '@/components/useTheme';
+import { requestReviewForDevelopment } from '@/lib/review';
 import { TEXT_SIZES, type TextSize } from '@/lib/textSize';
 
 export default function SettingsScreen() {
   const theme = useTheme();
   const { alertsEnabled, setAlertsEnabled, textSize, setTextSize } = useAppState();
-  const version = Constants.expoConfig?.version ?? '1.0.3';
+  const version = Constants.expoConfig?.version ?? '1.0.4';
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
@@ -61,6 +62,15 @@ export default function SettingsScreen() {
         <Text style={[styles.note, { color: theme.muted }]}>
           Privacy Policy, App Support, and the Church disclaimer are on the About tab.
         </Text>
+        {__DEV__ && Platform.OS === 'ios' ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Show the store review sheet"
+            onPress={() => void requestReviewForDevelopment()}
+            style={[styles.devButton, { borderColor: theme.border }]}>
+            <Text style={[styles.devButtonText, { color: theme.muted }]}>Show the store review sheet</Text>
+          </Pressable>
+        ) : null}
         <Text style={[styles.version, { color: theme.muted }]}>Version {version}</Text>
         <ScreenDisclaimer />
       </ScrollView>
@@ -94,5 +104,15 @@ const styles = StyleSheet.create({
   sizes: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   size: { borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, minHeight: 44, justifyContent: 'center' },
   note: { fontSize: 14, lineHeight: 20, marginTop: 8 },
+  devButton: {
+    marginTop: 8,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+  },
+  devButtonText: { fontSize: 14, fontWeight: '700' },
   version: { textAlign: 'center', marginTop: 8, fontSize: 13 },
 });

@@ -1,5 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useLocalSearchParams, useNavigation } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -15,18 +15,37 @@ import { formatPublishedDate } from '@/lib/format';
 import { openInAppBrowser, shareItem } from '@/lib/links';
 import { resolveAudio, youtubeVideoId, type ResolvedAudio } from '@/lib/playback';
 import { extractArticleText } from '@/lib/reader';
+import { maybeRequestReview, recordStoryOpened } from '@/lib/review';
 import { findStory, rememberedStory } from '@/lib/stories';
 import { textMultiplier } from '@/lib/textSize';
 import { typeLabel, type FeedItem } from '@/lib/types';
 
 export default function StoryScreen() {
   const theme = useTheme();
+  const navigation = useNavigation();
   const params = useLocalSearchParams<{ id: string }>();
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
   const { saved, isSaved, toggleSaved, textSize } = useAppState();
   const scale = textMultiplier(textSize);
   const [item, setItem] = useState<FeedItem | null>(() => (id ? rememberedStory(id) : null));
   const [missing, setMissing] = useState(false);
+  const sawStory = useRef(false);
+
+  useEffect(() => {
+    if (!item?.id) return;
+    sawStory.current = true;
+    void recordStoryOpened(item.id);
+  }, [item?.id]);
+
+  useEffect(() => {
+    const events = navigation as { addListener: (event: 'beforeRemove', callback: () => void) => () => void };
+    return events.addListener('beforeRemove', () => {
+      if (!sawStory.current) return;
+      setTimeout(() => {
+        void maybeRequestReview();
+      }, 600);
+    });
+  }, [navigation]);
 
   useEffect(() => {
     if (!id || item) return;
