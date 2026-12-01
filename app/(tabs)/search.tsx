@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 
 import { BottomAdSlot } from '@/components/BottomAdSlot';
+import { recordMeaningfulTap } from '@/lib/interstitial';
 import { BrandHeader } from '@/components/BrandHeader';
 import { DateField } from '@/components/DateField';
 import { Icon } from '@/components/Icon';
@@ -73,6 +74,7 @@ export default function SearchScreen() {
   }, [load]);
 
   const onRefresh = useCallback(async () => {
+    void recordMeaningfulTap();
     setRefreshing(true);
     setError(null);
     try {

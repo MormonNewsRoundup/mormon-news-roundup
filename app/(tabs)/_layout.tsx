@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router';
 
 import { Icon } from '@/components/Icon';
 import { useTheme } from '@/components/useTheme';
+import { recordMeaningfulTap } from '@/lib/interstitial';
 
 function tabColor(color: unknown, fallback: string): string {
   return typeof color === 'string' ? color : fallback;
@@ -12,6 +13,11 @@ export default function TabLayout() {
 
   return (
     <Tabs
+      screenListeners={{
+        tabPress: () => {
+          void recordMeaningfulTap();
+        },
+      }}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: theme.tabActive,

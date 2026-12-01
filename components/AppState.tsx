@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AppState } from 'react-native';
 
 import { disableAlerts, enableAlerts, ensureAlertsRegistered, readAlertsEnabled } from '@/lib/alerts';
+import { noteInterstitialBackground, noteInterstitialInstall } from '@/lib/interstitial';
 import { recordAppOpen } from '@/lib/review';
 import { rememberStory } from '@/lib/stories';
 import { parseTextSize, type TextSize } from '@/lib/textSize';
@@ -61,8 +62,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void recordAppOpen();
+    void noteInterstitialInstall();
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') void recordAppOpen();
+      if (state === 'background') void noteInterstitialBackground();
     });
     return () => subscription.remove();
   }, []);

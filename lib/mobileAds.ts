@@ -14,6 +14,12 @@ const FEED_NATIVE_UNIT_ID = 'ca-app-pub-9312708404620157/5656470489';
 /** AdMob bottom banner unit. Release builds only. */
 const BOTTOM_BANNER_UNIT_ID = 'ca-app-pub-9312708404620157/8688818777';
 
+/**
+ * iOS full-screen interstitial. This is a public AdMob unit id, not a secret.
+ * A blank value or the placeholder REPLACE_ME means a release build shows no interstitial.
+ */
+export const ADMOB_INTERSTITIAL_IOS = 'ca-app-pub-9312708404620157/1410049815';
+
 export type AdsSession = {
   /** True until iOS App Tracking Transparency is authorized. */
   nonPersonalized: boolean;
@@ -55,6 +61,14 @@ export function nativeAdUnitId(): string {
 
 export function bannerAdUnitId(): string {
   return __DEV__ ? TestIds.BANNER : BOTTOM_BANNER_UNIT_ID;
+}
+
+/** Test interstitial in development. Release returns null when the iOS unit is unset. */
+export function interstitialAdUnitId(): string | null {
+  if (__DEV__) return TestIds.INTERSTITIAL;
+  const unitId = ADMOB_INTERSTITIAL_IOS.trim();
+  if (!unitId || unitId === 'REPLACE_ME') return null;
+  return unitId;
 }
 
 export function useAdsSession(): { session: AdsSession | null; failed: boolean } {
