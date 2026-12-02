@@ -1,0 +1,57 @@
+name: Daily email
+
+# One email each morning around 7 AM Eastern with the top headlines.
+# 11:05 UTC is 7:05 EDT and 12:05 UTC is 7:05 EST. The script sends only
+# between 7 and 10 AM Eastern and only once per Eastern day, so the other
+# run exits quietly. It skips the email when the feed has nothing new.
+on:
+  schedule:
+    - cron: '5 11 * * *'
+    - cron: '5 12 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: test sends one copy to the test address only; dry_run sends nothing; send emails the list now
+        required: true
+        type: choice
+        options:
+          - dry_run
+          - test
+          - send
+        default: dry_run
+      test_email:
+        description: Address for mode test
+        required: false
+        type: string
+        default: kolob@mormonnewsroundup.org
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Send the daily email
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_DIGEST_LIST_ID: ${{ vars.BREVO_DIGEST_LIST_ID }}
+          BREVO_SENDER_EMAIL: ${{ vars.BREVO_SENDER_EMAIL }}
+          DIGEST_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'scheduled' }}
+          DIGEST_TEST_EMAIL: ${{ github.event_name == 'workflow_dispatch' && inputs.test_email || '' }}
+        run: node scripts/daily-digest.mjs
