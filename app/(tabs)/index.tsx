@@ -13,12 +13,14 @@ import { AdBanner } from '@/components/AdBanner';
 import { BottomAdSlot } from '@/components/BottomAdSlot';
 import { useAppState } from '@/components/AppState';
 import { BrandHeader } from '@/components/BrandHeader';
+import { DailyEmailSignup } from '@/components/DailyEmailSignup';
 import { NewsCard } from '@/components/NewsCard';
 import { ScreenDisclaimer } from '@/components/ScreenDisclaimer';
 import { useTheme } from '@/components/useTheme';
 import { ADS_ENABLED, APP_PITCH, isBundledFeed } from '@/constants/config';
 import { serifFamily } from '@/constants/theme';
 import { maybeNotifyNewEdition } from '@/lib/alerts';
+import { checkDailyEmailPrompt } from '@/lib/dailyEmail';
 import { recordMeaningfulTap } from '@/lib/interstitial';
 import { getDay, getIndex, subscribeFeedRefresh } from '@/lib/feed';
 import {
@@ -89,6 +91,19 @@ export default function LatestScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [emailPrompt, setEmailPrompt] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void checkDailyEmailPrompt()
+      .then((show) => {
+        if (!cancelled) setEmailPrompt(show);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const load = useCallback(async (force: boolean) => {
     const next = await loadRecent(force);
@@ -186,6 +201,10 @@ export default function LatestScreen() {
             />
           }
           contentContainerStyle={styles.list}
+          keyboardShouldPersistTaps="handled"
+          ListHeaderComponent={
+            emailPrompt ? <DailyEmailSignup variant="card" onDone={() => setEmailPrompt(false)} /> : undefined
+          }
           ListFooterComponent={
             <View style={styles.footer}>
               {error ? <Text style={[styles.status, { color: theme.muted }]}>{error}</Text> : null}

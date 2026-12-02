@@ -45,7 +45,10 @@
     "check-feed": "node scripts/check-feed.mjs && node --experimental-strip-types --test scripts/latest-own-channel-check.mjs",
     "curate-feed": "node scripts/curate-feed.mjs",
     "test:curate": "node --test scripts/curate-feed.test.mjs",
-    "export:web": "expo export --platform web && node scripts/prepare-pages.mjs"
+    "export:web": "expo export --platform web && node scripts/prepare-pages.mjs",
+    "test:policies": "node --test scripts/review-policy.test.mjs scripts/interstitial-policy.test.mjs scripts/daily-email-policy.test.mjs",
+    "test:digest": "node --test scripts/daily-digest.test.mjs",
+    "daily-digest": "node scripts/daily-digest.mjs"
   },
   "private": true
 }

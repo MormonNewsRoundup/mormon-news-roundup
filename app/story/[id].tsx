@@ -15,6 +15,7 @@ import { formatPublishedDate } from '@/lib/format';
 import { openInAppBrowser, shareItem } from '@/lib/links';
 import { resolveAudio, youtubeVideoId, type ResolvedAudio } from '@/lib/playback';
 import { extractArticleText } from '@/lib/reader';
+import { dailyEmailPromptIsUp } from '@/lib/dailyEmail';
 import { maybeShowInterstitial } from '@/lib/interstitial';
 import { maybeRequestReview, recordStoryOpened } from '@/lib/review';
 import { findStory, rememberedStory } from '@/lib/stories';
@@ -44,6 +45,8 @@ export default function StoryScreen() {
       if (!sawStory.current) return;
       setTimeout(() => {
         void (async () => {
+          // The daily email card is on Latest today. Keep the review sheet and the ad away.
+          if (await dailyEmailPromptIsUp()) return;
           const reviewed = await maybeRequestReview();
           if (reviewed) return;
           await maybeShowInterstitial(false);

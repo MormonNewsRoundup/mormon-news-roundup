@@ -4,9 +4,11 @@ import { Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 
 import { useAppState } from '@/components/AppState';
 import { BottomAdSlot } from '@/components/BottomAdSlot';
 import { BrandHeader } from '@/components/BrandHeader';
+import { DailyEmailSignup } from '@/components/DailyEmailSignup';
 import { PurchasePanel } from '@/components/PurchasePanel';
 import { ScreenDisclaimer } from '@/components/ScreenDisclaimer';
 import { useTheme } from '@/components/useTheme';
+import { dailyEmailEnabled } from '@/constants/config';
 import { requestReviewForDevelopment } from '@/lib/review';
 import { TEXT_SIZES, type TextSize } from '@/lib/textSize';
 
@@ -17,8 +19,8 @@ export default function SettingsScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
-      <BrandHeader title="Settings" subtitle="Purchases, alerts, and reading." />
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+      <BrandHeader title="Settings" subtitle="Purchases, alerts, email, and reading." />
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <PurchasePanel />
 
         <Text style={[styles.section, { color: theme.muted }]}>Breaking news</Text>
@@ -39,6 +41,13 @@ export default function SettingsScreen() {
             thumbColor={theme.gold}
           />
         </View>
+
+        {dailyEmailEnabled() ? (
+          <>
+            <Text style={[styles.section, { color: theme.muted }]}>Daily email</Text>
+            <DailyEmailSignup variant="settings" />
+          </>
+        ) : null}
 
         <Text style={[styles.section, { color: theme.muted }]}>Text size</Text>
         <View style={styles.sizes}>
