@@ -73,7 +73,7 @@ export const IAP_ENABLED = true;
  * Share > link). It is a public URL, not an API key. The app never holds a
  * Brevo API key. While this is empty the signup stays hidden.
  */
-export const DAILY_EMAIL_FORM_URL = '';
+export const DAILY_EMAIL_FORM_URL = 'https://535f5ebd.sibforms.com/serve/MUIFAFOFFvqhzy7wCZdyd6O51ROVyZE3XVZihA41-A-n1WIWlrAxh7cWQjYqEMIWhc_ul4EahYy85IOnHvo9RBALA7-HwEP3VXh9dCGLAC0oScU1OizbW571fyfe4Lg-eKuPUzo4kiKwvj10419LhcmzZcLmrCiy_M-5l7nOiCWWxFfI2k30o1nGo0JPXAqLoGcoqLOnidVQDQGCSQ==';
 
 /** App Store page, linked from the daily email. */
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6828436962';
