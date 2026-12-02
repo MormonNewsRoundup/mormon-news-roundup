@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import { gatherCandidates } from './gather.mjs';
 import { geminiImage, geminiSelect, requireGeminiKey, selectionPrompt } from './gemini.mjs';
-import { toFeedJpeg } from './images.mjs';
+import { sourceCardJpeg, toFeedJpeg } from './images.mjs';
 import {
   editionForLateItems,
   editionsToPublish,
@@ -21,6 +21,7 @@ import {
   annotateFeedItem,
   canonicalUrl,
   chooseItems,
+  dropRepeats,
   feedItemsOn,
   itemIsLate,
   onDate,
@@ -102,7 +103,8 @@ async function keepValid(pool, existing, date, options, warnings) {
       kept.push({ ...candidate, ...result.fields, summary, satire: candidate.ownChannel ? false : candidate.satire });
     }
   }
-  return kept;
+  const prior = [...(options.headlineItems || []), ...existing];
+  return dropRepeats(kept, prior);
 }
 
 function needsPicture(item) {
@@ -111,11 +113,9 @@ function needsPicture(item) {
   return !url.startsWith('https://');
 }
 
-function fallbackImage(type) {
-  if (type === 'video' || type === 'podcast' || type === 'reddit' || type === 'article') {
-    return PAGES_FALLBACK_IMAGE(type);
-  }
-  return PAGES_FALLBACK_IMAGE('article');
+/** The unbranded card used only if even a source-name card cannot be drawn. */
+function fallbackImage() {
+  return PAGES_FALLBACK_IMAGE('neutral');
 }
 
 /**
@@ -129,12 +129,12 @@ export async function attachImages(items, { writeRoot, generateImage, dryRun, wa
       kept.push(item);
       continue;
     }
-    const fallback = fallbackImage(item.type);
+    const fallback = fallbackImage();
     if (dryRun) {
       kept.push({
         ...item,
         thumbnailUrl: fallback,
-        thumbnailNote: `Image would be generated with ${IMAGE_MODEL}. If that fails, the ${item.type} card is used.`,
+        thumbnailNote: `Image would be generated with ${IMAGE_MODEL}. If that fails, a card naming ${item.source} is used.`,
       });
       continue;
     }
@@ -150,9 +150,20 @@ export async function attachImages(items, { writeRoot, generateImage, dryRun, wa
       const thumbnailUrl = item.type === 'reddit' ? PAGES_REDDIT_IMAGE(item.id) : PAGES_CARD_IMAGE(item.id);
       kept.push({ ...item, thumbnailUrl });
     } catch (error) {
-      warnings.push(`Image generation failed for ${item.id}; using the ${item.type} card. ${error.message}`);
       await rm(path.join(writeRoot, relative), { force: true });
-      kept.push({ ...item, thumbnailUrl: fallback });
+      // No real photo and no generated picture. Draw a plain card that names the
+      // actual source. It never carries Mormon News Roundup branding.
+      const card = await sourceCardJpeg(item.source, item.type);
+      if (card) {
+        const file = path.join(writeRoot, 'feed', 'images', 'cards', `${item.id}.jpg`);
+        await mkdir(path.dirname(file), { recursive: true });
+        await writeFile(file, card);
+        warnings.push(`Image generation failed for ${item.id}; using a card that names ${item.source}. ${error.message}`);
+        kept.push({ ...item, thumbnailUrl: PAGES_CARD_IMAGE(item.id) });
+      } else {
+        warnings.push(`Image generation failed for ${item.id}; using the unbranded card. ${error.message}`);
+        kept.push({ ...item, thumbnailUrl: fallback });
+      }
     }
   }
   return kept;

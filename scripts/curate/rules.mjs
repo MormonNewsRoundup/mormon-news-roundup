@@ -188,6 +188,27 @@ export function sourceKey(source) {
     .replace(/^the /, '');
 }
 
+/**
+ * Names that identify one show, blog, or site. Different spellings of the same
+ * outlet ("The Mormon Newscast", "Mormon Newscast", a mormonnewscast.org link)
+ * share a key. A known show is also matched on its site address, never on
+ * the headline.
+ */
+export function sourceKeys(item) {
+  const keys = new Set();
+  const name = sourceKey(item?.source);
+  if (name) keys.add(name);
+  const known = showKeyFor('', hostOf(item?.url || ''), '');
+  if (known && known !== 'own-channel') keys.add(`show:${known}`);
+  return keys;
+}
+
+export function sameSource(left, right) {
+  const a = sourceKeys(left);
+  for (const key of sourceKeys(right)) if (a.has(key)) return true;
+  return false;
+}
+
 export function isOwnSource(item) {
   return item?.ownChannel === true || sourceKey(item?.source) === 'mormon news roundup';
 }
@@ -237,8 +258,7 @@ export function headlineWindow(items, limit = HEADLINE_LIMIT) {
  */
 export function repeatsHeadlineSource(candidate, prior, chosen) {
   if (isOwnSource(candidate)) return false;
-  const key = sourceKey(candidate.source);
-  if (!key) return false;
+  if (!sourceKeys(candidate).size) return false;
   const seen = new Set();
   const pool = [];
   for (const item of [...prior, ...chosen, candidate]) {
@@ -250,7 +270,29 @@ export function repeatsHeadlineSource(candidate, prior, chosen) {
   pool.sort((left, right) => String(right.publishedAt || '').localeCompare(String(left.publishedAt || '')) || String(right.id || '').localeCompare(String(left.id || '')));
   const top = headlineWindow(pool);
   if (!top.includes(candidate)) return false;
-  return top.some((item) => item !== candidate && !isOwnSource(item) && sourceKey(item.source) === key);
+  return top.some((item) => item !== candidate && !isOwnSource(item) && sameSource(item, candidate));
+}
+
+/**
+ * Last guard before an edition is written. Walks the picks in order and drops
+ * any that would put a source in the newest 15 a second time, or tell the same
+ * story as an earlier pick or a headline already live.
+ */
+export function dropRepeats(picks, prior = []) {
+  const accepted = [];
+  for (const item of picks) {
+    if (isOwnSource(item)) {
+      accepted.push(item);
+      continue;
+    }
+    const pool = [...prior, ...accepted];
+    if (repeatsHeadlineSource(item, pool, [])) continue;
+    if (pool.some((other) => canonicalUrl(other.url || '') === canonicalUrl(item.url || ''))) continue;
+    if (headlineWindow([...pool, item]).includes(item)
+      && headlineWindow(pool).some((other) => similarTitle(other.title || '', item.title || ''))) continue;
+    accepted.push(item);
+  }
+  return accepted;
 }
 
 export function stripPublisherSuffix(title, source = '') {
@@ -385,6 +427,26 @@ export function isTitleEcho(text, candidate) {
   return stripped === title;
 }
 
+const LOWERCASE_STARTERS = new Set([
+  'the', 'a', 'an', 'this', 'that', 'these', 'those', 'it', 'its', 'in', 'on', 'at', 'as', 'after', 'before',
+  'when', 'while', 'with', 'for', 'from', 'new', 'how', 'why', 'what', 'who', 'some', 'many', 'most', 'several',
+  'more', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'one', 'during', 'over', 'under',
+  'about', 'across', 'amid', 'although', 'because', 'if', 'once', 'since', 'after', 'there', 'they', 'we', 'he', 'she',
+]);
+
+/**
+ * "reports ..." for a description that starts with a common word, and
+ * "reports that ..." when it starts with a name, so a proper noun such as
+ * "Deseret News" keeps its capital letter.
+ */
+export function attribution(text) {
+  const first = (text.match(/^[A-Za-z’']+/) || [''])[0];
+  if (first && LOWERCASE_STARTERS.has(first.toLowerCase())) {
+    return `reports ${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+  }
+  return `reports that ${text}`;
+}
+
 /** One sentence from the source description. Used when Gemini does not answer. */
 export function descriptionSummary(candidate) {
   let text = plainText(candidate.description);
@@ -404,10 +466,10 @@ export function descriptionSummary(candidate) {
       summary = `An ${candidate.subreddit} post claims ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`;
     }
   } else if (!namesSource(summary, candidate.source)) {
-    summary = `${candidate.source} reports ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`;
+    summary = `${candidate.source} ${attribution(summary)}`;
   }
   if (candidate.blog && !/\b(argues|writes|says|contends|comments|commentary|post)\b/i.test(summary)) {
-    summary = summary.replace(/\breports\b/i, 'writes in a post that');
+    summary = summary.replace(/\breports (?:that )?/i, 'writes in a post that ');
   }
   return summary.replace(/\s{2,}/g, ' ').trim();
 }
@@ -487,7 +549,9 @@ export function rejectionReason(candidate, existing, chosen, options = {}) {
   if (candidate.culturalHall && !candidate.culturalHallNews) return 'cultural-hall';
   const combined = [...existing, ...chosen];
   if (combined.some((item) => canonicalUrl(item.url) === canonicalUrl(candidate.url))) return 'duplicate-url';
-  const prior = options.headlineItems || existing;
+  // Items kept earlier in this edition count as headlines too. A second pass
+  // after a failed page check passes them as `existing`, not as `chosen`.
+  const prior = [...(options.headlineItems || []), ...existing];
   if (repeatsHeadlineSource(candidate, prior, chosen)) return 'repeat-source';
   if (candidate.ownChannel && combined.some((item) => item.ownChannel)) return 'own-channel-cap';
   if (candidate.generallyUnquotable && combined.filter((item) => item.generallyUnquotable).length >= 1) return 'gu-cap';
@@ -503,6 +567,7 @@ export function rejectionReason(candidate, existing, chosen, options = {}) {
     if (churchCount >= LIMITS.church && !majorEnough(candidate)) return 'church-cap';
   }
   if (combined.some((item) => similarTitle(item.title, candidate.title))) return 'duplicate-story';
+  if (headlineWindow(prior).some((item) => similarTitle(item.title || '', candidate.title))) return 'duplicate-story';
   const counts = countsOf(combined);
   if (counts.total >= LIMITS.total && !candidate.ownChannel) return 'total-cap';
   if (candidate.type === 'article' && counts.article >= LIMITS.articleMax) return 'article-cap';
