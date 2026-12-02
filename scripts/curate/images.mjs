@@ -76,3 +76,96 @@ export async function toFeedJpeg(input) {
     await rm(dir, { recursive: true, force: true });
   }
 }
+
+const FONT_CANDIDATES = [
+  '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',
+  '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+  '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf',
+  '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
+  '/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf',
+  '/System/Library/Fonts/Supplemental/Georgia Bold.ttf',
+];
+
+async function findFont() {
+  for (const file of FONT_CANDIDATES) {
+    try {
+      await readFile(file);
+      return file;
+    } catch {
+      // try the next font
+    }
+  }
+  return '';
+}
+
+/** Break a source name over at most two lines of about `width` characters. */
+export function wrapSourceName(name, width = 22) {
+  const words = String(name || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    if (line && `${line} ${word}`.length > width) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line ? `${line} ${word}` : word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines.slice(0, 2).map((text) => (text.length > width + 6 ? `${text.slice(0, width + 5)}…` : text));
+}
+
+/**
+ * A plain 1280x720 card that names the story's real source. It carries no
+ * Mormon News Roundup branding, so a third-party story is never labeled as ours.
+ * Returns null when ffmpeg or a font is missing.
+ */
+export async function sourceCardJpeg(sourceName, kind = 'article') {
+  const font = await findFont();
+  const lines = wrapSourceName(sourceName);
+  if (!font || !lines.length) return null;
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'mnr-card-'));
+  const output = path.join(dir, 'card.jpg');
+  const label = { video: 'VIDEO', podcast: 'PODCAST', reddit: 'REDDIT' }[kind] || 'ARTICLE';
+  try {
+    const size = lines.some((text) => text.length > 18) ? 72 : 92;
+    const filters = [];
+    const lineHeight = size + 18;
+    const top = 360 - (lines.length * lineHeight) / 2 - 20;
+    for (const [index, text] of lines.entries()) {
+      const file = path.join(dir, `line${index}.txt`);
+      await writeFile(file, text);
+      filters.push(
+        `drawtext=fontfile=${font}:textfile=${file}:fontsize=${size}:fontcolor=0x1D1838:x=(w-text_w)/2:y=${Math.round(top + index * lineHeight)}`,
+      );
+    }
+    const labelFile = path.join(dir, 'label.txt');
+    await writeFile(labelFile, label);
+    filters.push(
+      `drawtext=fontfile=${font}:textfile=${labelFile}:fontsize=34:fontcolor=0x8A8576:x=(w-text_w)/2:y=${Math.round(top + lines.length * lineHeight + 30)}`,
+    );
+    filters.push('drawbox=x=240:y=ih-110:w=iw-480:h=6:color=0x1D1838@0.35:t=fill');
+    await run('ffmpeg', [
+      '-y',
+      '-f',
+      'lavfi',
+      '-i',
+      'color=c=0xF4F1EA:s=1280x720:d=1',
+      '-vf',
+      filters.join(','),
+      '-frames:v',
+      '1',
+      '-q:v',
+      '5',
+      output,
+    ]);
+    const jpeg = await readFile(output);
+    const dims = jpegSize(jpeg);
+    if (dims.width !== 1280 || dims.height !== 720 || jpeg.length > MAX_BYTES) return null;
+    return jpeg;
+  } catch {
+    return null;
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}

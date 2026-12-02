@@ -1,4 +1,4 @@
-import { BROWSER_UA } from './http.mjs';
+import { BROWSER_UA, fetchText } from './http.mjs';
 import { decodeEntities } from './parse-feed.mjs';
 import { youtubeId } from './rules.mjs';
 
@@ -77,6 +77,9 @@ function absoluteUrl(value, pageUrl) {
   if (!value) return '';
   try {
     const url = new URL(decodeEntities(value), pageUrl);
+    // Some sites still publish http:// image addresses. Ask for the https copy.
+    // The picture is fetched and measured before it is kept, so a dead one is dropped.
+    if (url.protocol === 'http:') url.protocol = 'https:';
     return url.protocol === 'https:' ? url.href : '';
   } catch {
     return '';
@@ -137,11 +140,85 @@ export async function acceptableImage(url) {
   return inspected.status === 'ok' ? inspected.url : '';
 }
 
+const SKIP_ARTICLE_IMAGE_RE =
+  /banner|logo|avatar|gravatar|icon|sprite|pixel|emoji|spinner|badge|button|share|sponsor|advert|\/ads?\/|header|footer|placeholder|blank|1x1/i;
+
+/**
+ * Pictures inside the story body, in page order. Used when a page has no
+ * og:image and no twitter:image. Site banners, logos, and avatars are skipped.
+ */
+export function articleImageUrls(html, pageUrl, limit = 6) {
+  const start = html.search(/<article\b/i);
+  const end = html.search(/<\/article>/i);
+  const scope = start >= 0 ? html.slice(start, end > start ? end : undefined) : html;
+  const urls = [];
+  for (const tag of scope.matchAll(/<img\b[^>]*>/gi)) {
+    const attrs = tag[0];
+    if (SKIP_ARTICLE_IMAGE_RE.test(attrs.match(/\b(?:class|alt|id)=["']([^"']*)["']/gi)?.join(' ') || '')) continue;
+    const raw = attrs.match(/\bdata-orig-file=["']([^"']+)["']/i)?.[1]
+      || attrs.match(/\bdata-(?:lazy-)?src=["']([^"']+)["']/i)?.[1]
+      || attrs.match(/\bsrc=["']([^"']+)["']/i)?.[1];
+    const url = absoluteUrl(raw, pageUrl);
+    if (!url || SKIP_ARTICLE_IMAGE_RE.test(url) || urls.includes(url)) continue;
+    urls.push(url);
+    if (urls.length >= limit) break;
+  }
+  return urls;
+}
+
+/**
+ * Aggregators such as The Mormon Newscast link to the story they summarize
+ * ("Read the original article"). Returns that outside link, or ''.
+ */
+export function originalArticleLink(html, pageUrl) {
+  let pageHost = '';
+  try {
+    pageHost = new URL(pageUrl).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+  const external = (href) => {
+    const url = absoluteUrl(href, pageUrl);
+    if (!url) return '';
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return host && host !== pageHost ? url : '';
+  };
+  for (const anchor of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    const text = decodeEntities(anchor[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    if (/read the original|original (?:article|story|report|reporting)|continue reading at|read more at/i.test(text)) {
+      const found = external(anchor[1]);
+      if (found) return found;
+    }
+  }
+  const marker = html.search(/original reporting/i);
+  if (marker >= 0) {
+    const after = html.slice(marker, marker + 1500);
+    for (const anchor of after.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)) {
+      const found = external(anchor[1]);
+      if (found) return found;
+    }
+  }
+  return '';
+}
+
+async function firstAcceptable(candidates) {
+  const seen = new Set();
+  for (const candidate of candidates) {
+    if (!candidate || seen.has(candidate)) continue;
+    seen.add(candidate);
+    const accepted = await acceptableImage(candidate);
+    if (accepted) return accepted;
+  }
+  return '';
+}
+
 /**
  * og:image, then twitter:image, then the largest RSS image, then YouTube
- * maxres and hq. Icons and pictures under 400px wide are skipped.
+ * maxres and hq. If the page has none, the first real picture in the story,
+ * then the og:image of the original article the page links to.
+ * Icons and pictures under 400px wide are skipped.
  */
-export async function chooseThumbnail({ html = '', pageUrl = '', rssImages = [], videoId = '' } = {}) {
+export async function chooseThumbnail({ html = '', pageUrl = '', rssImages = [], videoId = '', followOriginal = true } = {}) {
   const fromPage = html ? pageImages(html, pageUrl) : { og: '', twitter: '' };
   const rss = [...rssImages]
     .filter((image) => image?.url)
@@ -155,14 +232,19 @@ export async function chooseThumbnail({ html = '', pageUrl = '', rssImages = [],
     candidates.push(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`);
     candidates.push(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`);
   }
-  const seen = new Set();
-  for (const candidate of candidates) {
-    if (!candidate || seen.has(candidate)) continue;
-    seen.add(candidate);
-    const accepted = await acceptableImage(candidate);
-    if (accepted) return accepted;
+  const direct = await firstAcceptable(candidates);
+  if (direct || !html || videoId) return direct;
+  const inStory = await firstAcceptable(articleImageUrls(html, pageUrl));
+  if (inStory) return inStory;
+  if (!followOriginal) return '';
+  const original = originalArticleLink(html, pageUrl);
+  if (!original) return '';
+  try {
+    const originalHtml = await fetchText(original, { maxBytes: 400_000 });
+    return await chooseThumbnail({ html: originalHtml, pageUrl: original, followOriginal: false });
+  } catch {
+    return '';
   }
-  return '';
 }
 
 export function youtubeThumbId(url) {

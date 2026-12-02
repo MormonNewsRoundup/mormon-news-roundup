@@ -8,12 +8,14 @@ import { fileURLToPath } from 'node:url';
 
 import { gatherCandidates } from './curate/gather.mjs';
 import { resolveGoogleNewsUrl } from './curate/google-news.mjs';
-import { toFeedJpeg } from './curate/images.mjs';
+import { sourceCardJpeg, toFeedJpeg } from './curate/images.mjs';
 import { parseFeed } from './curate/parse-feed.mjs';
 import { toFeedItem, withDate } from './curate/publish.mjs';
 import {
+  attribution,
   chooseItems,
   descriptionSummary,
+  dropRepeats,
   firstSentences,
   isGenericSports,
   isShoppingPost,
@@ -28,7 +30,7 @@ import {
 import { attachRedditImages, curate } from './curate/run.mjs';
 import { editionsToPublish } from './curate/publish.mjs';
 import { parseSelectionText } from './curate/gemini.mjs';
-import { imageSize, looksLikeIcon } from './curate/thumbnails.mjs';
+import { articleImageUrls, imageSize, looksLikeIcon, originalArticleLink } from './curate/thumbnails.mjs';
 import { editionDue, editionPublishedAt, etDate } from './curate/time.mjs';
 import { ogImageFromHtml, paywallFromHtml } from './curate/validate.mjs';
 
@@ -354,7 +356,7 @@ test('reddit cards do not keep a Reddit preview image', () => {
   assert.deepEqual(index.days.slice(0, 2), ['2026-11-25', '2026-11-24']);
 });
 
-test('a failed Gemini image uses the brand card and does not keep a Reddit preview', async () => {
+test('a failed Gemini image uses a card naming the real source and does not keep a Reddit preview', async () => {
   const tmp = await mkdtemp(path.join(os.tmpdir(), 'mnr-reddit-'));
   const warnings = [];
   try {
@@ -392,9 +394,11 @@ test('a failed Gemini image uses the brand card and does not keep a Reddit previ
     );
     assert.deepEqual(kept.map((item) => item.id), ['2026-11-25-noon-01', '2026-11-25-noon-02', '2026-11-25-noon-03']);
     assert.equal(kept[0].thumbnailUrl, 'https://www.sltrib.com/photo.jpg');
-    assert.match(kept[1].thumbnailUrl, /\/feed\/images\/fallback\/reddit\.jpg$/);
-    assert.match(kept[2].thumbnailUrl, /\/feed\/images\/fallback\/article\.jpg$/);
-    assert.match(warnings.join('\n'), /using the reddit card/);
+    assert.match(kept[1].thumbnailUrl, /\/feed\/images\/cards\/2026-11-25-noon-02\.jpg$/);
+    assert.match(kept[2].thumbnailUrl, /\/feed\/images\/cards\/2026-11-25-noon-03\.jpg$/);
+    assert.equal((await readFile(path.join(tmp, 'feed', 'images', 'cards', '2026-11-25-noon-03.jpg'))).length > 1000, true);
+    assert.match(warnings.join('\n'), /card that names Times & Seasons/);
+    assert.equal(kept.some((item) => /fallback\/(article|video|podcast|reddit)\.jpg/.test(item.thumbnailUrl || '')), false);
     assert.equal(kept.some((item) => /redd\.it/.test(item.thumbnailUrl || '')), false);
   } finally {
     await rm(tmp, { recursive: true, force: true });
@@ -489,4 +493,53 @@ test('live sources, stub selection, validation, and file writing', { timeout: 18
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }
+});
+
+test('a second pass cannot add a source the first pass already kept', () => {
+  const first = candidate({ candidateId: 'nc1', source: 'The Mormon Newscast', url: 'https://mormonnewscast.org/one/', title: 'Researchers say women report high flourishing' });
+  const second = candidate({ candidateId: 'nc2', source: 'Mormon Newscast', url: 'https://mormonnewscast.org/two/', title: 'Creators use humor to answer criticism of faith' });
+  const spelled = candidate({ candidateId: 'nc3', source: 'Mormon Newscast (site)', url: 'https://www.mormonnewscast.org/three/', title: 'Another unrelated story about a mission' });
+  const live = { id: 'z', type: 'article', source: 'Yahoo', url: 'https://yahoo.com/z', title: 'Giving machines', publishedAt: '2026-11-30T10:00:00.000Z' };
+  // First pass kept `first`; the second pass sees it only as an existing item.
+  assert.equal(rejectionReason(second, [first], [], { headlineItems: [live] }), 'repeat-source');
+  assert.equal(rejectionReason(spelled, [first], [], { headlineItems: [live] }), 'repeat-source');
+  assert.equal(sourceKey('The Mormon Newscast'), sourceKey('Mormon Newscast'));
+  // The final guard drops a repeat even if one slips through.
+  assert.deepEqual(dropRepeats([first, second, spelled], [live]).map((item) => item.candidateId), ['nc1']);
+  const own = candidate({ candidateId: 'own', type: 'video', source: 'Mormon News Roundup', ownChannel: true, show: 'own-channel', title: 'Nightly episode' });
+  const ownAgain = candidate({ candidateId: 'own2', type: 'video', source: 'Mormon News Roundup', ownChannel: true, show: 'own-channel', title: 'Another own video' });
+  assert.equal(rejectionReason(ownAgain, [own], [], { headlineItems: [{ ...own, id: 'o1' }] }), 'own-channel-cap');
+});
+
+test('a live headline blocks a near-identical story from another outlet', () => {
+  const live = { id: 'a', type: 'article', source: 'Deseret News', url: 'https://deseret.com/a', title: 'Latter-day Saint creators use humor to answer critics', publishedAt: '2026-12-01T11:00:00.000Z' };
+  const repeat = candidate({ candidateId: 'r', source: 'Other Outlet', title: 'Latter-day Saint creators use humor to answer critics online' });
+  assert.equal(rejectionReason(repeat, [], [], { headlineItems: [live] }), 'duplicate-story');
+});
+
+test('summaries keep proper nouns capitalized', () => {
+  assert.equal(attribution('Deseret News describes how creators use satire.'), 'reports that Deseret News describes how creators use satire.');
+  assert.equal(attribution('The church sold the building.'), 'reports the church sold the building.');
+  const summary = descriptionSummary(candidate({
+    source: 'The Mormon Newscast',
+    title: 'Creators use humor',
+    description: 'Deseret News describes how Latter-day Saint creators use satire and lighthearted memes to answer criticism.',
+  }));
+  assert.match(summary, /^The Mormon Newscast reports that Deseret News describes/);
+  assert.doesNotMatch(summary, /deseret/);
+});
+
+test('a page with no og:image falls back to a story picture and the original article link', () => {
+  const html = `<article><img class="site-banner" src="https://x.com/Banner-800x450.jpg"><img src="https://x.com/wp-content/story-800x491.jpg" width="800"></article>`;
+  assert.deepEqual(articleImageUrls(html, 'https://x.com/post'), ['https://x.com/wp-content/story-800x491.jpg']);
+  const aggregator = '<p>Original reporting:</p><p>The Salt Lake Tribune</p><a href="https://www.sltrib.com/story/">Read the original article</a>';
+  assert.equal(originalArticleLink(aggregator, 'https://mormonnewscast.org/post/'), 'https://www.sltrib.com/story/');
+  assert.equal(originalArticleLink('<a href="https://mormonnewscast.org/other/">Read the original article</a>', 'https://mormonnewscast.org/post/'), '');
+});
+
+test('the source card is a 1280x720 jpeg with no brand text', async () => {
+  const jpeg = await sourceCardJpeg('The Mormon Newscast', 'article');
+  assert.ok(jpeg, 'ffmpeg and a font are required');
+  assert.deepEqual(imageSize(jpeg), { width: 1280, height: 720 });
+  assert.ok(jpeg.length < 300 * 1024);
 });
