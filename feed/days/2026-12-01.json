@@ -9,17 +9,17 @@
         {
           "id": "2026-12-01-midnight-01",
           "type": "video",
-          "title": "When Faith Replaces Morality: 3 Dark Chapters of Early Mormon History",
-          "summary": "Mormon News Roundup examines three controversial chapters of early Mormon history where religious doctrines and claims of divine authority intersected with violence, racial exclusion, and coercive practices.",
+          "title": "The Mullen Nexus: The Mormon PR Firm at the Center of Watergate",
+          "summary": "Mormon News Roundup examines the history of the Robert R. Mullen Company, a public-relations firm with ties to Mormon institutional life and political scandals.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/NpXnsluLz6Y",
-          "publishedAt": "2026-12-01T17:00:21.000Z",
+          "url": "https://www.youtube.com/watch?v=pHr8oCG3kVQ",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/pHr8oCG3kVQ/hqdefault.jpg",
+          "publishedAt": "2026-12-02T02:30:07.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i3.ytimg.com/vi/NpXnsluLz6Y/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-01-midnight-02",
@@ -116,6 +116,18 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://www.deseret.com/resizer/v2/CA6XVGDFYVECNETZZKEYPZUYQQ.JPG?focal=0%2C0&auth=ec731b791a97e6d3a7c80340a04d8329b359d3ceaddb6d23e2a42054050cf8d1&width=630&height=331"
+        },
+        {
+          "id": "2026-12-01-midnight-11",
+          "type": "article",
+          "title": "Magical Phrases",
+          "summary": "Wheat & Tares author writes that a CNN article discusses a political phrase and considers what actions might be described as dystopian.",
+          "source": "Wheat & Tares",
+          "url": "https://wheatandtares.org/2026/12/01/magical-phrases/",
+          "publishedAt": "2026-12-01T17:51:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://wheatandtares.org/wp-content/uploads/2026/12/plan-of-salvation.jpg"
         }
       ]
     }
