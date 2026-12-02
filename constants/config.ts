@@ -65,6 +65,23 @@ export const RESTORE_PURCHASES_LABEL = 'Restore Purchases';
 export const ADS_ENABLED = true;
 export const IAP_ENABLED = true;
 
+/**
+ * Daily headlines email (1.0.4). Signups go to a Brevo hosted subscription
+ * form that feeds the separate "MNR Daily Headlines" list, never the monthly
+ * newsletter list. Paste the form's public "serve" URL here, for example
+ * https://xxxxxxxx.sibforms.com/serve/MUIF... (Brevo > Contacts > Forms >
+ * Share > link). It is a public URL, not an API key. The app never holds a
+ * Brevo API key. While this is empty the signup stays hidden.
+ */
+export const DAILY_EMAIL_FORM_URL = '';
+
+/** App Store page, linked from the daily email. */
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6828436962';
+
+export function dailyEmailEnabled(): boolean {
+  return /^https:\/\/[^/\s]+\.sibforms\.com\/serve\/\S+$/.test(DAILY_EMAIL_FORM_URL.trim());
+}
+
 export const APP_PITCH = 'Your Daily Mormon News: Unfiltered';
 
 /** Opening paragraph on About. Shown as written, with no extra label. */
