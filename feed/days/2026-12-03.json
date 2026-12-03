@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-03",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-03T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-03-midnight-01",
+          "type": "video",
+          "title": "How Control Through Ambiguity Works in Mormonism: When Feelings Replace Facts",
+          "summary": "Mormon News Roundup explores how control through ambiguity operates in Mormonism when subjective feelings replace concrete facts.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/caWwBsCZRVU",
+          "publishedAt": "2026-12-03T17:00:27.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/caWwBsCZRVU/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-03-midnight-02",
+          "type": "podcast",
+          "title": "Bill Reel on Deconstructing Mormonism: The Graceful Atheist Podcast",
+          "summary": "What happens when a devoted Mormon bishop, religious apologist, and passionate defender of the LDS Church discovers that the very institution he has spent years defending isn’t what it claimed to be?",
+          "source": "Mormon Discussions",
+          "url": "https://mormondiscussionpodcast.org/2026/12/episode-video-o6tnprqsj0e/",
+          "publishedAt": "2026-12-03T16:51:20.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormondiscussionpodcast.org/wp-content/uploads/sites/2/2026/12/c2padefault-2.jpg",
+          "audioUrl": "https://media.blubrry.com/mormondiscussions/ins.blubrry.com/mormondiscussions/Bill_Reel_on_Deconstructing_Mormonism_The_Graceful_Atheist_Podcast.mp3"
+        },
+        {
+          "id": "2026-12-03-midnight-03",
+          "type": "podcast",
+          "title": "When is a Coincidence Just a Coincidence?",
+          "summary": "Radio Free Mormon reports that RFM presents original unpublished research on the parallels between a pair of stories in the Book of Mormon and pair of stories in the apocryphal Acts of John.",
+          "source": "Radio Free Mormon",
+          "url": "https://radiofreemormon.org/2026/12/episode-video-upiybguyjm8/",
+          "publishedAt": "2026-12-03T16:39:42.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://radiofreemormon.org/wp-content/uploads/2026/12/coicidence-930x620.jpg",
+          "audioUrl": "https://media.blubrry.com/mormondiscussions/ins.blubrry.com/mormondiscussions/When_is_a_Coincidence_Just_a_Coincidence_1_.mp3"
+        },
+        {
+          "id": "2026-12-03-midnight-04",
+          "type": "video",
+          "title": "Nick Shirley Investigates Fraud. Is the Mormon Church Next?",
+          "summary": "Generally Unquotable reports that Nick Shirley Investigates Fraud. Is the Mormon Church Next?",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=WP4ZPiEhShE",
+          "publishedAt": "2026-12-03T14:00:31.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/WP4ZPiEhShE/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-03-midnight-05",
+          "type": "video",
+          "title": "What People Get WRONG About Hugh Nibley!",
+          "summary": "RFM concludes his study of the significance of parallels in proving Mormonism true.",
+          "source": "Mormon Discussion Inc.",
+          "url": "https://www.youtube.com/watch?v=j3rOAH5uVGo",
+          "publishedAt": "2026-12-03T18:10:22.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/j3rOAH5uVGo/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-03-midnight-06",
+          "type": "article",
+          "title": "Smut Books: Why Explicit Romance Novels Harm Latter-day Saint Women",
+          "summary": "The Cougar Chronicle reports a new series examines how explicit romance novels creep into Latter-day Saint culture and harm spiritual sensitivity.",
+          "source": "The Cougar Chronicle",
+          "url": "https://thecougarchronicle.com/smut-books-harm-latter-day-saint-women",
+          "publishedAt": "2026-12-03T18:49:11.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://cdn.thecougarchronicle.com/uploads/1796320818698-wxu4uep9-images.jpg"
+        },
+        {
+          "id": "2026-12-03-midnight-07",
+          "type": "article",
+          "title": "Temple Square welcomes holiday crowds as historic Salt Lake Temple open house approaches",
+          "summary": "Fox 13 reports the holiday season is underway at Temple Square, where thousands of visitors are expected to take in Christmas lights, performances, and other seasonal events.",
+          "source": "Fox 13",
+          "url": "https://www.fox13now.com/news/local-news/salt-lake-city/temple-square-welcomes-holiday-crowds-as-historic-salt-lake-temple-open-house-approaches",
+          "publishedAt": "2026-12-03T18:07:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://ewscripps.brightspotcdn.com/dims4/default/3f08a7b/2147483647/strip/true/crop/1280x672+0+24/resize/1200x630!/quality/90/?url=https%3A%2F%2Fcf.cdn.uplynk.com%2Fause1%2Fslices%2Ff62%2Fef205c0e5ea14d77944cbd6904335118%2Ff629719f8e35418aa36624fc22bc0769%2Fposter_b096a140cd57493eb1e53b831df61a1f.jpg"
+        },
+        {
+          "id": "2026-12-03-midnight-08",
+          "type": "article",
+          "title": "‘The Secret Lives of Mormon Wives: Orange County’ won’t stay a secret for long",
+          "summary": "The Michigan Daily reports that It’s no surprise- California girls do it better!",
+          "source": "The Michigan Daily",
+          "url": "https://www.michigandaily.com/arts/tv/the-secret-lives-of-mormon-wives-orange-county-wont-stay-a-secret-for-long/",
+          "publishedAt": "2026-12-03T17:31:20.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.michigandaily.com/wp-content/uploads/2026/12/TV-Images-1-3.png"
+        },
+        {
+          "id": "2026-12-03-midnight-09",
+          "type": "article",
+          "title": "Beavers Host BYU Saturday on The CW",
+          "summary": "Oregon State University Athletics reports the game is part of a Holiday Hoops doubleheader with the men.",
+          "source": "Oregon State University Athletics",
+          "url": "https://osubeavers.com/news/2026/12/2/womens-basketball-beavers-host-byu-saturday-on-the-cw",
+          "publishedAt": "2026-12-03T11:51:19.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Foregonstate.sidearmsports.com%2Fimages%2F2026%2F12%2F2%2FKatelyn_Field__Mackenzie_Shivers-1.jpg&width=1600&type=jpeg"
+        }
+      ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-03T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-03-noon-01",
+          "type": "article",
+          "title": "Los Alamos Latter-day Saint church to host 33rd annual creche show",
+          "summary": "The Mormon Newscast reports the Los Alamos Reporter reports that the 33rd annual creche show will begin Friday at The Church of Jesus Christ of Latter-day Saints in Los Alamos.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/los-alamos-33rd-annual-creche-show/",
+          "publishedAt": "2026-12-03T18:48:48.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://losalamosreporter.com/wp-content/uploads/2026/12/Screenshot-2206-796x1024.png"
+        }
+      ]
+    }
+  ]
+}

@@ -9,17 +9,17 @@
         {
           "id": "2026-12-02-midnight-01",
           "type": "video",
-          "title": "The Mormon Church’s $300 Billion Secret—and Why They Hid It",
-          "summary": "Mornon News Roundup examines the SEC's investigation into the Mormon church's investment portfolio accumulated through Ensign Peak Advisors and its use of shell companies.",
+          "title": "Every Time LDS Leaders Preached About Masterb*tion AKA \"Self-Abuse\" (1965–2016 Supercut)",
+          "summary": "Mormon News Roundup presents a compilation of historical clips covering leadership statements on masturbation.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/U0_U1NZqMEA",
-          "publishedAt": "2026-12-02T05:00:27.000Z",
+          "url": "https://www.youtube.com/watch?v=0OmWusdMqbY",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/0OmWusdMqbY/hqdefault.jpg",
+          "publishedAt": "2026-12-03T02:30:09.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i2.ytimg.com/vi/U0_U1NZqMEA/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-02-midnight-02",
@@ -80,6 +80,19 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://i1.ytimg.com/vi/D7xbthoTvI8/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-02-midnight-07",
+          "type": "podcast",
+          "title": "Why Latter-day Saint feminists reject a ‘clueless Mary’ | Episode 468",
+          "summary": "Mormon Land reports for most of the year, Latter-day Saints rarely talk about Mary.",
+          "source": "Mormon Land",
+          "url": "https://mormonland.podbean.com/e/tktk-episode-468/",
+          "publishedAt": "2026-12-02T21:27:12.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-02-midnight-07.jpg",
+          "audioUrl": "https://mcdn.podbean.com/mf/web/y4cr6bprp4asyw5p/ML_12_2_26_Mixdown_18472f.mp3"
         }
       ]
     }
