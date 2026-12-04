@@ -46,6 +46,84 @@
           "thumbnailUrl": "https://www.deseret.com/resizer/v2/E7OVJSQOT5GWTHBNRYRSJWD6UM.JPG?focal=0%2C0&auth=b0ef958a575ed87111c1c69e0ecde42990b0e9803291c4bbeeee2573581e1ec0&width=630&height=331"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-04T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-04-noon-01",
+          "type": "video",
+          "title": "Mormon Temple Secrets: Sacred or Cultish? | FAIR Friday",
+          "summary": "Generally Unquotable features a video breaking down a FAIR Conference presentation regarding Latter-day Saint temple ordinances and symbolism.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=XVWKvinw_DQ",
+          "publishedAt": "2026-12-04T16:00:36.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/XVWKvinw_DQ/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-04-noon-02",
+          "type": "video",
+          "title": "Another new data center could be coming to LDS Church property in West Valley City Utah",
+          "summary": "Mormonish Podcast reports that data center firm DataBank has asked West Valley City officials to approve plans for a facility on land owned by the church's commercial real estate investment arm.",
+          "source": "Mormonish Podcast",
+          "url": "https://www.youtube.com/shorts/pGG5rZ1y5kY",
+          "publishedAt": "2026-12-04T15:49:12.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/pGG5rZ1y5kY/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-04-noon-03",
+          "type": "article",
+          "title": "Pres. Freeman shares 5 steps to dive deeper into any gospel topic",
+          "summary": "LDS Living reports that Through careful scripture study and pondering, Young Women General President Emily Belle Freeman has found a deeper understanding of ministering....",
+          "source": "LDS Living",
+          "url": "https://www.ldsliving.com/pres-freeman-shares-5-steps-to-dive-deeper-into-any-gospel-topic/s/13530",
+          "publishedAt": "2026-12-04T17:57:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://cdn.ldsliving.com/dims4/default/515e54b/2147483647/strip/true/crop/1600x840+0+113/resize/1200x630!/quality/90/?url=http%3A%2F%2Flds-living-brightspot-us-east-2.s3.us-east-2.amazonaws.com%2F1b%2F1b%2F8f99eb404dfdbf51b61fe207516a%2Fyour-paragraph-text-22.png"
+        },
+        {
+          "id": "2026-12-04-noon-04",
+          "type": "article",
+          "title": "The Book of Mormon Austin tickets: eight Bass Concert Hall performances in June 2027",
+          "summary": "TicketNews reports the Book of Mormon plays Bass Concert Hall in Austin June 8-13, 2027.",
+          "source": "TicketNews",
+          "url": "https://www.ticketnews.com/2026/12/book-of-mormon-austin-bass-concert-hall-tickets-june-2027/",
+          "publishedAt": "2026-12-04T13:44:40.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.ticketnews.com/wp-content/uploads/2023/04/ticketnews.webp"
+        },
+        {
+          "id": "2026-12-04-noon-05",
+          "type": "article",
+          "title": "Joseph Smith and the “Grammar and Alphabet of the Egyptian Language”",
+          "summary": "Times & Seasons writes in a post that the relationship between the “Grammar and Alphabet of the Egyptian Language” (GAEL), the three “Egyptian Alphabet” manuscripts, and the Book of Abraham remains a subject of controversy.",
+          "source": "Times & Seasons",
+          "url": "https://timesandseasons.org/index.php/2026/12/joseph-smith-and-the-grammar-and-alphabet-of-the-egyptian-language/",
+          "publishedAt": "2026-12-04T10:44:53.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-04-noon-05.jpg"
+        },
+        {
+          "id": "2026-12-04-noon-06",
+          "type": "article",
+          "title": "How Transfers Out of the BYU Football Program Fared in 2026",
+          "summary": "Sports Illustrated reports after every season, we check in on the transfers out of the BYU football program and how they fared after leaving BYU.",
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/college/byu/football/how-transfers-out-of-the-byu-football-program-fared-in-2026",
+          "publishedAt": "2026-12-04T14:30:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_229,w_4074,h_2291/c_fill,w_1440,ar_1440:810,f_auto,q_auto,g_auto/images/voltaxMediaLibrary/mmsport/cougs_daily/01k1emnrsqb6j1fsp0pa.jpg"
+        }
+      ]
     }
   ]
 }
