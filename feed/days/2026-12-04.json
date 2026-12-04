@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-04",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-04T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-04-midnight-01",
+          "type": "video",
+          "title": "When the Mormon Church Faced a Racketeering Lawsuit",
+          "summary": "Mormon News Roundup discusses the federal Gaddy lawsuit alleging a decades-long pattern of racketeering by The Church of Jesus Christ of Latter-day Saints.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/3a-HCvi31dU",
+          "publishedAt": "2026-12-04T05:00:29.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/3a-HCvi31dU/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-04-midnight-02",
+          "type": "article",
+          "title": "The Salt Lake Temple Celebration—Are We Preparing for One of the Most Momentous Spiritual Events of Our Lifetime?",
+          "summary": "Meridian Magazine reports the Salt Lake Temple Celebration—Are We Preparing for One of the Most Momentous Spiritual Events of Our Lifetime?",
+          "source": "Meridian Magazine",
+          "url": "https://latterdaysaintmag.com/the-salt-lake-temple-celebration-are-we-preparing-for-one-of-the-most-momentous-spiritual-events-of-our-lifetime/",
+          "publishedAt": "2026-12-04T06:27:54.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://latterdaysaintmag.com/wp-content/uploads/2026/12/Cover-12-4.jpg"
+        },
+        {
+          "id": "2026-12-04-midnight-03",
+          "type": "article",
+          "title": "BYU bests gritty Utah Tech in 4 sets to advance to the 2nd round of the NCAA tournament",
+          "summary": "Deseret News reports the BYU Cougars beat the Utah Tech Trailblazers in the first round of the NCAA women's volleyball tournament Thursday at Smith Fieldhouse in Provo.",
+          "source": "Deseret News",
+          "url": "https://www.deseret.com/sports/2026/12/03/ncaa-womens-volleyball-tournament-byu-beats-utah-tech/",
+          "publishedAt": "2026-12-04T05:51:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.deseret.com/resizer/v2/E7OVJSQOT5GWTHBNRYRSJWD6UM.JPG?focal=0%2C0&auth=b0ef958a575ed87111c1c69e0ecde42990b0e9803291c4bbeeee2573581e1ec0&width=630&height=331"
+        }
+      ]
+    }
+  ]
+}
