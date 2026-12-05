@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-05",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-05T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-05-midnight-01",
+          "type": "video",
+          "title": "NEW LDS TEMPLE VIDEO LEAKED?! December 2026 | Exclusive Never-Before-Seen Footage",
+          "summary": "Mormon News Roundup reports that EXCLUSIVE VIDEO DROP — DECEMBER 2026! A new LDS Temple video has surfaced, and we're giving you an exclusive first look.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/G2Y8PpBY6QI",
+          "publishedAt": "2026-12-05T05:00:28.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/G2Y8PpBY6QI/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-05-midnight-02",
+          "type": "article",
+          "title": "Area youth complete Church of Jesus Christ of Latter-day Saints trek",
+          "summary": "Times Observer reports for youth members of The Church of Jesus Christ of Latter-day Saints, participating in the ‘Trek’ was a transformative, life-changing experience.",
+          "source": "Times Observer",
+          "url": "https://www.timesobserver.com/news/community/2026/12/area-youth-complete-church-of-jesus-christ-of-latter-day-saints-trek/",
+          "publishedAt": "2026-12-05T07:32:42.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://ogden_images.s3.amazonaws.com/www.timesobserver.com/images/2026/12/04174940/Copy-of-Trek-001.jpeg"
+        },
+        {
+          "id": "2026-12-05-midnight-03",
+          "type": "article",
+          "title": "Texas A&M's title defense ends in five-set NCAA loss to BYU despite Kyndal Stowers' 30 kills",
+          "summary": "Yahoo Sports reports the defending national champion Aggies rallied from two sets down to force a fifth, but BYU hit.429 in the deciding set and advanced.",
+          "source": "Yahoo Sports",
+          "url": "https://sports.yahoo.com/womens-college-basketball/articles/texas-ms-title-defense-ends-072859897.html",
+          "publishedAt": "2026-12-05T07:28:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://s.yimg.com/lo/mysterio/api/361bc18d1f5737c4b9a39d1ae1ac9bff119c60b132df2014255cd5ff8955f8dd/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fhouston_chronicle_hearst_715%2F5d07d70c9cf7e65516827d3423fadfef.jpg"
+        },
+        {
+          "id": "2026-12-05-midnight-04",
+          "type": "article",
+          "title": "Santa Cruz Latter-day Saint stake appoints new presidency",
+          "summary": "The Mormon Newscast reports the Santa Cruz Stake of The Church of Jesus Christ of Latter-day Saints has sustained Cody Scott Hill as stake president, with Donald Scott as first counselor and Corey Aldridge as second counselor.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/santa-cruz-stake-presidency-change/",
+          "publishedAt": "2026-12-05T06:48:46.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://pressbanner.com/wp-content/uploads/sites/30/2026/12/Latter-day-Saints-1-new-leadership.jpg"
+        },
+        {
+          "id": "2026-12-05-midnight-05",
+          "type": "article",
+          "title": "How to watch no. 21 BYU Basketball vs. Northwestern",
+          "summary": "Vanquish The Foe reports that Your best source for quality BYU Cougars news, rumors, analysis, stats and scores from the fan perspective.",
+          "source": "Vanquish The Foe",
+          "url": "https://www.vanquishthefoe.com/byu-basketball/28272/how-to-watch-no-21-byu-hoops-cougars-basketball-vs-northwestern-wildcats-big-ten-12-peacock",
+          "publishedAt": "2026-12-05T08:49:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://platform.vanquishthefoe.com/wp-content/uploads/sites/174/2026/12/gettyimages-2306704108.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+        }
+      ]
+    }
+  ]
+}
