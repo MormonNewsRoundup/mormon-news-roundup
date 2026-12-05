@@ -70,6 +70,36 @@
           "thumbnailUrl": "https://platform.vanquishthefoe.com/wp-content/uploads/sites/174/2026/12/gettyimages-2306704108.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-05T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-05-noon-01",
+          "type": "video",
+          "title": "\"But It’s The Pelvic Thrust!\" | Articles of News | Episode 1082",
+          "summary": "The Cultural Hall reports that Halloween Shenanigans As Halloween approaches, the duo shares their family plans.",
+          "source": "The Cultural Hall",
+          "url": "https://www.youtube.com/watch?v=sHwhAsy6uaw",
+          "publishedAt": "2026-12-05T18:01:40.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/sHwhAsy6uaw/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-05-noon-02",
+          "type": "article",
+          "title": "BYU vs. Texas A&M: 2026 NCAA volleyball second round highlights",
+          "summary": "NCAA.com reports that Watch highlights from the five-set thriller between BYU and Texas A&M in the second round of the 2026 NCAA women's volleyball tournament.",
+          "source": "NCAA.com",
+          "url": "https://www.ncaa.com/video/volleyball-women/2026-12-05/byu-vs-texas-am-2026-ncaa-volleyball-second-round-highlights",
+          "publishedAt": "2026-12-05T06:05:29.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.ncaa.com/sites/default/files/public/thumbnails/2026-12/byu-tamu-highlights.jpg"
+        }
+      ]
     }
   ]
 }
