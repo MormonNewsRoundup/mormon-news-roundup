@@ -22,6 +22,48 @@
           "thumbnailUrl": "https://i3.ytimg.com/vi/N9FFFPP21uY/hqdefault.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-06T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-06-noon-01",
+          "type": "video",
+          "title": "Can Mormons Play GTA 6? Would Jesus Approve? #shorts",
+          "summary": "Are Mormons allowed to play Grand Theft Auto 6?",
+          "source": "Mormon Stories Podcast",
+          "url": "https://www.youtube.com/shorts/xw9ulM0NAhM",
+          "publishedAt": "2026-12-06T14:42:06.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/xw9ulM0NAhM/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-06-noon-02",
+          "type": "article",
+          "title": "Critical Thinking is Bad!",
+          "summary": "Wheat & Tares author argues that an opinion piece in the Deseret News regarding faith deconstruction raises questions about institutional messaging.",
+          "source": "Wheat & Tares",
+          "url": "https://wheatandtares.org/2026/12/06/critical-thinking-is-bad/",
+          "publishedAt": "2026-12-06T12:04:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://wheatandtares.org/wp-content/uploads/2026/12/mohamed_hassan-brain-10590935_1920.png"
+        },
+        {
+          "id": "2026-12-06-noon-03",
+          "type": "article",
+          "title": "Indiana loses bid for home game, will visit BYU with the winner facing No. 1 Georgia in Peach Bowl",
+          "summary": "Baltimore Sun reports that By MARK LONG Indiana will open the postseason defense of its national championship on the road — a decision that clearly irked Hoosiers coach Curt Cignetti.",
+          "source": "Baltimore Sun",
+          "url": "https://www.baltimoresun.com/2026/12/06/indiana-loses-bid-for-home-game-will-visit-byu-with-the-winner-facing-no-1-georgia-in-peach-bowl/",
+          "publishedAt": "2026-12-06T19:18:46.000Z",
+          "paywalled": true,
+          "tags": [],
+          "thumbnailUrl": "https://www.baltimoresun.com/wp-content/uploads/2026/12/Big_Ten_Championship_Football__88_228f3c-1.jpg?w=3124&h=2083"
+        }
+      ]
     }
   ]
 }
