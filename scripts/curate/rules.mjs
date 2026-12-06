@@ -276,7 +276,9 @@ export function repeatsHeadlineSource(candidate, prior, chosen) {
 /**
  * Last guard before an edition is written. Walks the picks in order and drops
  * any that would put a source in the newest 15 a second time, or tell the same
- * story as an earlier pick or a headline already live.
+ * story as an earlier pick or a headline already live. A later pick from a
+ * preferred source (the Tribune first, church-owned outlets last) replaces a
+ * weaker copy in this edition. Mormon News Roundup items are never dropped.
  */
 export function dropRepeats(picks, prior = []) {
   const accepted = [];
@@ -288,8 +290,24 @@ export function dropRepeats(picks, prior = []) {
     const pool = [...prior, ...accepted];
     if (repeatsHeadlineSource(item, pool, [])) continue;
     if (pool.some((other) => canonicalUrl(other.url || '') === canonicalUrl(item.url || ''))) continue;
-    if (headlineWindow([...pool, item]).includes(item)
-      && headlineWindow(pool).some((other) => similarTitle(other.title || '', item.title || ''))) continue;
+    if (headlineWindow([...pool, item]).includes(item)) {
+      const window = headlineWindow(pool);
+      const titleTwins = window.filter((other) => similarTitle(other.title || '', item.title || ''));
+      const entityTwins = window.filter((other) => (
+        !similarTitle(other.title || '', item.title || '')
+        && !isOwnSource(other)
+        && sameStory(other, item)
+      ));
+      const titleBlocks = titleTwins.some((other) => (
+        isOwnSource(other) || !accepted.includes(other) || sourcePreference(other) <= sourcePreference(item)
+      ));
+      const entityBlocks = entityTwins.some((other) => sourcePreference(other) <= sourcePreference(item));
+      if (titleBlocks || entityBlocks) continue;
+      for (const twin of [...titleTwins, ...entityTwins]) {
+        const index = accepted.indexOf(twin);
+        if (index >= 0) accepted.splice(index, 1);
+      }
+    }
     accepted.push(item);
   }
   return accepted;
@@ -503,6 +521,191 @@ export function similarTitle(left, right) {
   return shared / Math.min(a.size, b.size) >= 0.6;
 }
 
+const GENERIC_STORY_TOKENS = new Set([
+  'with', 'from', 'that', 'this', 'after', 'about', 'their', 'have', 'will', 'says', 'said',
+  'mormon', 'mormons', 'latter', 'saint', 'saints', 'church', 'jesus', 'christ', 'lds',
+  'temple', 'temples', 'news', 'report', 'reports', 'according', 'utah', 'county',
+  'official', 'officials', 'officially', 'member', 'members', 'faith', 'community',
+  'president', 'leader', 'leaders', 'people', 'year', 'years', 'next', 'another',
+  'first', 'second', 'third', 'into', 'over', 'under', 'more', 'than', 'been', 'were',
+  'when', 'what', 'where', 'which', 'while', 'also', 'just',
+]);
+
+const TEMPLE_PLACE_IGNORE = new Set([
+  'lds', 'mormon', 'latter', 'latterday', 'day', 'saint', 'saints', 'another', 'new',
+  'next', 'the', 'utah', 'county', 'city', 'planned', 'existing', 'dedicated',
+  'announced', 'future', 'local', 'area', 'community', 'stake', 'ward', 'first',
+  'second', 'third', 'house', 'open', 'construction', 'groundbreaking', 'ninth',
+  'tenth', 'eighth', 'seventh', 'sixth', 'fifth', 'fourth',
+  'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august',
+  'september', 'october', 'november', 'december', 'monday', 'tuesday', 'wednesday',
+  'thursday', 'friday', 'saturday', 'sunday', 'court', 'question', 'response',
+  'addition', 'fact', 'order', 'honor', 'snowstorm', 'winter', 'summer', 'spring',
+  'fall', 'video', 'footage', 'exclusive',
+]);
+
+const PLACE_FUNCTION_WORDS = new Set([
+  'for', 'the', 'and', 'of', 'with', 'amid', 'during', 'after', 'before', 'from',
+  'into', 'over', 'near', 'as', 'by', 'on', 'to', 'at',
+]);
+
+const PLACE_SECOND_WORDS = new Set([
+  'lake', 'springs', 'city', 'peak', 'diego', 'george', 'louis', 'quarters',
+  'hill', 'heights', 'grove', 'park', 'vista', 'beach', 'harbor', 'harbour',
+  'valley', 'ridge', 'falls', 'bay', 'island', 'west', 'east', 'north', 'south',
+  'antonio', 'francisco', 'jose', 'paulo', 'aires',
+]);
+
+const PLACE_PREFIX_WORDS = new Set(['mount', 'mt', 'st', 'saint', 'san', 'santa', 'fort', 'port', 'los', 'las']);
+
+const TEMPLE_ACTIONS = [
+  ['groundbreaking', /\b(ground\s*breaking|broke ground|breaks ground|breaking ground|construction kickoff|construction (?:begins|begun|underway|starts|started)|starts construction|begins construction|kickoff for .{0,40}temple|temple begins construction)\b/i],
+  ['dedication', /\b(dedicat(?:ion|ed|es|ing))\b/i],
+  ['open-house', /\bopen\s*hous(?:e|es)\b/i],
+  ['announced', /\b(announc(?:ed|es|ing)|plans to build|planned (?:new )?temple|new temple (?:planned|announced))\b/i],
+  ['renovation', /\b(renovat(?:ion|e|es|ing|ed)|retrofit|seismic)\b/i],
+];
+
+const INDEPENDENT_HOSTS = [
+  'apnews.com', 'ap.org', 'reuters.com', 'nytimes.com', 'washingtonpost.com', 'wsj.com',
+  'latimes.com', 'usatoday.com', 'npr.org', 'bbc.com', 'bbc.co.uk', 'cnn.com',
+  'nbcnews.com', 'abcnews.go.com', 'cbsnews.com', 'theguardian.com', 'religionnews.com',
+  'fox13now.com', 'kutv.com', 'abc4.com', 'good4utah.com', 'kuer.org', 'kjzz.org',
+  'politico.com', 'theatlantic.com',
+];
+
+const INDEPENDENT_SOURCE_RE =
+  /\b(associated press|ap news|reuters|new york times|washington post|wall street journal|los angeles times|usa today|\bnpr\b|\bbbc\b|\bcnn\b|nbc news|abc news|cbs news|the guardian|religion news service|fox 13|\bkutv\b|abc ?4|\bkuer\b|\bkjzz\b)\b/i;
+
+const FRIENDLY_HOSTS = ['ldsliving.com'];
+const FRIENDLY_SOURCE_RE = /\blds living\b/i;
+
+function storyText(item) {
+  return [item?.title, item?.summary, item?.description].filter(Boolean).join('. ');
+}
+
+function distinctiveTokens(text) {
+  return new Set(
+    String(text || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((word) => word.length > 3 && !GENERIC_STORY_TOKENS.has(word)),
+  );
+}
+
+/** High overlap of distinctive words in the title plus summary. Kept strict so generic temple or church wording does not merge two stories. */
+export function similarStoryText(left, right) {
+  const a = distinctiveTokens(storyText(left));
+  const b = distinctiveTokens(storyText(right));
+  if (a.size < 2 || b.size < 2) return false;
+  let shared = 0;
+  for (const word of a) if (b.has(word)) shared += 1;
+  return shared >= 3 && shared / Math.min(a.size, b.size) >= 0.5;
+}
+
+function normalizePlace(name) {
+  const cleaned = String(name || '')
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const parts = cleaned
+    .split(' ')
+    .filter((word) => word && !TEMPLE_PLACE_IGNORE.has(word) && !PLACE_FUNCTION_WORDS.has(word));
+  if (!parts.length) return '';
+  if (parts.length >= 2 && (PLACE_PREFIX_WORDS.has(parts[0]) || PLACE_SECOND_WORDS.has(parts[1]))) {
+    return parts.slice(0, 2).join(' ');
+  }
+  return parts[0];
+}
+
+function extractTemplePlaces(text) {
+  const places = new Set();
+  const raw = String(text || '');
+  const patterns = [
+    /\b([A-Za-z][A-Za-z.'’-]+(?:\s+[A-Za-z][A-Za-z.'’-]+){0,3})\s+(?:utah\s+)?temples?\b/gi,
+    /\btemples?\b(?:[^.]{0,60}?)\bin\s+([A-Za-z][A-Za-z.'’-]+(?:\s+[A-Za-z][A-Za-z.'’-]+)?)/gi,
+    /\bin\s+([A-Za-z][A-Za-z.'’-]+(?:\s+[A-Za-z][A-Za-z.'’-]+)?)\b(?:[^.]{0,80}?)\btemples?\b/gi,
+  ];
+  for (const pattern of patterns) {
+    for (const match of raw.matchAll(pattern)) {
+      const place = normalizePlace(match[1]);
+      if (place.length >= 3) places.add(place);
+    }
+  }
+  return places;
+}
+
+function extractTempleActions(text) {
+  const actions = new Set();
+  const raw = String(text || '');
+  for (const [name, pattern] of TEMPLE_ACTIONS) {
+    if (pattern.test(raw)) actions.add(name);
+  }
+  return actions;
+}
+
+export function sameTempleEvent(left, right) {
+  const leftPlaces = extractTemplePlaces(storyText(left));
+  const rightPlaces = extractTemplePlaces(storyText(right));
+  if (![...leftPlaces].some((place) => rightPlaces.has(place))) return false;
+  const leftActions = extractTempleActions(storyText(left));
+  const rightActions = extractTempleActions(storyText(right));
+  for (const action of leftActions) if (rightActions.has(action)) return true;
+  return false;
+}
+
+/**
+ * True when two items cover the same event: near-identical titles, high
+ * title-and-summary overlap, or the same key entities (a temple place plus
+ * the same action, such as a groundbreaking).
+ */
+export function sameStory(left, right) {
+  if (similarTitle(left?.title || '', right?.title || '')) return true;
+  if (similarStoryText(left, right)) return true;
+  return sameTempleEvent(left, right);
+}
+
+export function isIndependentOutlet(item) {
+  const host = hostOf(item?.url || '');
+  if (INDEPENDENT_HOSTS.some((name) => host === name || host.endsWith(`.${name}`))) return true;
+  return INDEPENDENT_SOURCE_RE.test(item?.source || '');
+}
+
+export function isChurchFriendly(item) {
+  if (item?.church || isChurch(item?.source || '', item?.url || '')) return true;
+  const host = hostOf(item?.url || '');
+  if (FRIENDLY_HOSTS.some((name) => host === name || host.endsWith(`.${name}`))) return true;
+  return FRIENDLY_SOURCE_RE.test(item?.source || '');
+}
+
+/**
+ * Lower is better: Salt Lake Tribune, then independent outlets, then everyone
+ * else, then church-owned or church-friendly sources.
+ */
+export function sourcePreference(item) {
+  if (item?.tribune || isTribune(item?.source || '', item?.url || '', item?.show)) return 0;
+  if (isIndependentOutlet(item)) return 1;
+  if (isChurchFriendly(item)) return 3;
+  return 2;
+}
+
+function storyTwins(item, others) {
+  return others.filter((other) => {
+    if (isOwnSource(other)) return similarTitle(other.title || '', item.title || '');
+    return sameStory(other, item);
+  });
+}
+
+function hasEqualOrBetterStory(candidate, others) {
+  if (isOwnSource(candidate)) return false;
+  return storyTwins(candidate, others).some((other) => (
+    isOwnSource(other) || sourcePreference(other) <= sourcePreference(candidate)
+  ));
+}
+
 export function countsOf(items) {
   const counts = {
     total: items.length,
@@ -568,6 +771,8 @@ export function rejectionReason(candidate, existing, chosen, options = {}) {
   }
   if (combined.some((item) => similarTitle(item.title, candidate.title))) return 'duplicate-story';
   if (headlineWindow(prior).some((item) => similarTitle(item.title || '', candidate.title))) return 'duplicate-story';
+  if (hasEqualOrBetterStory(candidate, combined)) return 'duplicate-story';
+  if (hasEqualOrBetterStory(candidate, headlineWindow(prior))) return 'duplicate-story';
   const counts = countsOf(combined);
   if (counts.total >= LIMITS.total && !candidate.ownChannel) return 'total-cap';
   if (candidate.type === 'article' && counts.article >= LIMITS.articleMax) return 'article-cap';
@@ -604,10 +809,11 @@ export function chooseItems(pool, existing, options) {
   }
   const chosen = [];
   const take = (item, extra = {}) => {
-    const churchTwin = chosen.find((entry) => entry.church && !item.church && similarTitle(entry.title, item.title));
-    const withoutTwin = churchTwin ? chosen.filter((entry) => entry !== churchTwin) : chosen;
+    const twins = isOwnSource(item) ? [] : chosen.filter((entry) => !isOwnSource(entry) && sameStory(entry, item));
+    if (twins.some((entry) => sourcePreference(entry) <= sourcePreference(item))) return false;
+    const withoutTwin = twins.length ? chosen.filter((entry) => !twins.includes(entry)) : chosen;
     if (rejectionReason(item, existing, withoutTwin, { ...options, ...extra })) return false;
-    if (churchTwin) chosen.splice(chosen.indexOf(churchTwin), 1);
+    for (const twin of twins) chosen.splice(chosen.indexOf(twin), 1);
     chosen.push(item);
     return true;
   };
