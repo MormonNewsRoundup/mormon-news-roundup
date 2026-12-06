@@ -22,7 +22,10 @@ import {
   isTitleEcho,
   redditImagesEnabled,
   rejectionReason,
+  sameStory,
+  similarTitle,
   sourceKey,
+  sourcePreference,
   stripPublisherSuffix,
   templateSummary,
   usableSummary,
@@ -542,4 +545,56 @@ test('the source card is a 1280x720 jpeg with no brand text', async () => {
   assert.ok(jpeg, 'ffmpeg and a font are required');
   assert.deepEqual(imageSize(jpeg), { width: 1280, height: 720 });
   assert.ok(jpeg.length < 300 * 1024);
+});
+
+test('same-story detection prefers the Salt Lake Tribune over Deseret News', () => {
+  const tribune = candidate({
+    candidateId: 'trib-lehi',
+    source: 'The Salt Lake Tribune',
+    url: 'https://www.sltrib.com/religion/2026/12/05/snowy-groundbreaking-launches/',
+    title: 'Snow doesn’t stop the construction kickoff for another LDS temple',
+    summary: "The Salt Lake Tribune reports that Latter-day Saints broke ground in Lehi for the faith's ninth planned or existing temple in Utah County amid a snowstorm.",
+    tribune: true,
+    newsy: true,
+    publishedAt: '2026-12-05T22:09:28.000Z',
+  });
+  const deseret = candidate({
+    candidateId: 'deseret-lehi',
+    source: 'Deseret News',
+    url: 'https://www.deseret.com/faith/2026/12/05/church-of-jesus-christs-starts-construction-of-lehi-utah-temple/',
+    title: 'Utah’s next Latter-day Saint temple begins construction in Lehi',
+    summary: 'Deseret News reports that Construction of the Lehi Utah Temple is now officially underway.',
+    church: true,
+    publishedAt: '2026-12-06T02:58:00.000Z',
+  });
+  const leaked = candidate({
+    candidateId: 'mnr-leak',
+    type: 'video',
+    source: 'Mormon News Roundup',
+    url: 'https://www.youtube.com/shorts/G2Y8PpBY6QI',
+    title: 'NEW LDS TEMPLE VIDEO LEAKED?! December 2026 | Exclusive Never-Before-Seen Footage',
+    summary: 'Mormon News Roundup reports that a new LDS Temple video has surfaced.',
+    ownChannel: true,
+    show: 'own-channel',
+    publishedAt: '2026-12-05T05:00:28.000Z',
+  });
+  const dedication = candidate({
+    candidateId: 'lehi-dedication',
+    source: 'Church News',
+    url: 'https://www.thechurchnews.com/temples/lehi-dedicated/',
+    title: 'Lehi Utah Temple is dedicated after three days of ceremonies',
+    summary: 'Church News reports that the Lehi Utah Temple was dedicated this weekend.',
+    church: true,
+  });
+  assert.equal(similarTitle(tribune.title, deseret.title), false);
+  assert.equal(sameStory(tribune, deseret), true);
+  assert.equal(sameStory(tribune, dedication), false);
+  assert.equal(sameStory(tribune, leaked), false);
+  assert.equal(sourcePreference(tribune), 0);
+  assert.equal(sourcePreference(deseret), 3);
+  assert.deepEqual(chooseItems([deseret, tribune], [], openCaps).map((item) => item.candidateId), ['trib-lehi']);
+  assert.deepEqual(dropRepeats([deseret, tribune]).map((item) => item.candidateId), ['trib-lehi']);
+  assert.equal(rejectionReason(tribune, [], [], { headlineItems: [deseret] }), '');
+  assert.equal(rejectionReason(deseret, [], [], { headlineItems: [tribune] }), 'duplicate-story');
+  assert.deepEqual(dropRepeats([leaked, tribune]).map((item) => item.candidateId), ['mnr-leak', 'trib-lehi']);
 });
