@@ -98,6 +98,30 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://www.ncaa.com/sites/default/files/public/thumbnails/2026-12/byu-tamu-highlights.jpg"
+        },
+        {
+          "id": "2026-12-05-noon-03",
+          "type": "article",
+          "title": "Snow doesn’t stop the construction kickoff for another LDS temple",
+          "summary": "The Salt Lake Tribune reports that Latter-day Saints broke ground in Lehi for the faith's ninth planned or existing temple in Utah County amid a snowstorm.",
+          "source": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/religion/2026/12/05/snowy-groundbreaking-launches/",
+          "publishedAt": "2026-12-05T22:09:28.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.sltrib.com/resizer/v2/BNXBTWNUIREH5MPEGMZM6YQX24.jpg?auth=7c701d895814758f76c44610027d232a86bd8650dd7523e64ed2b2f73d58b7aa&width=1200&height=630&quality=88&smart=true"
+        },
+        {
+          "id": "2026-12-05-noon-04",
+          "type": "article",
+          "title": "Utah’s next Latter-day Saint temple begins construction in Lehi",
+          "summary": "Deseret News reports that Construction of the Lehi Utah Temple is now officially underway.",
+          "source": "Deseret News",
+          "url": "https://www.deseret.com/faith/2026/12/05/church-of-jesus-christs-starts-construction-of-lehi-utah-temple/",
+          "publishedAt": "2026-12-06T02:58:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.deseret.com/resizer/v2/W6WO3N6FYVEN3BQA2DGZNW2HHA.JPG?focal=0%2C0&auth=fab61d1fe306192a4fa366f7cae83adcffbfd39adefa27936b28ce532997b8ba&width=630&height=331"
         }
       ]
     }
