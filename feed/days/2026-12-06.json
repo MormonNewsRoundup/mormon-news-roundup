@@ -9,17 +9,17 @@
         {
           "id": "2026-12-06-midnight-01",
           "type": "video",
-          "title": "Why Mormon Leaders are WHITE",
-          "summary": "Mormon News Roundup questions why the top leadership of The Church of Jesus Christ of Latter-day Saints does not reflect its worldwide membership.",
+          "title": "A Mormon Missionary Training Center President, a Secret Recording & Decades of Unanswered Questions",
+          "summary": "Mormon News Roundup discusses a former president of the Missionary Training Center, allegations of sexual assault, a secretly recorded hotel conversation, police interviews, a federal lawsuit, and decades of unanswered questions.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/N9FFFPP21uY",
-          "publishedAt": "2026-12-06T05:00:18.000Z",
+          "url": "https://www.youtube.com/watch?v=Q1ghqDv1UiI",
+          "thumbnailUrl": "https://i2.ytimg.com/vi/Q1ghqDv1UiI/hqdefault.jpg",
+          "publishedAt": "2026-12-07T02:30:06.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i3.ytimg.com/vi/N9FFFPP21uY/hqdefault.jpg"
+          ]
         }
       ]
     },
@@ -62,6 +62,30 @@
           "paywalled": true,
           "tags": [],
           "thumbnailUrl": "https://www.baltimoresun.com/wp-content/uploads/2026/12/Big_Ten_Championship_Football__88_228f3c-1.jpg?w=3124&h=2083"
+        },
+        {
+          "id": "2026-12-06-noon-04",
+          "type": "article",
+          "title": "Advent Week 2: Opportunity",
+          "summary": "By Common Consent author writes about celebrating the second week of Advent and the religious Christmas season.",
+          "source": "By Common Consent",
+          "url": "https://bycommonconsent.com/2026/12/06/advent-week-2-opportunity/",
+          "publishedAt": "2026-12-06T21:25:35.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/kalisa-veer-_XEc9Q5uARg-unsplash.jpg"
+        },
+        {
+          "id": "2026-12-06-noon-05",
+          "type": "article",
+          "title": "History Colorado highlights minds behind South Park, The Book of Mormon in new exhibit",
+          "summary": "CBS News reports a new exhibition at the Colorado History Museum celebrates the work of two Coloradans, Trey Parker and Matt Stone, who are the minds behind the TV show.",
+          "source": "CBS News",
+          "url": "https://www.cbsnews.com/colorado/news/history-colorado-south-park-book-of-mormon-new-exhibit/",
+          "publishedAt": "2026-12-07T00:23:46.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/07/9f0bf337-5fc1-4f0c-82c0-3754d120721c/thumbnail/1200x630/daf803c3575dc1bccfc684e5df7175c9/south-park-exhibit-17.jpg"
         }
       ]
     }
