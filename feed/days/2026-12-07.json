@@ -34,6 +34,72 @@
           "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-07-midnight-02.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-07T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-07-noon-01",
+          "type": "video",
+          "title": "Is the Deseret News Celebrating Mockery?",
+          "summary": "Generally Unquotable examines a Deseret News piece discussing Latter-day Saint content creators utilizing humor to defend their faith.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=VIi0XDXE7m8",
+          "publishedAt": "2026-12-07T16:00:03.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/VIi0XDXE7m8/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-07-noon-02",
+          "type": "video",
+          "title": "From “I’m a Mormon” to “A Victory for Satan” & The Lawyer Claim Keystone Had to Correct",
+          "summary": "The LDS Church once paid to put “I’m a Mormon” on billboards.",
+          "source": "Mormon Discussion Inc.",
+          "url": "https://www.youtube.com/watch?v=ZHRJoGbHfqg",
+          "publishedAt": "2026-12-07T20:16:11.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/ZHRJoGbHfqg/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-07-noon-03",
+          "type": "article",
+          "title": "Nina Garfield urges sharing the meaning of Jesus Christ at Christmas",
+          "summary": "The Mormon Newscast reports that Nina M. Garfield, first counselor in the Primary general presidency, spoke at the First Presidency’s Christmas devotional about how learning about Jesus Christ changed the meaning of Christmas for her.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/nina-garfield-christmas-devotional-baby-jesus-2026/",
+          "publishedAt": "2026-12-07T08:48:46.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.thechurchnews.com/resizer/v2/2D3HVZEGI5CBJFIXRGNIOHMDCI.jpeg?focal=1447%2C1232&auth=0511aaadf439ef818bd39b1492cd508302c3c7469772cb007534376ab04b640f&width=630&height=331"
+        },
+        {
+          "id": "2026-12-07-noon-04",
+          "type": "article",
+          "title": "CFM 12/14-12/20: Thoughts and Poetry for “I Have Loved You, Saith the Lord”",
+          "summary": "Times & Seasons writes in a post that the love of the Lord for us is often something misunderstood, since the traditional view of God found in western culture is of a God that is like an earthly ruler, arbitrary and capricious, giving out commands that we must obey.",
+          "source": "Times & Seasons",
+          "url": "https://timesandseasons.org/index.php/2026/12/cfm-12-14-12-20-thoughts-and-poetry-for-i-have-loved-you-saith-the-lord/",
+          "publishedAt": "2026-12-07T13:00:56.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://timesandseasons.org/wp-content/uploads/2026/12/IMG_5114.webp"
+        },
+        {
+          "id": "2026-12-07-noon-05",
+          "type": "article",
+          "title": "Church of Jesus Christ creates 16 missions in Africa, one in Marshall Islands",
+          "summary": "KUTV CBS 2 provides local news, weather forecasts, traffic updates, notices of events and items of interest in the community, sports and entertainment programming for Salt Lake City and nearby towns and communities in the Great Salt Lake area, including Jordan Meadows, Millcreek, Murray, Holladay, Kearns, West.",
+          "source": "KUTV",
+          "url": "https://kutv.com/news/local/church-of-jesus-christ-creates-16-missions-in-africa-one-in-marshall-islands",
+          "publishedAt": "2026-12-07T18:41:46.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://kutv.com/resources/media2/16x9/960/1320/center/90/8b52d04a-0c9a-4677-928c-ff7fb5395128-b8c63b735b0c915444f0c6618b7a24f0d5639c88.jpeg"
+        }
+      ]
     }
   ]
 }
