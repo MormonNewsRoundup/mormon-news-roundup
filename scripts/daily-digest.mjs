@@ -149,12 +149,21 @@ async function main() {
   if (MODE === 'test') {
     const to = (process.env.DIGEST_TEST_EMAIL || '').trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) throw new Error('DIGEST_TEST_EMAIL is missing or not an email address.');
-    // A one-off transactional copy. The campaign unsubscribe tag only works in campaigns.
-    const html = buildDigestHtml(stories, now, { unsubscribeTag: 'https://mormonnewsroundup.org' });
-    await brevo('/smtp/email', {
+    // A campaign test, not a transactional message. {{ unsubscribe }} is filled
+    // in only for campaigns, and it removes the reader from this list.
+    const list = await findList();
+    const campaign = await brevo('/emailCampaigns', {
       method: 'POST',
-      body: { sender: SENDER, to: [{ email: to }], subject: `[Test] ${subject}`, htmlContent: html },
+      body: {
+        name: `${campaignName(date)} test ${now.getTime()}`,
+        subject: `[Test] ${subject}`,
+        previewText: 'The top Mormon news stories this morning.',
+        sender: SENDER,
+        htmlContent: buildDigestHtml(stories, now),
+        recipients: { listIds: [Number(list.id)] },
+      },
     });
+    await brevo(`/emailCampaigns/${campaign.id}/sendTest`, { method: 'POST', body: { emailTo: [to] } });
     log('Test copy sent to the test address only.');
     summary('Test copy sent to the test address only. No subscribers were emailed.');
     return;

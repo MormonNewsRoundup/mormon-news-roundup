@@ -137,9 +137,19 @@ export function displaySource(item) {
   return decodeEntities(item.channel || item.source || '').trim();
 }
 
+/** Headline text for the email. Drops #shorts and other #tags, then leftover separators. */
+export function emailTitle(title) {
+  let text = decodeEntities(title).replace(/#\w+/g, ' ');
+  text = text.replace(/\s+/g, ' ').trim();
+  text = text.replace(/(?:\s*[-|–—]+\s*)+$/u, '').trim();
+  text = text.replace(/(?:\s+[.…,;:]+)+$/u, '').trim();
+  return text.replace(/\s+/g, ' ').trim();
+}
+
 export function subjectFor(stories) {
-  const lead = decodeEntities(stories[0]?.title ?? '').replace(/\s+/g, ' ').trim();
-  const short = lead.length > 70 ? `${lead.slice(0, 70).replace(/\s+\S*$/, '')}…` : lead;
+  const lead = emailTitle(stories[0]?.title ?? '');
+  const clipped = lead.length > 70 ? lead.slice(0, 70).replace(/\s+\S*$/, '') : lead;
+  const short = emailTitle(clipped);
   return short ? `Today's Mormon News: ${short}` : "Today's Mormon News";
 }
 
@@ -163,7 +173,7 @@ export function buildDigestHtml(stories, now, { unsubscribeTag = '{{ unsubscribe
   const cream = '#F6F1E7';
   const rows = stories
     .map((item) => {
-      const title = escapeHtml(decodeEntities(item.title).replace(/\s+/g, ' ').trim());
+      const title = escapeHtml(emailTitle(item.title));
       const source = escapeHtml(displaySource(item));
       const line = escapeHtml(oneLine(item.summary));
       const url = escapeHtml(item.url);
@@ -208,7 +218,7 @@ export function buildDigestHtml(stories, now, { unsubscribeTag = '{{ unsubscribe
 /** Plain-text twin for the job summary and dry runs. */
 export function buildDigestText(stories) {
   return stories
-    .map((item, index) => `${index + 1}. ${decodeEntities(item.title).trim()}\n   ${displaySource(item)}: ${oneLine(item.summary)}\n   ${item.url}`)
+    .map((item, index) => `${index + 1}. ${emailTitle(item.title)}\n   ${displaySource(item)}: ${oneLine(item.summary)}\n   ${item.url}`)
     .join('\n\n')
     .concat(`\n\nGet the app: ${APP_STORE_URL}`);
 }

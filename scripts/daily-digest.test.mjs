@@ -4,12 +4,14 @@ import test from 'node:test';
 import {
   DIGEST_MAX_STORIES,
   buildDigestHtml,
+  buildDigestText,
   campaignName,
   easternClock,
   isMorningWindow,
   oneLine,
   pickDigestStories,
   rankStories,
+  emailTitle,
   subjectFor,
 } from './digest/build.mjs';
 
@@ -97,6 +99,23 @@ test('summaries become one clean line', () => {
   assert.equal(oneLine(''), '');
 });
 
+test('hashtags are stripped from email headlines', () => {
+  assert.equal(emailTitle('Joseph Smith Claimed He Outdid Jesus #shorts'), 'Joseph Smith Claimed He Outdid Jesus');
+  assert.equal(emailTitle('A #lds story about #mormon history'), 'A story about history');
+  assert.equal(emailTitle('Temple news | #shorts'), 'Temple news');
+  assert.equal(emailTitle('Temple news - #Shorts'), 'Temple news');
+  assert.equal(emailTitle('One   two #lds'), 'One two');
+  assert.equal(emailTitle('#shorts'), '');
+
+  const now = new Date('2026-12-02T12:05:00Z');
+  const stories = [item('h', 'WWD', 1, now, { title: 'Beauty evolution #shorts | ' })];
+  assert.equal(subjectFor(stories), "Today's Mormon News: Beauty evolution");
+  const html = buildDigestHtml(stories, now);
+  assert.match(html, /Beauty evolution/);
+  assert.equal(html.includes('#shorts'), false);
+  assert.equal(buildDigestText(stories).includes('#shorts'), false);
+});
+
 test('the email has each headline, source, link, the App Store link, and the unsubscribe tag', () => {
   const now = new Date('2026-12-02T12:05:00Z');
   const stories = [
@@ -109,6 +128,7 @@ test('the email has each headline, source, link, the App Store link, and the uns
   assert.match(html, /https:\/\/example\.com\/x/);
   assert.match(html, /https:\/\/apps\.apple\.com\/app\/id6828436962/);
   assert.match(html, /href="\{\{ unsubscribe \}\}"/);
+  assert.equal(html.includes('https://mormonnewsroundup.org'), false);
   assert.match(html, /Summary for story x, with enough words to be a sentence\./);
   assert.ok(!html.includes('Second sentence'));
   assert.equal(subjectFor(stories), "Today's Mormon News: Church <b>news</b> & more");
