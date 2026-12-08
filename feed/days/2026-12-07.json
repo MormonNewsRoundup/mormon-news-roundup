@@ -9,17 +9,17 @@
         {
           "id": "2026-12-07-midnight-01",
           "type": "video",
-          "title": "My Favorite Moments From LDS General Conference Priesthood Sessions 😂 Men Speaking to Men!",
-          "summary": "Mormon News Roundup shares a compilation video revisiting memorable moments from LDS General Conference priesthood sessions.",
+          "title": "Joseph Smith’s Final Stand: What REALLY Happened at Carthage Jail",
+          "summary": "Mormon News Roundup reports for generations, Joseph Smith’s death at Carthage Jail has been remembered by Latter-day Saints as a martyrdom—a willing sacrifice for his faith and testimony.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/MtOQxyQDNmM",
-          "publishedAt": "2026-12-07T05:00:28.000Z",
+          "url": "https://www.youtube.com/watch?v=PkYUlq168OU",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/PkYUlq168OU/hqdefault.jpg",
+          "publishedAt": "2026-12-08T02:30:10.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i2.ytimg.com/vi/MtOQxyQDNmM/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-07-midnight-02",
@@ -98,6 +98,55 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://kutv.com/resources/media2/16x9/960/1320/center/90/8b52d04a-0c9a-4677-928c-ff7fb5395128-b8c63b735b0c915444f0c6618b7a24f0d5639c88.jpeg"
+        },
+        {
+          "id": "2026-12-07-noon-06",
+          "type": "article",
+          "title": "BYU fans rally behind Cougars for first-ever home playoff game as national title hopes build in Provo",
+          "summary": "Fox 13 reports that It's the first time the Cougars are hosting a playoff game in program history.",
+          "source": "Fox 13",
+          "url": "https://www.fox13now.com/news/local-news/provo/byu-fans-rally-behind-cougars-for-first-ever-home-playoff-game-as-national-title-hopes-build-in-provo",
+          "publishedAt": "2026-12-08T04:39:15.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://ewscripps.brightspotcdn.com/dims4/default/9cb28f1/2147483647/strip/true/crop/1280x672+0+24/resize/1200x630!/quality/90/?url=https%3A%2F%2Fcf.cdn.uplynk.com%2Fausw2%2Fslices%2F352%2Fef205c0e5ea14d77944cbd6904335118%2F35242834d6084f72b283506ac41ffd99%2Fposter_62704e6886c84376a16b5c55607340fb.jpg"
+        },
+        {
+          "id": "2026-12-07-noon-07",
+          "type": "article",
+          "title": "Big 12 basketball: Mercy Miller shows none; BYU gets its point guard back",
+          "summary": "Deseret News reports that Elsewhere, Utah’s Taison Chatman scored 29 in two games, 7 of 11 from 3.",
+          "source": "Deseret News",
+          "url": "https://www.deseret.com/sports/2026/12/07/byu-cougars-utah-utes-big-12-roundup/",
+          "publishedAt": "2026-12-07T22:30:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.deseret.com/resizer/v2/EQH3XFADIJB7TCMRUXEDAVQZIY.jpg?focal=0%2C0&auth=a6fc7b36cb03eff891d344836ccc8a80cbb2354b58da385db8054f63525748f3&width=630&height=331"
+        },
+        {
+          "id": "2026-12-07-noon-08",
+          "type": "article",
+          "title": "Striking while ‘the iron is hot’? LDS Church announces 16 new missions.",
+          "summary": "The Salt Lake Tribune reports the LDS Church continues to expand its missionary efforts in Africa, its proselytizing powerhouse.",
+          "source": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/religion/2026/12/07/lds-church-announced-16-new/",
+          "publishedAt": "2026-12-07T21:34:15.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.sltrib.com/resizer/v2/QGLFCWWJPBDZRILUJA5BIK6YUQ.jpeg?auth=9d0cdd60a40a13efc3dd27e800aa9b58f32e9eeed6355b489986a8091ffd726a&width=1200&height=630&quality=88&smart=true"
+        },
+        {
+          "id": "2026-12-07-noon-09",
+          "type": "podcast",
+          "title": "Are Utah Mormons Becoming More Democrat? – Gabi Finlayson | Ep. 2245",
+          "summary": "Are Utah Mormons becoming more Republican, or is a blue wave beginning to take shape?",
+          "source": "Mormon Stories Podcast",
+          "url": "https://podcasters.spotify.com/pod/show/mormonstories/episodes/Are-Utah-Mormons-Becoming-More-Democrat---Gabi-Finlayson--Ep--2245-e3touft",
+          "publishedAt": "2026-12-07T22:00:01.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo400/41473873/41473873-1774439840527-6498221cff4b5.jpg",
+          "audioUrl": "https://traffic.megaphone.fm/APO6838592899.mp3"
         }
       ]
     }
