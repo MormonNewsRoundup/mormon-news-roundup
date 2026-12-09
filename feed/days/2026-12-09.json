@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-09",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-09T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-09-midnight-01",
+          "type": "video",
+          "title": "The Mormon Church Erased Their Own Satan",
+          "summary": "Mormon News Roundup discusses an actor who played Lucifer in temple endowment films and later experienced a faith crisis.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/BpQDETmOaMM",
+          "publishedAt": "2026-12-09T05:00:22.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/BpQDETmOaMM/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-09-midnight-02",
+          "type": "article",
+          "title": "Utah lawmakers approve $1 million for Salt Lake Temple open-house visitor campaign",
+          "summary": "The Mormon Newscast reports that Utah lawmakers approved $1 million in state funding for a visitor-experience campaign during the Salt Lake Temple open house.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/salt-lake-temple-open-house-visitor-marketing-funding/",
+          "publishedAt": "2026-12-09T10:30:59.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://img.ksl.com/slc/3210/321057/32105788.jpeg?filter=kslv2/responsive_story_lg"
+        },
+        {
+          "id": "2026-12-09-midnight-03",
+          "type": "article",
+          "title": "Twin Cedars Boys Get First Win, Girls Fall To Mormon Trail",
+          "summary": "KNIA - KRLS reports the Twin Cedars Girls Basketball Squad fell to Mormon Trail 54-15 while the boys picked up their first win of the season 46-34 over the other Saints in the Bluegrass Conference.",
+          "source": "KNIA - KRLS",
+          "url": "https://www.kniakrls.com/twin-cedars-boys-get-first-win-girls-fall-to-mormon-trail/",
+          "publishedAt": "2026-12-09T11:58:53.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2779/2026/04/01092836/twincedars1000x563.jpg"
+        },
+        {
+          "id": "2026-12-09-midnight-04",
+          "type": "article",
+          "title": "The Other Ancestor",
+          "summary": "Times & Seasons author writes about prominent ancestors and theological kinship structures.",
+          "source": "Times & Seasons",
+          "url": "https://timesandseasons.org/index.php/2026/12/the-other-ancestor/",
+          "publishedAt": "2026-12-09T10:14:06.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://timesandseasons.org/wp-content/uploads/2026/11/the-other-ancestor-800x400.jpg"
+        }
+      ]
+    }
+  ]
+}

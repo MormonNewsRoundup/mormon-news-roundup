@@ -9,17 +9,17 @@
         {
           "id": "2026-12-08-midnight-01",
           "type": "video",
-          "title": "The 1990 LDS Temple Film Is Getting a REMASTER! | Opening Scene Sneak Peek",
-          "summary": "Mormon News Roundup provides a first look at the opening of the 1990 LDS Temple Endowment film, which is undergoing a visual restoration.",
+          "title": "TOP 30 CRAZIEST CSPAN CALL-INS ABOUT MORMONISM! | Mitt Romney, Magic Underwear & Planet Kolob",
+          "summary": "You can't make this stuff up! Welcome to the TOP 30 CRAZIEST CSPAN CALL-INS REGARDING MORMONISM — a supercut of some of the most outrageous, bizarre, hilarious, and downright unbelievable rants ever aired on CSPAN.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/6E0SuTw6cAQ",
-          "publishedAt": "2026-12-08T05:00:13.000Z",
+          "url": "https://www.youtube.com/watch?v=3LbAlPsRefA",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/3LbAlPsRefA/hqdefault.jpg",
+          "publishedAt": "2026-12-09T02:30:06.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i3.ytimg.com/vi/6E0SuTw6cAQ/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-08-midnight-02",
@@ -98,6 +98,42 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://ewscripps.brightspotcdn.com/dims4/default/920bb15/2147483647/strip/true/crop/6000x3150+0+28/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Fe5%2F7c%2F34ba85cf4008aef39749ce5cf005%2Fap26284023202275.jpg"
+        },
+        {
+          "id": "2026-12-08-noon-06",
+          "type": "article",
+          "title": "Latter-day Saints donate 40,000 pounds of food to Kings County pantries",
+          "summary": "The Hanford Sentinel reports that Latter-day Saints donated 40,000 pounds of food to Kings County pantries.",
+          "source": "Hanford Sentinel",
+          "url": "https://hanfordsentinel.com/news/local/latter-day-saints-donate-40-000-pounds-of-food-to-kings-county-pantries/article_7774f32c-a4d1-432c-8efb-1dd5efe8bb31.html",
+          "publishedAt": "2026-12-09T01:00:00.000Z",
+          "paywalled": true,
+          "tags": [],
+          "thumbnailUrl": "https://bloximages.chicago2.vip.townnews.com/hanfordsentinel.com/content/tncms/assets/v3/editorial/b/d8/bd8f7264-f853-4547-9ac6-4dc285318727/6b1874227e7a9.image.jpg?crop=1836%2C964%2C0%2C82&resize=1200%2C630&order=crop%2Cresize"
+        },
+        {
+          "id": "2026-12-08-noon-07",
+          "type": "article",
+          "title": "Mission accomplished: LDS Church ends 9 million-pound food donation campaign with one final delivery",
+          "summary": "The Salt Lake Tribune reports from Hawaii to Harlem, the church’s donations reached food banks and Americans in all 50 states.",
+          "source": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/religion/2026/12/08/lds-church-makes-its-250th-food/",
+          "publishedAt": "2026-12-08T19:02:59.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.sltrib.com/resizer/v2/ATX5NDFU25EORJ77Q7PSXWAE5I.JPG?auth=1f559e6721a332cdc5f0a46aee206c1ef319189cf24c5f309bc744d30f7ad6c0&width=1200&height=630&quality=88&smart=true"
+        },
+        {
+          "id": "2026-12-08-noon-08",
+          "type": "article",
+          "title": "College GameDay announces night show for BYU's first-ever home playoff game",
+          "summary": "KUTV CBS 2 provides local news, weather forecasts, traffic updates, notices of events and items of interest in the community, sports and entertainment programming for Salt Lake City and nearby towns and communities in the Great Salt Lake area, including Jordan Meadows, Millcreek, Murray, Holladay, Kearns, West.",
+          "source": "KUTV",
+          "url": "https://kutv.com/news/local/college-gameday-announces-night-show-for-byus-first-ever-home-playoff-game",
+          "publishedAt": "2026-12-08T19:46:55.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://kutv.com/resources/media2/16x9/1920/1320/center/90/b31150e9-d453-4ee5-b5ae-ca41ac83a5b7-LEAH3822_frame_687.jpeg"
         }
       ]
     }
