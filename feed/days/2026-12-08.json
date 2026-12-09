@@ -34,6 +34,72 @@
           "thumbnailUrl": "https://ogden_images.s3.amazonaws.com/www.post-journal.com/images/2026/12/07131708/LDS001.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-08T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-08-noon-01",
+          "type": "video",
+          "title": "Figure peeking over the veil in SLC temple is an angel with wings removed, not Mother￼ in Heaven",
+          "summary": "Mormonish Podcast discusses speculation surrounding the identity of a statue positioned over the veil in the Salt Lake Temple.",
+          "source": "Mormonish Podcast",
+          "url": "https://www.youtube.com/shorts/PGnZNXb_pNQ",
+          "publishedAt": "2026-12-08T23:25:42.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/PGnZNXb_pNQ/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-08-noon-02",
+          "type": "video",
+          "title": "Biddy Mason: The Mormon Pioneer Story I Was Never Taught",
+          "summary": "Generally Unquotable reports that Bridget “Biddy” Mason was a pioneer, midwife, nurse, real estate entrepreneur, philanthropist and a founding member of the First African Methodist Episcopal Church of Los Angeles.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=U4ntFyDV-lk",
+          "publishedAt": "2026-12-08T16:00:10.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/U4ntFyDV-lk/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-08-noon-03",
+          "type": "article",
+          "title": "A Short History of Faith Crisis",
+          "summary": "Wheat & Tares writes about Gregory A. Prince’s essay in the Fall 2026 Dialogue issue examining the development of faith crisis as an emerging trend over recent decades.",
+          "source": "Wheat & Tares",
+          "url": "https://wheatandtares.org/2026/12/08/a-short-history-of-faith-crisis/",
+          "publishedAt": "2026-12-08T16:28:38.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i0.wp.com/wheatandtares.org/wp-content/uploads/2025/06/pexels-photo-5428836.jpeg?fit=1200%2C801&ssl=1"
+        },
+        {
+          "id": "2026-12-08-noon-04",
+          "type": "article",
+          "title": "Ark Trouble? Call 1-800-1MIGHTY",
+          "summary": "Sunstone reports how many Mighty and Strong does it take to keep the ark steady?",
+          "source": "Sunstone",
+          "url": "https://sunstone.org/mighty-strong/",
+          "publishedAt": "2026-12-08T23:30:32.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://sunstone.org/wp-content/uploads/2026/11/MightyStrangeCoverSq_GreenRed-1024x1024.png"
+        },
+        {
+          "id": "2026-12-08-noon-05",
+          "type": "article",
+          "title": "Be nice, Utah! ESPN GameDay, McAfee returning for BYU playoff game",
+          "summary": "FOX 13 News Utah reports that Be on your best behavior, Utah! Pat McAfee is making his return, just weeks after he shared his distaste for certain parts of the Beehive State.",
+          "source": "FOX 13 News Utah",
+          "url": "https://www.fox13now.com/news/local-news/provo/be-nice-utah-espn-gameday-mcafee-returning-for-byu-playoff-game",
+          "publishedAt": "2026-12-08T20:22:19.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://ewscripps.brightspotcdn.com/dims4/default/920bb15/2147483647/strip/true/crop/6000x3150+0+28/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Fe5%2F7c%2F34ba85cf4008aef39749ce5cf005%2Fap26284023202275.jpg"
+        }
+      ]
     }
   ]
 }
