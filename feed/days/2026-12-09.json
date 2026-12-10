@@ -58,6 +58,74 @@
           "thumbnailUrl": "https://timesandseasons.org/wp-content/uploads/2026/11/the-other-ancestor-800x400.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-09T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-09-noon-01",
+          "type": "podcast",
+          "title": "From “I’m a Mormon” to “A Victory for Satan” & The Lawyer Claim Keystone Had to Correct",
+          "summary": "The LDS Church once paid to put “I’m a Mormon” on billboards.",
+          "source": "Mormon Discussions",
+          "url": "https://mormondiscussionpodcast.org/2026/12/episode-video-zhrjogbhfqg/",
+          "publishedAt": "2026-12-09T16:45:49.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormondiscussionpodcast.org/wp-content/uploads/sites/2/2026/12/a9e6dbac-95f9-4d64-8bcf-3bee84d67b2d-1024x576.png",
+          "audioUrl": "https://media.blubrry.com/mormondiscussions/ins.blubrry.com/mormondiscussions/From_I_m_a_Mormon_to_A_Victory_for_Satan_The_Lawyer_Claim_Keystone_Had_to_Correct.mp3"
+        },
+        {
+          "id": "2026-12-09-noon-02",
+          "type": "podcast",
+          "title": "From ‘baseball baptisms’ to academic freedom, apostle Jeffrey Holland sought a middle way | Episode 469",
+          "summary": "Mormon Land reports that Jeffrey Holland was born and raised in what was then the small pioneer-era town of St. George, Utah.",
+          "source": "Mormon Land",
+          "url": "https://mormonland.podbean.com/e/from-baseball-baptisms-to-academic-freedom-apostle-jeffrey-holland-sought-a-middle-way-episode-469/",
+          "publishedAt": "2026-12-09T13:04:30.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-09-noon-02.jpg",
+          "audioUrl": "https://mcdn.podbean.com/mf/web/8k3hyjezaa3exupt/ML_12926_Mixdown_1b4v1a.mp3"
+        },
+        {
+          "id": "2026-12-09-noon-03",
+          "type": "video",
+          "title": "Brigham Young's Sexual Empire - Brigham Young Podcast Pt. 9 | Ep. 2246",
+          "summary": "In Part 9 of the Brigham Young Podcast with historian Dr. John Turner, we continue examining Brigham Young’s leadership and realities of early Mormon polygamy during the journey west and the settlement at Winter Quarter.",
+          "source": "Mormon Stories Podcast",
+          "url": "https://www.youtube.com/watch?v=E-2bsUfKc5A",
+          "publishedAt": "2026-12-10T04:04:46.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/E-2bsUfKc5A/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-09-noon-04",
+          "type": "video",
+          "title": "Before the September Six — The 1983 Crackdown on Mormon Intellectuals with Dr. Gregory Prince",
+          "summary": "Most people familiar with Mormon history know about the September Six of 1993.",
+          "source": "Mormon Discussion Inc.",
+          "url": "https://www.youtube.com/watch?v=xoxUTIAQPWQ",
+          "publishedAt": "2026-12-10T03:06:04.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/xoxUTIAQPWQ/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-09-noon-05",
+          "type": "article",
+          "title": "All About Eve (and Mary) at Advent",
+          "summary": "By Common Consent writes in a post that a remarkable 15th century English carol muses that if not for the Fall, “Then had never Our Lady, A-been heaven’s queen.” And so, “Blessed be the time That apple taken was!” The “fortunate fall” — the felix culpa — is central to Mormon metaphysics going all the way back to the Book of Mormon.",
+          "source": "By Common Consent",
+          "url": "https://bycommonconsent.com/2026/12/09/all-about-eve-and-mary-at-advent/",
+          "publishedAt": "2026-12-09T13:47:58.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/Diego_Velazquez_-_Coronation_of_the_Virgin_-_Prado.jpg"
+        }
+      ]
     }
   ]
 }
