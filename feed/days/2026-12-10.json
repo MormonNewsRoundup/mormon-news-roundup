@@ -9,17 +9,17 @@
         {
           "id": "2026-12-10-midnight-01",
           "type": "video",
-          "title": "How Mormonism Turned Victims Into Sinners | Institutional Victim-Blaming",
-          "summary": "The Mormon News Roundup video examines teachings and counseling practices in The Church of Jesus Christ of Latter-day Saints that critics argue shifted responsibility for sexual abuse onto victims.",
+          "title": "Throwback Thursday: Highlights from Episode 109 with Cody of Uber Mormon",
+          "summary": "Mormon News Roundup features highlights from Episode 109 with Cody of Uber Mormon.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/TPYz4WgNPpI",
-          "publishedAt": "2026-12-10T17:00:29.000Z",
+          "url": "https://www.youtube.com/watch?v=XM82LgATBFo",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/XM82LgATBFo/hqdefault.jpg",
+          "publishedAt": "2026-12-11T02:30:07.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i1.ytimg.com/vi/TPYz4WgNPpI/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-10-midnight-02",
@@ -135,6 +135,31 @@
           "tags": [],
           "thumbnailUrl": "https://radiofreemormon.org/wp-content/uploads/2026/12/1983-Witch-Hunt-930x620.jpg",
           "audioUrl": "https://media.blubrry.com/mormondiscussions/ins.blubrry.com/mormondiscussions/Before_the_September_Six_The_1983_Crackdown_on_Mormon_Intellectuals_with_Dr_Gregory_Prince.mp3"
+        },
+        {
+          "id": "2026-12-10-noon-04",
+          "type": "podcast",
+          "title": "30% of Active Mormons No Longer Believe (are \"PIMO\"s)? | Mormon News ft. Alex Bass | Ep. 2248",
+          "summary": "How many active Mormons no longer believe the LDS Church is the one true church?",
+          "source": "Mormon Stories Podcast",
+          "url": "https://podcasters.spotify.com/pod/show/mormonstories/episodes/30-of-Active-Mormons-No-Longer-Believe-are-PIMOs---Mormon-News-ft--Alex-Bass--Ep--2248-e3u20lj",
+          "publishedAt": "2026-12-10T18:39:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo400/41473873/41473873-1774439840527-6498221cff4b5.jpg",
+          "audioUrl": "https://traffic.megaphone.fm/APO6005761115.mp3"
+        },
+        {
+          "id": "2026-12-10-noon-05",
+          "type": "article",
+          "title": "Are you a terminally online Saint?",
+          "summary": "By Common Consent writes in a post that Only the real ones will get this joke.",
+          "source": "By Common Consent",
+          "url": "https://bycommonconsent.com/2026/12/10/are-you-a-terminally-online-saint/",
+          "publishedAt": "2026-12-10T20:57:57.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/IMG_9347.jpeg"
         }
       ]
     }

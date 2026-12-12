@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-11",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-11T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-11-midnight-01",
+          "type": "video",
+          "title": "The Unsolveable 14-Year Problem: Deutero-Isaiah in the Book of Mormon",
+          "summary": "The Mormon News Roundup channel examines the Deutero-Isaiah problem regarding Book of Mormon chronology and texts that biblical scholarship dates after Lehi allegedly left Jerusalem.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/watch?v=nPYBDnotYbs",
+          "publishedAt": "2026-12-12T02:30:10.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/nPYBDnotYbs/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-11-midnight-02",
+          "type": "video",
+          "title": "FAIR Friday 12.11.26 | Keith Erekson’s 5 Standards of Truth — Does Mormonism Pass?",
+          "summary": "Generally Unquotable reviews Keith Erekson’s 2026 FAIR Conference presentation regarding five standards of trust and whether Mormonism passes.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=V4hTdj7eKGM",
+          "publishedAt": "2026-12-11T14:00:16.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/V4hTdj7eKGM/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-11-midnight-03",
+          "type": "video",
+          "title": "Did Juanita Brooks hide her research beneath the laundry?",
+          "summary": "Sunstone reports that Which family story changed as you learned more about it?",
+          "source": "Sunstone",
+          "url": "https://www.youtube.com/shorts/ZnpYttyrjVU",
+          "publishedAt": "2026-12-11T22:00:35.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/ZnpYttyrjVU/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-11-midnight-04",
+          "type": "article",
+          "title": "President Johnson invites health professionals at BYU’s medical school to follow the Prince of Peace",
+          "summary": "Church News reports that President Johnson invited health professionals at BYU’s medical school to follow the Prince of Peace.",
+          "source": "Church News",
+          "url": "https://www.thechurchnews.com/living-faith/2026/12/11/disciples-in-medicine-conference-byu-medical-school-president-camille-johnson-keynote/",
+          "publishedAt": "2026-12-11T23:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.thechurchnews.com/resizer/v2/3SLWU7H4E5GL7EQ7QMCUZEUMWA.jpg?focal=633%2C621&auth=c7206027713a451fe9186ccb96d3b2dd6d8654236a9b58e26d3f6891534ca785&width=630&height=331"
+        },
+        {
+          "id": "2026-12-11-midnight-05",
+          "type": "article",
+          "title": "Mormon Wives’ Layla Taylor Confirms Split From Girlfriend Kelsie 2 Months After Red Carpet Debut",
+          "summary": "Us Weekly reports that ‘The Secret Lives of Mormon Wives’ star Layla Taylor and her girlfriend, Kelsie Chesser, broke up after several months of dating.",
+          "source": "Us Weekly",
+          "url": "https://www.usmagazine.com/celebrity-news/news/mormon-wives-layla-taylor-girlfriend-kelsie-chesser-split/",
+          "publishedAt": "2026-12-11T18:37:01.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.usmagazine.com/wp-content/uploads/2026/12/Layla-Taylor-Split.png?crop=0px%2C12px%2C2000px%2C1051px&resize=1200%2C630&quality=86&strip=all"
+        },
+        {
+          "id": "2026-12-11-midnight-06",
+          "type": "article",
+          "title": "Latter-day Saints Tend to Have More Children, and Atheists and Agnostics Fewer, Than Americans Overall",
+          "summary": "Pew Research Center reports that 35% of Latter-day Saints ages 30 and older have had four or more children.",
+          "source": "Pew Research Center",
+          "url": "https://www.pewresearch.org/short-reads/2026/12/11/latter-day-saints-tend-to-have-more-children-and-atheists-and-agnostics-fewer-than-americans-overall/",
+          "publishedAt": "2026-12-11T15:54:01.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/12/SR_26.12.11_ReligiousDiffChildren_featured.jpg?w=1200&h=628&crop=1"
+        },
+        {
+          "id": "2026-12-11-midnight-07",
+          "type": "article",
+          "title": "What Should We Call “Thus Saith the Lord” Revelations?",
+          "summary": "Times & Seasons writes in a post that Latter-day Saint studies lack a precise genre classification for revelatory texts articulated in the direct, first-person voice of Deity.",
+          "source": "Times & Seasons",
+          "url": "https://timesandseasons.org/index.php/2026/12/what-should-we-call-thus-saith-the-lord-revelations/",
+          "publishedAt": "2026-12-11T11:48:20.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://timesandseasons.org/wp-content/uploads/2026/12/revelation-technical-term-lds.jpg"
+        },
+        {
+          "id": "2026-12-11-midnight-08",
+          "type": "article",
+          "title": "Utah State student recounts surviving wrong-way crash that killed fellow Aggie",
+          "summary": "Fox 13 reports that Logan Webber was heading home from the USU-BYU basketball game with three friends Wednesday night when a wrong-way driver struck their vehicle on I-15.",
+          "source": "Fox 13",
+          "url": "https://www.fox13now.com/news/local-news/logan/utah-state-student-recounts-surviving-wrong-way-crash-that-killed-fellow-aggie",
+          "publishedAt": "2026-12-12T02:44:55.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://ewscripps.brightspotcdn.com/dims4/default/5090510/2147483647/strip/true/crop/1088x571+0+55/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2F09%2Ffb%2Fc8917be548608d18e237a02a5088%2Fscreenshot-2026-12-11-at-6-47-39-pm.png"
+        }
+      ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-11T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-11-noon-01",
+          "type": "article",
+          "title": "Gordon Monson: Once more, BYU unnecessarily is made to be a laughingstock",
+          "summary": "According to The Salt Lake Tribune, BYU threatened students over extra College Football Playoff tickets before reversing course, which columnist Gordon Monson argues shows why the university needs to rethink its Honor Code Office.",
+          "source": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/sports/byu-cougars/2026/12/11/monson-its-time-byu-get-rid-its/",
+          "publishedAt": "2026-12-11T13:00:01.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.sltrib.com/resizer/v2/PMMXGAH3WJAUXFOVW6JZ6KO3E4.jpg?auth=02cd8a0cd5ef9108436ef5e2fa25d0f44e10662b51e561420c6239ed00c4f3d9&width=1200&height=630&quality=88&smart=true"
+        },
+        {
+          "id": "2026-12-11-noon-02",
+          "type": "article",
+          "title": "Can Mormons Be Christians?",
+          "summary": "Can Mormons Be Christians? Patheos.",
+          "source": "Patheos",
+          "url": "https://www.patheos.com/blogs/rogereolson/2026/12/can-mormons-be-christians/",
+          "publishedAt": "2026-12-11T21:04:11.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://wp-media.patheos.com/blogs/sites/21/2026/12/IMG_0009.jpeg"
+        }
+      ]
+    }
+  ]
+}
