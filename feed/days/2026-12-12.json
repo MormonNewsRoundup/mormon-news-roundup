@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-12",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-12T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-12-midnight-01",
+          "type": "video",
+          "title": "Why the Mormon Church WILL Eventually Allow Same-Sex Marriage",
+          "summary": "Mormon News Roundup discusses whether the Mormon church will eventually allow same-sex marriage in light of the United Methodist Church lifting its restrictions.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/nndoZrRLqbw",
+          "publishedAt": "2026-12-12T17:00:02.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/nndoZrRLqbw/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-12-midnight-02",
+          "type": "video",
+          "title": "Prophets, Seers, and Revelators… or Fifteen Old Men?",
+          "summary": "Mormon Discussion Inc. features Bill Reel challenging the disconnect between the supernatural claims made about Mormon apostles and their behavior.",
+          "source": "Mormon Discussion Inc.",
+          "url": "https://www.youtube.com/shorts/EoVrQNAPDYM",
+          "publishedAt": "2026-12-12T16:00:10.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/EoVrQNAPDYM/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-12-midnight-03",
+          "type": "video",
+          "title": "Global faith leader urges clergy to report abuse even when not legally required: no it’s not the LDS",
+          "summary": "Mormonish Podcast covers Pope Leo urging Catholic leaders to report suspected sexual abuse to civil authorities even when not legally required.",
+          "source": "Mormonish Podcast",
+          "url": "https://www.youtube.com/shorts/8QNG0bLA5zY",
+          "publishedAt": "2026-12-12T17:31:33.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/8QNG0bLA5zY/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-12-midnight-04",
+          "type": "article",
+          "title": "BYU student-built speech model accelerates Cambodian oral-history project",
+          "summary": "The Mormon Newscast reports a team of four Brigham Young University students developed a speech-recognition model to help the Cambodian Oral History Project transcribe recordings from people affected by the Khmer Rouge genocide.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/byu-cambodian-oral-history-speech-model/",
+          "publishedAt": "2026-12-12T16:31:04.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://ogden_images.s3.amazonaws.com/www.heraldextra.com/images/2026/12/10133432/Dailyherald.Photo-2.jpeg"
+        },
+        {
+          "id": "2026-12-12-midnight-05",
+          "type": "article",
+          "title": "BYU science fiction exhibit chronicles contributions from church members",
+          "summary": "KSL reports an art exhibit at Brigham Young University explores the contributions Latter-day Saint writers, filmmakers and artists have made to the science fiction genre.",
+          "source": "KSL",
+          "url": "https://www.ksl.com/article/51651201/byu-science-fiction-exhibit-chronicles-contributions-from-church-members",
+          "publishedAt": "2026-12-12T14:07:34.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://img.ksl.com/slc/3210/321076/32107665.jpg?filter=kslv2/responsive_story_lg"
+        }
+      ]
+    }
+  ]
+}
