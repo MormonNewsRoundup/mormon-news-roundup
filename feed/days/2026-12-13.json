@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-13",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-13T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-13-midnight-01",
+          "type": "video",
+          "title": "The Mormon Apostle Who Traded Wives Like Livestock",
+          "summary": "Mormon News Roundup states that early pioneer and church leader Heber C. Kimball was a prominent advocate of plural marriage who reportedly compared taking another wife to buying a cow.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/fQOq7hS3nzg",
+          "publishedAt": "2026-12-13T05:00:22.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/fQOq7hS3nzg/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-13-midnight-02",
+          "type": "article",
+          "title": "Bouncing back: No. 19 BYU responds to Utah State loss with rout of Cal State Fullerton, 98-57",
+          "summary": "Heraldextra.com notes that No. 19 BYU rebounded from a Utah State loss by defeating Cal State Fullerton 98-57.",
+          "source": "heraldextra.com",
+          "url": "https://www.heraldextra.com/sports/byu/2026/dec/12/bouncing-back-no-19-byu-responds-to-utah-state-loss-with-rout-of-cal-state-fullerton-98-57/",
+          "publishedAt": "2026-12-13T05:46:37.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://ogden_images.s3.amazonaws.com/www.heraldextra.com/images/2026/12/12193230/BYU-CSF-photo-1A-1200x800.jpg"
+        }
+      ]
+    }
+  ]
+}

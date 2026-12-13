@@ -9,17 +9,17 @@
         {
           "id": "2026-12-12-midnight-01",
           "type": "video",
-          "title": "Why the Mormon Church WILL Eventually Allow Same-Sex Marriage",
-          "summary": "Mormon News Roundup discusses whether the Mormon church will eventually allow same-sex marriage in light of the United Methodist Church lifting its restrictions.",
+          "title": "Joseph Smith Sr.’s Dream: How did it End Up in the Book of Mormon!?",
+          "summary": "Mormon News Roundup reports on Joseph Smith Sr.’s 1811 dream and its parallels to the Book of Mormon.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/nndoZrRLqbw",
-          "publishedAt": "2026-12-12T17:00:02.000Z",
+          "url": "https://www.youtube.com/watch?v=PTsLTYSbq-8",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/PTsLTYSbq-8/hqdefault.jpg",
+          "publishedAt": "2026-12-13T02:30:09.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i3.ytimg.com/vi/nndoZrRLqbw/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-12-midnight-02",
@@ -68,6 +68,18 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://img.ksl.com/slc/3210/321076/32107665.jpg?filter=kslv2/responsive_story_lg"
+        },
+        {
+          "id": "2026-12-12-midnight-06",
+          "type": "article",
+          "title": "'Book of Mormon' cancels Saturday show after staff member found unresponsive backstage",
+          "summary": "FOX 5 New York reports that a performance of The Book of Mormon was canceled after a staff member was found unresponsive backstage.",
+          "source": "FOX 5 New York",
+          "url": "https://www.fox5ny.com/news/book-mormon-cancels-saturday-show-after-staff-member-suffers-medical-emergency",
+          "publishedAt": "2026-12-13T02:32:33.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://images.foxtv.com/static.fox5ny.com/www.fox5ny.com/content/uploads/2026/12/1200/630/gettyimages-532880867.jpg?ve=1&tl=1"
         }
       ]
     }
