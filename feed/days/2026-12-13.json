@@ -34,6 +34,72 @@
           "thumbnailUrl": "https://ogden_images.s3.amazonaws.com/www.heraldextra.com/images/2026/12/12193230/BYU-CSF-photo-1A-1200x800.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-13T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-13-noon-01",
+          "type": "article",
+          "title": "‘Book of Mormon’ Broadway Crew Member Dies From Heart Attack Before Saturday Matinee",
+          "summary": "Deadline reports that a crew member from Broadway's \"The Book of Mormon\" died following a cardiac arrest prior to a scheduled matinee performance.",
+          "source": "Deadline",
+          "url": "https://deadline.com/2026/12/book-of-mormon-broadway-crew-member-dies-heart-attack-1237249252/",
+          "publishedAt": "2026-12-13T22:45:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-13-noon-01.jpg"
+        },
+        {
+          "id": "2026-12-13-noon-02",
+          "type": "article",
+          "title": "Am I Sealed or Not? Unanswered Questions from Elder Bednar’s October 2026 Conference Talk",
+          "summary": "Wheat & Tares features a guest post examining unanswered questions regarding temple marriage and celestial glory following an address by Elder Bednar.",
+          "source": "Wheat & Tares",
+          "url": "https://wheatandtares.org/2026/12/13/am-i-sealed-or-not-unanswered-questions-from-elder-bednars-october-2026-conference-talk/",
+          "publishedAt": "2026-12-13T12:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://wheatandtares.org/wp-content/uploads/2026/12/philippines_bride_and_groom_at_the_temple.jpeg"
+        },
+        {
+          "id": "2026-12-13-noon-03",
+          "type": "article",
+          "title": "From preaching to pickleball: World champ from Utah is bringing the sport to the place he served an LDS mission",
+          "summary": "The Salt Lake Tribune reports on a world champion pickleball player from Utah working to introduce the sport and community facilities to Guatemala.",
+          "source": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/religion/2026/12/10/world-champ-utah-brings-pickleball/",
+          "publishedAt": "2026-12-13T13:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.sltrib.com/resizer/v2/7FOGP2EAZVAZPLTLJ66CI3R3X4.jpeg?auth=8528353770d180f77cd1ab990f1aaa9e20c67394c3b70f3fdc7bfca95ee22083&width=1200&height=630&quality=88&focal=741,336"
+        },
+        {
+          "id": "2026-12-13-noon-04",
+          "type": "article",
+          "title": "Utah State saves seat for freshman killed by wrong-way driver after BYU game",
+          "summary": "KUTV CBS 2 provides local news, weather forecasts, traffic updates, notices of events and items of interest in the community, sports and entertainment programming for Salt Lake City and nearby towns and communities in the Great Salt Lake area, including Jordan Meadows, Millcreek, Murray, Holladay, Kearns, West.",
+          "source": "KUTV",
+          "url": "https://kutv.com/news/local/utah-state-saves-seat-for-freshman-killed-by-wrong-way-driver-after-byu-game",
+          "publishedAt": "2026-12-13T11:08:41.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://kutv.com/resources/media2/16x9/3276/1320/0x425/90/4d2451fd-e0aa-438a-8404-cece6a426258-958340432_2353736462136946_74931931793190396_n.jpg"
+        },
+        {
+          "id": "2026-12-13-noon-05",
+          "type": "article",
+          "title": "Advent Week 3: Community",
+          "summary": "By Common Consent writes in a post that Today, the third Sunday of Advent, is Gaudete Sunday.",
+          "source": "By Common Consent",
+          "url": "https://bycommonconsent.com/2026/12/13/advent-week-3-community/",
+          "publishedAt": "2026-12-13T22:03:47.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/waldemar-brandt-XTZp7u5T1Nk-unsplash.jpg"
+        }
+      ]
     }
   ]
 }
