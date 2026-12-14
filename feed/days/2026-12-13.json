@@ -9,17 +9,17 @@
         {
           "id": "2026-12-13-midnight-01",
           "type": "video",
-          "title": "The Mormon Apostle Who Traded Wives Like Livestock",
-          "summary": "Mormon News Roundup states that early pioneer and church leader Heber C. Kimball was a prominent advocate of plural marriage who reportedly compared taking another wife to buying a cow.",
+          "title": "B. H. Roberts and the Book of Mormon Crisis: The LDS Historian’s Dilemma",
+          "summary": "Mormon News Roundup reports what happens when one of the LDS Church’s own leading historians begins asking questions that historical evidence cannot answer?",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/fQOq7hS3nzg",
-          "publishedAt": "2026-12-13T05:00:22.000Z",
+          "url": "https://www.youtube.com/watch?v=Q5l8iW7QhO4",
+          "thumbnailUrl": "https://i2.ytimg.com/vi/Q5l8iW7QhO4/hqdefault.jpg",
+          "publishedAt": "2026-12-14T02:30:07.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i3.ytimg.com/vi/fQOq7hS3nzg/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-13-midnight-02",
@@ -98,6 +98,18 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/waldemar-brandt-XTZp7u5T1Nk-unsplash.jpg"
+        },
+        {
+          "id": "2026-12-13-noon-06",
+          "type": "article",
+          "title": "Book of Mormon flyman Scott Dixon dies at 66 after a cardiac arrest backstage",
+          "summary": "Flicker Magazine reports that Scott Dixon, The Book of Mormon's Broadway flyman since 2011, has died at 66 after a cardiac arrest backstage.",
+          "source": "Flicker Magazine",
+          "url": "https://www.flickermagazine.art/post/book-of-mormon-scott-dixon-dies",
+          "publishedAt": "2026-12-13T23:40:26.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://cdn.prod.website-files.com/6747331eb04ab6fabf055d82/6b1f2bb7df49cf8a6e2bf489_Book_of_Mormon_%2540_Eugene_ONeill_Theatre_on_Broadway.jpeg"
         }
       ]
     }
