@@ -6,9 +6,9 @@
  * BREVO_API_KEY environment variable and is never printed.
  *
  * DIGEST_MODE
- *   scheduled  Send only between 7 and 10 AM Eastern (the cron default).
- *   send       Send now, any hour. Still once per Eastern day.
- *   test       Send one copy to DIGEST_TEST_EMAIL only. No campaign, no list.
+ *   scheduled  Send once per Eastern day, at whatever hour the cron actually starts.
+ *   send       Same once-per-Eastern-day send, for a manual run.
+ *   test       One campaign test to DIGEST_TEST_EMAIL. Does not email the list.
  *   dry_run    Build the email and write it to the job summary. No Brevo calls.
  */
 import { appendFileSync, writeFileSync } from 'node:fs';
@@ -17,9 +17,11 @@ import {
   DIGEST_MAX_RECIPIENTS,
   buildDigestHtml,
   buildDigestText,
+  DIGEST_LIST_ID,
+  campaignListIds,
   campaignName,
+  campaignOnEasternDay,
   easternClock,
-  isMorningWindow,
   pickDigestStories,
   subjectFor,
 } from './digest/build.mjs';
@@ -95,14 +97,32 @@ async function findList() {
   throw new Error(`No Brevo list named "${LIST_NAME}". Create it, or set BREVO_DIGEST_LIST_ID.`);
 }
 
-async function alreadySent(name) {
-  for (let offset = 0; offset < 300; offset += 100) {
-    const page = await brevo(`/emailCampaigns?limit=100&offset=${offset}&sort=desc&excludeHtmlContent=true`);
+async function listsOn(campaign) {
+  const inline = campaignListIds(campaign);
+  if (inline.length > 0) return inline;
+  if (!campaign?.id) return [];
+  const detail = await brevo(`/emailCampaigns/${campaign.id}?excludeHtmlContent=true`);
+  return campaignListIds(detail);
+}
+
+/**
+ * A campaign to this list that Brevo already sent or scheduled on today's
+ * Eastern date. Drafts (campaign tests) are ignored. Throws if Brevo cannot
+ * be read; the caller must not send in that case.
+ */
+async function alreadySentToday(listId, now) {
+  const today = easternClock(now).date;
+  for (let offset = 0; offset < 400; offset += 50) {
+    const page = await brevo(`/emailCampaigns?limit=50&offset=${offset}&sort=desc&excludeHtmlContent=true`);
     const campaigns = page.campaigns ?? [];
-    if (campaigns.some((campaign) => campaign.name === name)) return true;
-    if (campaigns.length < 100) break;
+    for (const campaign of campaigns) {
+      if (!campaignOnEasternDay(campaign, today)) continue;
+      const lists = await listsOn(campaign);
+      if (lists.includes(Number(listId))) return campaign;
+    }
+    if (campaigns.length < 50) break;
   }
-  return false;
+  return null;
 }
 
 async function main() {
@@ -111,10 +131,6 @@ async function main() {
   log(`Mode ${MODE}. Eastern date ${date}.`);
 
   if (!['scheduled', 'send', 'test', 'dry_run'].includes(MODE)) throw new Error(`Unknown DIGEST_MODE "${MODE}".`);
-  if (MODE === 'scheduled' && !isMorningWindow(now)) {
-    log('Outside 7 to 10 AM Eastern. Nothing to do.');
-    return;
-  }
 
   if ((MODE === 'scheduled' || MODE === 'send' || MODE === 'test') && !(process.env.BREVO_API_KEY || '').trim()) {
     const message =
@@ -170,12 +186,27 @@ async function main() {
   }
 
   const name = campaignName(date);
-  if (await alreadySent(name)) {
-    log(`"${name}" already exists. Once a day only.`);
+  let list;
+  let prior;
+  try {
+    list = await findList();
+    const guardIds = [...new Set([DIGEST_LIST_ID, Number(list.id)])];
+    for (const id of guardIds) {
+      prior = await alreadySentToday(id, now);
+      if (prior) break;
+    }
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.error(`::error::Not sending. Could not check whether today's email already went out. ${reason}`);
+    summary(`### Daily email skipped\nCould not verify an earlier send today, so nothing was sent.\n\n${reason}`);
+    return;
+  }
+  if (prior) {
+    log(`Campaign #${prior.id} (${prior.status}) to list ${DIGEST_LIST_ID} was already sent or scheduled on ${date}. Once a day only.`);
+    summary(`### Daily email skipped\nCampaign #${prior.id} was already sent or scheduled today (${date}).`);
     return;
   }
 
-  const list = await findList();
   const recipients = Number(list.uniqueSubscribers ?? list.totalSubscribers ?? 0);
   log(`List "${list.name}" (#${list.id}) has ${recipients} subscribers.`);
   if (recipients === 0) {

@@ -1,13 +1,16 @@
 name: Daily email
 
-# One email each morning around 7 AM Eastern with the top headlines.
-# 11:05 UTC is 7:05 EDT and 12:05 UTC is 7:05 EST. The script sends only
-# between 7 and 10 AM Eastern and only once per Eastern day, so the other
-# run exits quietly. It skips the email when the feed has nothing new.
+# One email per Eastern day with the top headlines. GitHub often starts a
+# cron hours late, so several morning UTC times give one of them a chance
+# to run while it is still morning in the Eastern US. The script sends at
+# most once: it skips when Brevo already has a campaign to list 11 sent or
+# scheduled today. It also skips when the feed has nothing new.
 on:
   schedule:
-    - cron: '5 11 * * *'
-    - cron: '5 12 * * *'
+    - cron: '0 8 * * *'
+    - cron: '0 10 * * *'
+    - cron: '0 12 * * *'
+    - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
       mode:
