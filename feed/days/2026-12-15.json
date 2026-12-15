@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-15",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-15T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-15-midnight-01",
+          "type": "video",
+          "title": "The $2 Million Grant the Native American Museum Gave BACK to the Mormon Church",
+          "summary": "A $2 million grant from the Mormon Church was supposed to help create a FamilySearch center inside the First Americans Museum in Oklahoma City.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/Wc9sjWWL6yE",
+          "publishedAt": "2026-12-15T05:00:06.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/Wc9sjWWL6yE/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-15-midnight-02",
+          "type": "article",
+          "title": "Why the LDS Church is taking a side over Bill 21, Quebec’s secularism law",
+          "summary": "NPR Utah | KUER reports that Canada’s Supreme Court largely upheld Quebec’s ban on the display of religious symbols by public employees.",
+          "source": "NPR Utah | KUER",
+          "url": "https://www.kuer.org/race-religion-social-justice/2026-12-15/quebec-bill-21-secularism-law-church-of-jesus-christ-of-latter-day-saints",
+          "publishedAt": "2026-12-15T09:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://npr.brightspotcdn.com/dims4/default/ce53310/2147483647/strip/true/crop/3300x1733+0+234/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F07%2F97%2Fccf0adef4e5f891993dbd3eaa356%2Fsupreme-court-of-canada-in-ottawa.jpg"
+        }
+      ]
+    }
+  ]
+}

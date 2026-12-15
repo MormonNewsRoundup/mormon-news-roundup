@@ -9,17 +9,17 @@
         {
           "id": "2026-12-14-midnight-01",
           "type": "video",
-          "title": "The Mormon Church’s Working Mother Paradox: Camille Johnson vs. Prophetic Counsel",
-          "summary": "Mormon News Roundup covers the career of Relief Society General President Camille Johnson alongside past prophetic counsel on working mothers.",
+          "title": "John Gee Says Ex-Mormons Aren't Intelligent? Let's Fact-Check Him!",
+          "summary": "BYU Egyptologist John Gee has a message for people who leave the Mormon Church over the Book of Abraham: apparently, we're not very original thinkers — or particularly intelligent.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/5VqNtdvoLQE",
-          "publishedAt": "2026-12-14T05:00:18.000Z",
+          "url": "https://www.youtube.com/watch?v=sC_q00cbG9Y",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/sC_q00cbG9Y/hqdefault.jpg",
+          "publishedAt": "2026-12-15T02:30:23.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i2.ytimg.com/vi/5VqNtdvoLQE/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-14-midnight-02",
@@ -32,6 +32,67 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://timesandseasons.org/wp-content/uploads/2026/12/IMG_5117.jpeg"
+        },
+        {
+          "id": "2026-12-14-midnight-03",
+          "type": "podcast",
+          "title": "Secrecy & Suppression of the Mormon Church - Greg Prince Pt. 2 | Ep. 2251",
+          "summary": "In Part Two of our conversation, Greg Prince takes a deep look at the suppression of Mormon history, the treatment of historians and scholars who challenged the Church’s preferred narrative, and the growing crisis facing the modern LDS Church.",
+          "source": "Mormon Stories Podcast",
+          "url": "https://podcasters.spotify.com/pod/show/mormonstories/episodes/Secrecy--Suppression-of-the-Mormon-Church---Greg-Prince-Pt--2--Ep--2251-e3u8c22",
+          "publishedAt": "2026-12-14T21:56:02.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo400/41473873/41473873-1774439840527-6498221cff4b5.jpg",
+          "audioUrl": "https://traffic.megaphone.fm/APO1731042699.mp3"
+        },
+        {
+          "id": "2026-12-14-midnight-04",
+          "type": "video",
+          "title": "David Bednar Calls Critics Nut Jobs?",
+          "summary": "Did LDS Apostle David A. Bednar really call people who believe Joseph Smith wrote the Book of Mormon “nut jobs”?",
+          "source": "Mormon Discussion Inc.",
+          "url": "https://www.youtube.com/watch?v=wcnJ6zcUcio",
+          "publishedAt": "2026-12-15T02:57:28.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/wcnJ6zcUcio/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-14-midnight-05",
+          "type": "article",
+          "title": "Latter-day Saints organize new district in Athens",
+          "summary": "The Mormon Newscast reports the Church of Jesus Christ of Latter-day Saints organized a new district in Athens, Greece.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/athens-greece-district-organized-2026/",
+          "publishedAt": "2026-12-15T04:30:52.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://news-europe.churchofjesuschrist.org/media/640x480/Athens-2.jpeg"
+        },
+        {
+          "id": "2026-12-14-midnight-06",
+          "type": "article",
+          "title": "‘Book of Mormon’ show canceled after veteran crew member dies backstage",
+          "summary": "Porterville Recorder reports that “The Book of Mormon” canceled a matinee performance after a veteran crew member died as the result of a backstage medical emergency.",
+          "source": "Porterville Recorder",
+          "url": "https://www.recorderonline.com/features/entertainment_news/book-of-mormon-show-canceled-after-veteran-crew-member-dies-backstage/article_51a2ac33-8cc4-5f06-9130-2b2afe10201c.html",
+          "publishedAt": "2026-12-14T20:04:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://bloximages.newyork1.vip.townnews.com/recorderonline.com/content/tncms/assets/v3/editorial/8/cb/8cbf4870-fe38-5554-ba7d-b5e8d5727ce5/6b2053946fd7d.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize"
+        },
+        {
+          "id": "2026-12-14-midnight-07",
+          "type": "video",
+          "title": "If I don’t believe in the divine origin of the Book of Mormon, am I a nut job?",
+          "summary": "Mormonish Podcast reports that Elder Bednar spoke to a stake conference in Salem Utah on Sunday, December 13, 2026.",
+          "source": "Mormonish Podcast",
+          "url": "https://www.youtube.com/shorts/WvzL5pT-Pws",
+          "publishedAt": "2026-12-14T22:09:27.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/WvzL5pT-Pws/hqdefault.jpg"
         }
       ]
     }
