@@ -35,8 +35,8 @@ export function easternClock(now) {
 }
 
 /**
- * The workflow fires at 11:05 and 12:05 UTC so one of them lands at 7 AM
- * Eastern in both EST and EDT. Runs that start late still count until 10 AM.
+ * Kept for the old 7–10 AM window. Scheduled runs no longer use it: GitHub
+ * starts those jobs hours late, so the script sends once per Eastern day instead.
  */
 export function isMorningWindow(now) {
   const { hour } = easternClock(now);
@@ -45,6 +45,48 @@ export function isMorningWindow(now) {
 
 export function campaignName(easternDate) {
   return `${CAMPAIGN_PREFIX} ${easternDate}`;
+}
+
+/** Brevo list "MNR Daily Headlines". */
+export const DIGEST_LIST_ID = 11;
+
+const SENT_OR_SCHEDULED = new Set(['sent', 'queued', 'inprocess', 'archive', 'suspended']);
+
+function campaignInstantDay(value) {
+  if (!value) return '';
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return '';
+  return easternClock(parsed).date;
+}
+
+/** List ids on a Brevo campaign, whether the API returns numbers or `{ id }` objects. */
+export function campaignListIds(campaign) {
+  const recipients = campaign?.recipients ?? {};
+  const raw = recipients.lists ?? recipients.listIds ?? [];
+  return raw
+    .map((entry) => Number(typeof entry === 'object' && entry ? entry.id : entry))
+    .filter((id) => Number.isInteger(id) && id > 0);
+}
+
+/**
+ * True when this campaign was sent or scheduled on the given Eastern day.
+ * Drafts, including campaign tests, do not count.
+ */
+export function campaignOnEasternDay(campaign, easternDate) {
+  const status = String(campaign?.status ?? '')
+    .toLowerCase()
+    .replace(/[\s_-]+/g, '');
+  if (!SENT_OR_SCHEDULED.has(status)) return false;
+  return campaignInstantDay(campaign?.sentDate) === easternDate || campaignInstantDay(campaign?.scheduledAt) === easternDate;
+}
+
+/** A campaign to this list that already went out, or is scheduled, on this Eastern day. */
+export function earlierDigestCampaign(campaigns, listId, easternDate) {
+  const wanted = Number(listId);
+  return (
+    campaigns.find((campaign) => campaignListIds(campaign).includes(wanted) && campaignOnEasternDay(campaign, easternDate)) ??
+    null
+  );
 }
 
 function sourceKey(item) {

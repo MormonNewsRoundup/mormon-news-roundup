@@ -6,6 +6,8 @@ import {
   buildDigestHtml,
   buildDigestText,
   campaignName,
+  campaignOnEasternDay,
+  earlierDigestCampaign,
   easternClock,
   isMorningWindow,
   oneLine,
@@ -97,6 +99,46 @@ test('summaries become one clean line', () => {
   assert.ok(long.length <= 161);
   assert.ok(long.endsWith('…'));
   assert.equal(oneLine(''), '');
+});
+
+test('a list 11 campaign sent or scheduled today blocks a second send', () => {
+  const today = '2026-12-15';
+  const sentToday = {
+    id: 4,
+    status: 'sent',
+    sentDate: '2026-12-15T15:00:00Z',
+    recipients: { lists: [11] },
+  };
+  const scheduledToday = {
+    id: 5,
+    status: 'queued',
+    scheduledAt: '2026-12-15T16:00:00Z',
+    recipients: { listIds: [{ id: 11 }] },
+  };
+  const sentYesterday = {
+    id: 6,
+    status: 'sent',
+    sentDate: '2026-12-15T04:30:00Z',
+    recipients: { lists: [11] },
+  };
+  const draftTest = {
+    id: 7,
+    status: 'draft',
+    sentDate: '2026-12-15T15:00:00Z',
+    recipients: { lists: [11] },
+  };
+  const otherList = {
+    id: 8,
+    status: 'sent',
+    sentDate: '2026-12-15T15:00:00Z',
+    recipients: { lists: [99] },
+  };
+  assert.equal(campaignOnEasternDay(sentToday, today), true);
+  assert.equal(campaignOnEasternDay(sentYesterday, today), false);
+  assert.equal(campaignOnEasternDay(draftTest, today), false);
+  assert.equal(earlierDigestCampaign([otherList, draftTest, sentYesterday], 11, today), null);
+  assert.equal(earlierDigestCampaign([otherList, scheduledToday], 11, today)?.id, 5);
+  assert.equal(earlierDigestCampaign([sentToday], 11, today)?.id, 4);
 });
 
 test('hashtags are stripped from email headlines', () => {
