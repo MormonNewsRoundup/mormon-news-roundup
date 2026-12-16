@@ -9,17 +9,17 @@
         {
           "id": "2026-12-15-midnight-01",
           "type": "video",
-          "title": "The $2 Million Grant the Native American Museum Gave BACK to the Mormon Church",
-          "summary": "A $2 million grant from the Mormon Church was supposed to help create a FamilySearch center inside the First Americans Museum in Oklahoma City.",
+          "title": "How Do You Lose a Steel Mill? Book of Mormon Claims Examined and DEMOLISHED",
+          "summary": "Mormon News Roundup examines the Book of Mormon's descriptions of ancient American civilizations with horses, chariots, wheat, barley, massive battles, steel weapons, ironworking, and large-scale metallurgy in comparison with physical evidence found by archaeologists in the Americas.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/Wc9sjWWL6yE",
-          "publishedAt": "2026-12-15T05:00:06.000Z",
+          "url": "https://www.youtube.com/watch?v=-wLbmzmYYow",
+          "thumbnailUrl": "https://i2.ytimg.com/vi/-wLbmzmYYow/hqdefault.jpg",
+          "publishedAt": "2026-12-16T02:30:06.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i4.ytimg.com/vi/Wc9sjWWL6yE/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-15-midnight-02",
@@ -32,6 +32,54 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://npr.brightspotcdn.com/dims4/default/ce53310/2147483647/strip/true/crop/3300x1733+0+234/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F07%2F97%2Fccf0adef4e5f891993dbd3eaa356%2Fsupreme-court-of-canada-in-ottawa.jpg"
+        },
+        {
+          "id": "2026-12-15-midnight-03",
+          "type": "video",
+          "title": "When a dramatized scene became overwhelming: Lindsay on filming Under the Banner of Heaven.",
+          "summary": "Sunstone reports what responsibility do filmmakers have when portraying historical trauma?",
+          "source": "Sunstone",
+          "url": "https://www.youtube.com/shorts/a8L7mSS1NNc",
+          "publishedAt": "2026-12-15T23:00:22.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/a8L7mSS1NNc/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-15-midnight-04",
+          "type": "article",
+          "title": "“Jesus Was an Immigrant”",
+          "summary": "By Common Consent writes that James Talarico preached a Christmas message at the Fort Bend Church where his opening paragraph included the statement that Jesus was an immigrant.",
+          "source": "By Common Consent",
+          "url": "https://bycommonconsent.com/2026/12/15/jesus-was-an-immigrant/",
+          "publishedAt": "2026-12-15T20:35:48.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/debby-hudson-NqhxCt3htdk-unsplash.jpg"
+        },
+        {
+          "id": "2026-12-15-midnight-05",
+          "type": "article",
+          "title": "President Johnson Invites Health Professionals at BYU’s Medical School to Follow the Healer and Prince of Peace",
+          "summary": "newsroom.churchofjesuschrist.org reports that Latter-day Saint medical professionals can look to Jesus Christ’s example in their profession, said Relief Society General President Camille N. Johnson said at BYU.",
+          "source": "newsroom.churchofjesuschrist.org",
+          "url": "https://newsroom.churchofjesuschrist.org/article/president-johnson-invites-health-professionals-at-byu-s-medical-school-to-follow-the-healer-and-prince-of-peace",
+          "publishedAt": "2026-12-15T21:10:56.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://newsroom.churchofjesuschrist.org/media/640x480/3SLWU7H4E5GL7EQ7QMCUZEUMWA.JPG"
+        },
+        {
+          "id": "2026-12-15-midnight-06",
+          "type": "article",
+          "title": "Fans Beg ‘Mormon Wives’ Star, 34, to Stop ‘Doing Stuff’ to Her Face",
+          "summary": "The Daily Beast reports the reality TV personality’s supporters warned her that she’ll “look scary in a few years” if she doesn’t stop.",
+          "source": "The Daily Beast",
+          "url": "https://www.thedailybeast.com/mormon-wives-fans-beg-jessi-draper-to-stop-cosmetic-procedures-and-treatments",
+          "publishedAt": "2026-12-15T20:54:14.000Z",
+          "paywalled": true,
+          "tags": [],
+          "thumbnailUrl": "https://media.thedailybeast.com/resizer/v2/GSB33H7LW5CSRL6VFFFOQ5UAAQ.png?auth=a7cae16947d5cdb9d4ef714ff84c0e428d88edbc0eb2869453542eb023fb9570&width=1200&height=630&focal=1500%2C844"
         }
       ]
     }
