@@ -34,6 +34,61 @@
           "thumbnailUrl": "https://www.deseret.com/resizer/v2/DFIELZDRAREIVO4AXTH2EFTMNA.jpeg?focal=1115%2C869&auth=1a63c55a7213f5908f39ac456913f42a4e6ae0e852b895f17c9644970477f5dc&width=630&height=331"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-17T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-17-noon-01",
+          "type": "podcast",
+          "title": "Lindsay Hansen Park’s New Book!",
+          "summary": "Radio Free Mormon discusses Lindsay Hansen Park's new book on Juanita Brooks and her studies of the Mountain Meadows Massacre.",
+          "source": "Radio Free Mormon",
+          "url": "https://radiofreemormon.org/2026/12/episode-video-gktg_tbdc3i/",
+          "publishedAt": "2026-12-17T18:22:26.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://radiofreemormon.org/wp-content/uploads/2026/12/Lindsay-930x620.jpg",
+          "audioUrl": "https://media.blubrry.com/mormondiscussions/ins.blubrry.com/mormondiscussions/Lindsay_Hansen_Park_s_New_Book_.mp3"
+        },
+        {
+          "id": "2026-12-17-noon-02",
+          "type": "video",
+          "title": "This is Why Mormon Men Get Married So Young | Mormon News 12.17.26",
+          "summary": "Generally Unquotable video discusses a documentary exploring BYU's dating culture and why Mormon men are incentivized to marry young.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=5ijf_AiO4s4",
+          "publishedAt": "2026-12-17T16:00:13.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/5ijf_AiO4s4/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-17-noon-03",
+          "type": "article",
+          "title": "BYU grads to pilot fighter jet flyover ahead of Cougars-Indiana playoff game",
+          "summary": "Fox 13 reports that Cougar pride will be on display all around LaVell Edwards Stadium on Friday as BYU takes on Indiana, and that includes the airspace above the field.",
+          "source": "Fox 13",
+          "url": "https://www.fox13now.com/sports/byu-cougars/byu-grads-to-pilot-flyover-ahead-of-cougars-indiana-playoff-game",
+          "publishedAt": "2026-12-17T18:28:34.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://ewscripps.brightspotcdn.com/dims4/default/5561208/2147483647/strip/true/crop/1280x672+0+24/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Fc3%2F56%2F472ecf884365ab0ca2d8a8b3966d%2Ff-15-stadium.png"
+        },
+        {
+          "id": "2026-12-17-noon-04",
+          "type": "video",
+          "title": "If She's Not an Attorney, Why Should We Trust Her Other Claims?",
+          "summary": "Mormon Discussion Inc. reports what happens when someone presented as a legal expert turns out not to be a licensed attorney?",
+          "source": "Mormon Discussion Inc.",
+          "url": "https://www.youtube.com/shorts/USGH5FfCr68",
+          "publishedAt": "2026-12-17T14:00:14.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/USGH5FfCr68/hqdefault.jpg"
+        }
+      ]
     }
   ]
 }
