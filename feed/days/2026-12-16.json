@@ -9,17 +9,17 @@
         {
           "id": "2026-12-16-midnight-01",
           "type": "video",
-          "title": "How the Mormon Church Funnels Canadian Charity to BYU",
-          "summary": "Mormon News Roundup shares a video examining how Canadian tithing funds have reportedly been transferred to Brigham Young University.",
+          "title": "Auditing a Mormon Church… Absolute Bedlam Ensues! KULT News Highlights",
+          "summary": "Mornon News Roundup shows Mike Norton conducting an audit at a Mormon church, which turns into a confrontation involving questions, confusion, and church drama.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/w2Nrvnd6AYU",
-          "publishedAt": "2026-12-16T05:00:32.000Z",
+          "url": "https://www.youtube.com/watch?v=sxk2ZRhij-0",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/sxk2ZRhij-0/hqdefault.jpg",
+          "publishedAt": "2026-12-17T02:30:10.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i4.ytimg.com/vi/w2Nrvnd6AYU/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-16-midnight-02",
@@ -123,6 +123,18 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://a57.foxnews.com/cf-images.us-east-1.prod.boltdns.net/v1/static/694940094001/63894678-0ed2-4829-8ca9-15701f96c23d/5d257cbf-815c-494d-9033-ed3d4e0eb467/1280x720/match/1024/512/image.jpg?ve=1&tl=1"
+        },
+        {
+          "id": "2026-12-16-noon-04",
+          "type": "article",
+          "title": "BYU invites fans to support Indiana charities through Giving Machine at playoff game",
+          "summary": "KJZZ provides local news, weather forecasts, traffic updates, notices of events and items of interest in the community, sports and entertainment programming for Salt Lake City and nearby towns and communities in the Great Salt Lake area, including Jordan Meadows, Millcreek, Murray, Holladay, Kearns, West Valley.",
+          "source": "KJZZ",
+          "url": "https://kjzz.com/news/local/byu-invites-fans-to-support-indiana-charities-through-giving-machine-at-playoff-game",
+          "publishedAt": "2026-12-16T23:46:44.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://kjzz.com/resources/media2/16x9/1164/1320/11x0/90/ffa367d6-950f-427a-9ec3-8d04d7efebc0-Screenshot20261112133953.png"
         }
       ]
     }
