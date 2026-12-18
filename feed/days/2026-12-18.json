@@ -22,6 +22,84 @@
           "thumbnailUrl": "https://i4.ytimg.com/vi/gPDZwLXmvA4/hqdefault.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-18T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-18-noon-01",
+          "type": "video",
+          "title": "FAIR Friday | Ron Rhodes Exposes the Ex-Mormon Industry… Or Does He?",
+          "summary": "Generally Unquotable responds to Ron C. Rhodes's presentation regarding an industry dedicated to manufacturing Mormon faith crises for financial gain.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=CGpjJTaxWi8",
+          "publishedAt": "2026-12-18T14:00:02.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/CGpjJTaxWi8/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-18-noon-02",
+          "type": "video",
+          "title": "Bednar’s “Nutjob” Backlash, Heather Gay & Mormon Love Bombing | Mormon News | Ep. 2255",
+          "summary": "Mormon Stories Podcast covers the backlash following apostle David A. Bednar calling people who think Joseph Smith wrote the Book of Mormon nutjobs, along with an Exponent II article on love bombing.",
+          "source": "Mormon Stories Podcast",
+          "url": "https://www.youtube.com/watch?v=ATKuA33jMiw",
+          "publishedAt": "2026-12-18T20:02:03.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/ATKuA33jMiw/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-18-noon-03",
+          "type": "article",
+          "title": "What if there are no good/bad people?",
+          "summary": "A Wheat & Tares blog post argues that trying to shoehorn people into a category of good or bad leaves us shocked when a good person does something bad and confused when a bad person does something good.",
+          "source": "Wheat & Tares",
+          "url": "https://wheatandtares.org/2026/12/18/what-if-there-are-no-good-bad-people/",
+          "publishedAt": "2026-12-18T15:59:08.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://wheatandtares.org/wp-content/uploads/2026/12/pexels-photo-5999543.jpeg"
+        },
+        {
+          "id": "2026-12-18-noon-04",
+          "type": "article",
+          "title": "Here’s how a Utah couple are fighting back against a new data center planned next door — on LDS Church-owned land",
+          "summary": "The Salt Lake Tribune reports the couple argue in their appeal that the city failed to properly notify neighbors and overlooked key questions about noise, traffic and land use.",
+          "source": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/news/2026/12/18/utah-couple-challenges-west-valley/",
+          "publishedAt": "2026-12-18T13:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.sltrib.com/resizer/v2/QFBHHRWKWFGJHNBJT24E3ZFBII.JPG?auth=7e770022a077407d7af97301a71f022ae4835cc728d6d8dd24a87ff323311741&width=1200&height=630&quality=88&focal=1502,725"
+        },
+        {
+          "id": "2026-12-18-noon-05",
+          "type": "article",
+          "title": "Viral Finebaum caller sums up how Georgia fans feel about Indiana-BYU game",
+          "summary": "DawgNation reports a Paul Finebaum caller went viral after he made it clear that Georgia should very much want to play Indiana in the College Football Playoff.",
+          "source": "DawgNation",
+          "url": "https://www.dawgnation.com/football/around-the-dawghouse/viral-finebaum-caller-sums-up-how-georgia-fans-feel-about-indiana-byu-game/FE4VCAUHNZF4XMG6FO3YQPW2PE/",
+          "publishedAt": "2026-12-18T12:54:56.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.dawgnation.com/resizer/v2/MREQ5BHQ2ZGZLAF27GAPR4CKY4.jpg?auth=25672811e94250e00c42897f1be744832d990c6dc74698d7ca620fd3571bcdc2&width=2560&height=1346&smart=true"
+        },
+        {
+          "id": "2026-12-18-noon-06",
+          "type": "article",
+          "title": "Waiting for Waiting for … What?",
+          "summary": "Times & Seasons writes in a post that a few weeks ago I read a play by someone who lives in my neighborhood.",
+          "source": "Times & Seasons",
+          "url": "https://timesandseasons.org/index.php/2026/12/waiting-for-waiting-for-what/",
+          "publishedAt": "2026-12-18T17:00:57.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://timesandseasons.org/wp-content/uploads/2026/12/IMG_5118-493x800.jpeg"
+        }
+      ]
     }
   ]
 }
