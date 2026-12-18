@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-18",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-18T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-18-midnight-01",
+          "type": "video",
+          "title": "Luke from the Outdoor Boys FINALLY Comes Clean!",
+          "summary": "Mormon News Roundup features Luke from the Outdoor Boys providing Mormon survival advice covering celestial polygamy, Masonic underwear, the Mormon corporation, devil's brew, lukewarm Postum, and accidental dangers.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/gPDZwLXmvA4",
+          "publishedAt": "2026-12-18T05:00:00.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/gPDZwLXmvA4/hqdefault.jpg"
+        }
+      ]
+    }
+  ]
+}
