@@ -34,6 +34,49 @@
           "thumbnailUrl": "https://sports.yahoo.com/assets/og/boxscore/ncaaf/202612180088/"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-19T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-19-noon-01",
+          "type": "podcast",
+          "title": "12/19 – Nutjobs & the Cosmos",
+          "summary": "This Week in Latter-days releases an episode discussing nutjobs and the cosmos.",
+          "source": "This Week in Latter-days",
+          "url": "https://www.thisweekinlatterdays.com/2026/12/12-19-nutjobs-the-cosmos/",
+          "publishedAt": "2026-12-19T15:13:58.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.thisweekinlatterdays.com/wp-content/uploads/2026/12/This-Week-in-12_19_-Cosmic-Commentary-1024x576.png",
+          "audioUrl": "https://media.blubrry.com/thisweekinmormons/content.blubrry.com/thisweekinmormons/lds_mormon_news_trump_lee_senator_christmas_nutjob_bednar.MP3"
+        },
+        {
+          "id": "2026-12-19-noon-02",
+          "type": "video",
+          "title": "Mormon Magazine Pulls Kate Lauck Article Over Misstated Legal Credentials",
+          "summary": "Mormon Discussion Inc. covers the removal of an article by Public Square Magazine after credentials were misstated.",
+          "source": "Mormon Discussion Inc.",
+          "url": "https://www.youtube.com/shorts/DZS2QC4E7bs",
+          "publishedAt": "2026-12-19T14:00:08.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/DZS2QC4E7bs/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-19-noon-03",
+          "type": "article",
+          "title": "DuWayne Edward Lorenz dies at 82 in Glendive",
+          "summary": "The Mormon Newscast reports that DuWayne Edward Lorenz, 82, of Glendive, Montana, died at home, according to his obituary.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/duwayne-edward-lorenz-death-glendive-2026/",
+          "publishedAt": "2026-12-19T17:30:53.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-19-noon-03.jpg"
+        }
+      ]
     }
   ]
 }
