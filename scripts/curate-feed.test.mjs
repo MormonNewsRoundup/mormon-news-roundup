@@ -17,15 +17,18 @@ import {
   descriptionSummary,
   dropRepeats,
   firstSentences,
+  isBoxScore,
   isGenericSports,
   isShoppingPost,
   isTitleEcho,
   redditImagesEnabled,
   rejectionReason,
+  sameGameResult,
   sameStory,
   similarTitle,
   sourceKey,
   sourcePreference,
+  storyPreference,
   stripPublisherSuffix,
   templateSummary,
   usableSummary,
@@ -234,7 +237,7 @@ test('one source in the newest headlines, sports and deals stay out, and descrip
   ], [own], { ...openCaps, editionName: 'noon' });
   assert.equal(thin.filter((item) => item.source === 'Mormon Discussions').length, 1);
 
-  assert.equal(isGenericSports({ title: 'CFP Chair Groups BYU in 4 Team Debate', description: '' }), true);
+  assert.equal(isGenericSports({ title: 'CFP Chair Groups BYU in 4 Team Debate', description: '' }), false);
   assert.equal(isGenericSports({ title: 'Week 13 picks: BYU cover and betting trends', description: '' }), true);
   assert.equal(isGenericSports({ title: 'BYU honor code football scandal leads to a lawsuit', description: '' }), false);
   assert.equal(isGenericSports({ title: 'Will BYU produce a complete game against Cincinnati? It better', description: '', source: 'Yahoo Sports', url: 'https://sports.yahoo.com/college-football/articles/byu' }), false);
@@ -597,4 +600,101 @@ test('same-story detection prefers the Salt Lake Tribune over Deseret News', () 
   assert.equal(rejectionReason(tribune, [], [], { headlineItems: [deseret] }), '');
   assert.equal(rejectionReason(deseret, [], [], { headlineItems: [tribune] }), 'duplicate-story');
   assert.deepEqual(dropRepeats([leaked, tribune]).map((item) => item.candidateId), ['mnr-leak', 'trib-lehi']);
+});
+
+test('story pictures come from the post body, not a sidebar comments widget', () => {
+  const html = `
+    <meta property="og:image" content="https://bycommonconsent.com/wp-content/uploads/2026/12/Swaner1.jpg" />
+    <div class="entry-content wp-block-post-content">
+      <img data-orig-file="https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/Swaner1.jpg" data-orig-size="320,260" src="https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/Swaner1.jpg?resize=300%2C244" width="300" height="244" />
+      <img data-orig-file="https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/Swaner3.png" data-orig-size="548,207" src="https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/Swaner3.png?resize=300%2C113" width="300" height="113" />
+      <img data-orig-file="https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/Swaner4.jpg" data-orig-size="640,480" src="https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/Swaner4.jpg?resize=300%2C225" width="300" height="225" />
+    </div>
+    <ol class="wp-block-latest-comments">
+      <li><article><footer class="wp-block-latest-comments__comment-meta">A comment</footer></article></li>
+    </ol>
+    <article class="post type-post has-post-thumbnail">
+      <img src="https://bycommonconsent.com/wp-content/uploads/2026/12/related-christmas.jpg" width="1400" height="900" alt="Related post" />
+    </article>
+  `;
+  assert.deepEqual(articleImageUrls(html, 'https://bycommonconsent.com/2026/12/20/beyond-non-belief-at-christmastime/'), [
+    'https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/Swaner4.jpg',
+    'https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/Swaner3.png',
+    'https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/Swaner1.jpg',
+  ]);
+});
+
+test('BYU playoff and pick-six stories stay, while betting and non-BYU sports drop', () => {
+  assert.equal(isGenericSports({ title: 'BYU knocks off Indiana 31-21 in College Football Playoff debut', description: '' }), false);
+  assert.equal(isGenericSports({ title: 'BYU pick-six seals CFP win over Indiana', description: 'Faletau Satuala returned an interception 100 yards.' }), false);
+  assert.equal(isGenericSports({ title: 'CFP Chair Groups BYU in 4 Team Debate', description: '' }), false);
+  assert.equal(isGenericSports({ title: 'Week 13 picks: BYU cover and betting trends', description: '' }), true);
+  assert.equal(isGenericSports({ title: 'BYU vs Indiana odds, spread and sportsbook picks', description: '' }), true);
+  assert.equal(isGenericSports({ title: 'Indiana wins College Football Playoff game', description: 'The Hoosiers advanced.' }), true);
+  assert.equal(isGenericSports({ title: 'Ohio State betting preview and opening odds', description: '' }), true);
+});
+
+test('the same BYU game result dedupes, and a real recap beats a box score', () => {
+  const unionTribune = candidate({
+    candidateId: 'sdut-byu',
+    source: 'San Diego Union-Tribune',
+    url: 'https://www.sandiegouniontribune.com/2026/12/19/san-diego-state-beats-no-24-byu-logging-a-landmark-victory/',
+    title: 'San Diego State beats No. 24 BYU, logging a landmark victory',
+    summary: 'San Diego Union-Tribune reports the Aztecs led by 15 in the first half before BYU rallied.',
+    publishedAt: '2026-12-20T07:20:05.000Z',
+  });
+  const deseretHoops = candidate({
+    candidateId: 'deseret-byu',
+    source: 'Deseret News',
+    url: 'https://www.deseret.com/sports/2026/12/20/byu-basketball-loses-to-san-diego-state-acrisure-series-analysis/',
+    title: 'No. 24 BYU falls to San Diego State in 70-69 heartbreaker',
+    summary: 'Deseret News reports the Cougars started slow and could not complete a late comeback.',
+    church: true,
+    publishedAt: '2026-12-20T11:00:04.000Z',
+  });
+  const yahooBox = candidate({
+    candidateId: 'yahoo-box',
+    source: 'Yahoo Sports',
+    url: 'https://sports.yahoo.com/ncaaf/indiana-hoosiers-byu-cougars-202612180088/',
+    title: 'Indiana Hoosiers 21 - BYU Cougars 31: Final score, results, recap, box score, stats',
+    summary: 'Yahoo Sports reports the final score of the game where the BYU Cougars defeated the Indiana Hoosiers 31 to 21.',
+    publishedAt: '2026-12-19T09:45:39.000Z',
+    score: 1,
+  });
+  const tribuneRecap = candidate({
+    candidateId: 'trib-cfp',
+    source: 'The Salt Lake Tribune',
+    url: 'https://www.sltrib.com/sports/byu-cougars/2026/12/18/byu-knocks-off-indiana-31-21-earn/',
+    title: 'BYU knocks off Indiana 31-21 to earn first College Football Playoff victory',
+    summary: 'The Salt Lake Tribune reports BYU beat defending national champion Indiana 31-21 in its College Football Playoff debut.',
+    tribune: true,
+    publishedAt: '2026-12-19T02:29:00.000Z',
+    score: 1,
+  });
+  const deseretCfp = candidate({
+    candidateId: 'deseret-cfp',
+    source: 'Deseret News',
+    url: 'https://www.deseret.com/sports/2026/12/18/byu-indiana-cfp-recap/',
+    title: 'BYU beats Indiana 31-21 in first College Football Playoff win',
+    summary: 'Deseret News reports the Cougars used a 100-yard pick-six to beat Indiana.',
+    church: true,
+    publishedAt: '2026-12-19T03:10:00.000Z',
+    score: 1,
+  });
+
+  assert.equal(similarTitle(unionTribune.title, deseretHoops.title), false);
+  assert.equal(sameGameResult(unionTribune, deseretHoops), true);
+  assert.equal(sameStory(unionTribune, deseretHoops), true);
+  assert.equal(sameStory(unionTribune, tribuneRecap), false);
+  assert.equal(sameGameResult(yahooBox, tribuneRecap), true);
+  assert.equal(isBoxScore(yahooBox), true);
+  assert.equal(isBoxScore(tribuneRecap), false);
+  assert.ok(storyPreference(yahooBox) > storyPreference(deseretCfp));
+  assert.ok(storyPreference(deseretCfp) > storyPreference(tribuneRecap));
+  assert.deepEqual(chooseItems([deseretHoops, unionTribune], [], openCaps).map((item) => item.candidateId), ['sdut-byu']);
+  assert.deepEqual(dropRepeats([deseretHoops, unionTribune]).map((item) => item.candidateId), ['sdut-byu']);
+  assert.equal(rejectionReason(deseretHoops, [], [], { headlineItems: [unionTribune] }), 'duplicate-story');
+  assert.deepEqual(chooseItems([yahooBox, deseretCfp, tribuneRecap], [], openCaps).map((item) => item.candidateId), ['trib-cfp']);
+  assert.deepEqual(chooseItems([yahooBox, deseretCfp], [], openCaps).map((item) => item.candidateId), ['deseret-cfp']);
+  assert.deepEqual(dropRepeats([yahooBox, deseretCfp]).map((item) => item.candidateId), ['deseret-cfp']);
 });

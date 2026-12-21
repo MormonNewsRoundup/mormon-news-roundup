@@ -144,12 +144,44 @@ export function culturalHallIsNews(title, description) {
 }
 
 const GAME_RE =
-  /\b(cfp|college football playoff|playoff ranking|heisman|\bodds\b|\bspread\b|betting|sportsbook|game preview|matchup|kickoff|touchdown|quarterback|\bpicks?\b)\b/i;
+  /\b(cfp|college football playoff|playoff ranking|heisman|\bodds\b|\bspread\b|betting|sportsbook|game preview|matchup|kickoff|touchdown|quarterback|pick-?six|\bpicks?\b)\b/i;
 
+/** Actual wagering. CFP, playoff talk, Heisman, and pick-six are game coverage. */
 const BETTING_RE =
-  /\b(cfp|college football playoff|playoff ranking|heisman|\bodds\b|\bspread\b|betting|sportsbook|\bpicks?\b)\b/i;
+  /\b(betting|sportsbook|sports book|gambling|wager(?:ing|s)?|moneyline|parlay|against the spread|point spread|\bodds\b|\bspread\b)\b/i;
+
+const BETTING_PICKS_RE =
+  /\b(?:(?:betting|expert|staff|our|week\s+\d+)\s+picks?|picks?\s*:)/i;
 
 const BYU_RE = /\bbyu\b/i;
+
+const BOX_SCORE_RE =
+  /\b(?:box\s*scores?|final score,\s*results,\s*recap,\s*box score)\b/i;
+
+const BOX_SCORE_URL_RE =
+  /\/(?:box-?scores?|stats\/game)\/|sports\.yahoo\.com\/(?:ncaaf|ncaab|nfl|nba|mlb|nhl)\/[a-z0-9-]+-\d{6,}/i;
+
+const GAME_RESULT_RE =
+  /\b(beat|beats|defeated|defeats|falls? to|fell to|loses? to|lost to|won|wins|victory|heartbreaker|final score|recap|box score|knocks? off|dethrones)\b|\b\d{1,3}\s*[-–]\s*\d{1,3}\b/i;
+
+const TEAM_MASCOTS = new Set([
+  'cougars', 'utes', 'aggies', 'hoosiers', 'aztecs', 'bulldogs', 'tigers', 'bears',
+  'wildcats', 'ducks', 'huskies', 'trojans', 'bruins', 'cardinal', 'irish',
+  'longhorns', 'sooners', 'buckeyes', 'wolverines', 'nittany', 'lions', 'hawkeyes',
+  'badgers', 'gophers', 'boilermakers', 'spartans', 'terrapins', 'scarlet',
+  'knights', 'bearcats', 'cyclones', 'jayhawks', 'cowboys', 'raiders', 'rebels',
+  'razorbacks', 'volunteers', 'commodores', 'gamecocks', 'seminoles', 'hurricanes',
+  'cavaliers', 'hokies', 'tar', 'heels', 'wolfpack', 'demon', 'deacons',
+  'mountaineers', 'orange', 'panthers', 'owls', 'mustangs', 'horned', 'frogs',
+  'red', 'raiders', 'blue', 'devils', 'sun', 'devils',
+]);
+
+const SPORT_WORDS = [
+  ['football', /\b(football|cfp|college football playoff|touchdown|quarterback|pick-?six)\b/i],
+  ['basketball', /\b(basketball|hoops)\b/i],
+  ['volleyball', /\bvolleyball\b/i],
+  ['soccer', /\bsoccer\b/i],
+];
 
 const CHURCH_ITSELF_RE =
   /\b(honor code|title ix|abuse|scandal|bishop|prophet|apostle|excommunicat|temple|tithing|garment|missionary|lawsuit|sued|church discipline)\b/i;
@@ -157,16 +189,30 @@ const CHURCH_ITSELF_RE =
 const SHOPPING_RE =
   /\b(black friday|cyber monday|coupon|coupons|promo code|discount code|% off|door ?busters?|shopping (?:deal|spree|haul)|for just \$\d)\b/i;
 
+function isBettingStory(blob) {
+  return BETTING_RE.test(blob) || BETTING_PICKS_RE.test(blob);
+}
+
+/** Generic box-score or stats pages, such as a Yahoo Sports game line. */
+export function isBoxScore(item) {
+  const title = `${item?.title || ''} ${item?.description || ''}`;
+  const url = String(item?.url || '');
+  if (BOX_SCORE_URL_RE.test(url)) return true;
+  return BOX_SCORE_RE.test(title);
+}
+
 /**
- * Generic sports and betting. BYU game news and previews stay.
- * A church scandal that mentions a team still stays.
+ * Generic sports and betting. BYU game news and previews stay, including
+ * College Football Playoff coverage and pick-six plays. Actual odds, spreads,
+ * sportsbooks, and betting picks stay out. A church scandal that mentions a
+ * team still stays.
  */
 export function isGenericSports(item) {
   const blob = `${item.title || ''} ${item.description || ''}`;
   const sportsy = SPORTS_RE.test(blob) || GAME_RE.test(blob);
   if (!sportsy) return false;
   if (CHURCH_ITSELF_RE.test(blob)) return false;
-  if (BYU_RE.test(blob) && !BETTING_RE.test(blob)) return false;
+  if (BYU_RE.test(blob) && !isBettingStory(blob)) return false;
   return true;
 }
 
@@ -299,9 +345,9 @@ export function dropRepeats(picks, prior = []) {
         && sameStory(other, item)
       ));
       const titleBlocks = titleTwins.some((other) => (
-        isOwnSource(other) || !accepted.includes(other) || sourcePreference(other) <= sourcePreference(item)
+        isOwnSource(other) || !accepted.includes(other) || storyPreference(other) <= storyPreference(item)
       ));
-      const entityBlocks = entityTwins.some((other) => sourcePreference(other) <= sourcePreference(item));
+      const entityBlocks = entityTwins.some((other) => storyPreference(other) <= storyPreference(item));
       if (titleBlocks || entityBlocks) continue;
       for (const twin of [...titleTwins, ...entityTwins]) {
         const index = accepted.indexOf(twin);
@@ -334,6 +380,7 @@ export function scoreCandidate(candidate) {
   if (HARD_NEWS_RE.test(blob)) score += 5;
   if (TOPIC_RE.test(blob)) score += 1;
   if (SPORTS_RE.test(blob) && !HARD_NEWS_RE.test(blob)) score -= 3;
+  if (isBoxScore(candidate)) score -= 6;
   if (/\bbyu\b/i.test(blob) && HARD_NEWS_RE.test(blob)) score += 2;
   if (candidate.newsy) score += 2;
   return score;
@@ -657,15 +704,83 @@ export function sameTempleEvent(left, right) {
   return false;
 }
 
+function normalizeOpponent(name) {
+  const parts = String(name || '')
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\b(?:no|number)\s*\d+\b/g, ' ')
+    .replace(/\b(?:the|university|univ|college)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter((word) => word && word !== 'byu' && word !== 'brigham' && word !== 'young' && word !== 'cougars' && !TEAM_MASCOTS.has(word));
+  if (!parts.length) return '';
+  if (parts[0] === 'san' || parts[0] === 'saint' || parts[0] === 'st' || parts[0] === 'utah' || parts[0] === 'ohio' || parts[0] === 'iowa' || parts[0] === 'kansas' || parts[0] === 'texas' || parts[0] === 'florida' || parts[0] === 'arizona' || parts[0] === 'oregon' || parts[0] === 'washington' || parts[0] === 'michigan' || parts[0] === 'penn' || parts[0] === 'north' || parts[0] === 'south' || parts[0] === 'west' || parts[0] === 'east' || parts[0] === 'new') {
+    return parts.slice(0, Math.min(3, parts.length)).join(' ');
+  }
+  return parts[0];
+}
+
+function extractOpponents(text) {
+  const opponents = new Set();
+  const raw = String(text || '');
+  const patterns = [
+    /\b(?:byu|brigham young|cougars)\b.{0,48}?\b(?:beats?|defeats?|defeated|beat|over|against|versus|vs\.?|falls? to|fell to|loses? to|lost to|hosts?|visits?|knocks? off|tops|downs|routs|edges|upsets?)\s+(?:no\.\s*\d+\s+)?([A-Za-z][A-Za-z.&'’-]+(?:\s+[A-Za-z][A-Za-z.&'’-]+){0,3})/gi,
+    /\b(?:no\.\s*\d+\s+)?([A-Za-z][A-Za-z.&'’-]+(?:\s+[A-Za-z][A-Za-z.&'’-]+){0,3})\s+(?:beats?|defeats?|defeated|beat|hosts?|visits?|knocks? off|tops|downs|routs|edges|upsets?)\s+(?:no\.\s*\d+\s+)?(?:byu|brigham young|cougars)\b/gi,
+    /\b([A-Za-z][A-Za-z.&'’-]+(?:\s+[A-Za-z][A-Za-z.&'’-]+){0,3})\s+\d{1,3}\s*[-–]\s*(?:byu|brigham young|cougars)\b/gi,
+    /\b(?:byu|brigham young|cougars)\s+\d{1,3}\s*[-–]\s*\d{1,3}\s+([A-Za-z][A-Za-z.&'’-]+(?:\s+[A-Za-z][A-Za-z.&'’-]+){0,3})/gi,
+    /\b(?:byu|brigham young|cougars)\b.{0,40}?\b(?:win|victory|loss|heartbreaker)\b.{0,24}?\b(?:over|against|to)\s+(?:no\.\s*\d+\s+)?([A-Za-z][A-Za-z.&'’-]+(?:\s+[A-Za-z][A-Za-z.&'’-]+){0,3})/gi,
+    /\b(?:win|victory|loss|recap)\b.{0,24}?\b(?:over|against|versus|vs\.?)\s+(?:no\.\s*\d+\s+)?([A-Za-z][A-Za-z.&'’-]+(?:\s+[A-Za-z][A-Za-z.&'’-]+){0,3})/gi,
+  ];
+  for (const pattern of patterns) {
+    for (const match of raw.matchAll(pattern)) {
+      const opponent = normalizeOpponent(match[1]);
+      if (opponent.length >= 3) opponents.add(opponent);
+    }
+  }
+  return opponents;
+}
+
+function sportOf(item) {
+  const text = `${storyText(item)} ${item?.url || ''}`;
+  if (/\/ncaaf\/|\/college-football\/|\/cfb\//i.test(text)) return 'football';
+  if (/\/ncaab\/|\/college-basketball\/|\/mens-basketball\/|\/womens-basketball\//i.test(text)) return 'basketball';
+  for (const [name, pattern] of SPORT_WORDS) {
+    if (pattern.test(text)) return name;
+  }
+  return '';
+}
+
+function isGameCoverage(item) {
+  const text = storyText(item);
+  if (!BYU_RE.test(text) && !/\b(?:brigham young|cougars)\b/i.test(text)) return false;
+  return GAME_RESULT_RE.test(text) || SPORTS_RE.test(text) || GAME_RE.test(text) || isBoxScore(item);
+}
+
+/** Two outlets reporting the same BYU game result, including a box-score line. */
+export function sameGameResult(left, right) {
+  if (!isGameCoverage(left) || !isGameCoverage(right)) return false;
+  const leftText = storyText(left);
+  const rightText = storyText(right);
+  const leftSport = sportOf(left);
+  const rightSport = sportOf(right);
+  if (leftSport && rightSport && leftSport !== rightSport) return false;
+  const leftOpponents = extractOpponents(leftText);
+  const rightOpponents = extractOpponents(rightText);
+  if (![...leftOpponents].some((name) => rightOpponents.has(name))) return false;
+  return GAME_RESULT_RE.test(leftText) && GAME_RESULT_RE.test(rightText);
+}
+
 /**
  * True when two items cover the same event: near-identical titles, high
- * title-and-summary overlap, or the same key entities (a temple place plus
- * the same action, such as a groundbreaking).
+ * title-and-summary overlap, the same temple action, or the same BYU game.
  */
 export function sameStory(left, right) {
   if (similarTitle(left?.title || '', right?.title || '')) return true;
   if (similarStoryText(left, right)) return true;
-  return sameTempleEvent(left, right);
+  if (sameTempleEvent(left, right)) return true;
+  return sameGameResult(left, right);
 }
 
 export function isIndependentOutlet(item) {
@@ -692,6 +807,14 @@ export function sourcePreference(item) {
   return 2;
 }
 
+/**
+ * Same-story ranking. A real recap beats a generic box score; among recaps
+ * the existing source order still holds.
+ */
+export function storyPreference(item) {
+  return (isBoxScore(item) ? 10 : 0) + sourcePreference(item);
+}
+
 function storyTwins(item, others) {
   return others.filter((other) => {
     if (isOwnSource(other)) return similarTitle(other.title || '', item.title || '');
@@ -702,7 +825,7 @@ function storyTwins(item, others) {
 function hasEqualOrBetterStory(candidate, others) {
   if (isOwnSource(candidate)) return false;
   return storyTwins(candidate, others).some((other) => (
-    isOwnSource(other) || sourcePreference(other) <= sourcePreference(candidate)
+    isOwnSource(other) || storyPreference(other) <= storyPreference(candidate)
   ));
 }
 
@@ -810,7 +933,7 @@ export function chooseItems(pool, existing, options) {
   const chosen = [];
   const take = (item, extra = {}) => {
     const twins = isOwnSource(item) ? [] : chosen.filter((entry) => !isOwnSource(entry) && sameStory(entry, item));
-    if (twins.some((entry) => sourcePreference(entry) <= sourcePreference(item))) return false;
+    if (twins.some((entry) => storyPreference(entry) <= storyPreference(item))) return false;
     const withoutTwin = twins.length ? chosen.filter((entry) => !twins.includes(entry)) : chosen;
     if (rejectionReason(item, existing, withoutTwin, { ...options, ...extra })) return false;
     for (const twin of twins) chosen.splice(chosen.indexOf(twin), 1);
