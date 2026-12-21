@@ -22,6 +22,24 @@
           "thumbnailUrl": "https://i4.ytimg.com/vi/G802_0UwZcM/hqdefault.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-21T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-21-noon-01",
+          "type": "video",
+          "title": "From Money Laundering Probe to Mormon Mission President | Mormon News 12.21.26",
+          "summary": "Generally Unquotable examines former Ogden Mayor Matthew Godfrey, the Envision Ogden fundraising controversy, a subsequent criminal investigation that ended without charges, and his appointment as a mission president.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=QyGxivkrcAk",
+          "publishedAt": "2026-12-21T16:00:12.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/QyGxivkrcAk/hqdefault.jpg"
+        }
+      ]
     }
   ]
 }
