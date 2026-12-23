@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-23",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-23T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-23-midnight-01",
+          "type": "video",
+          "title": "How “Think Celestial” Controls Mormon Thought",
+          "summary": "The Mormon News Roundup video examines how the phrase \"Think Celestial\" can function as a form of thought control within a high-demand religion.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/qx3WKFAObdo",
+          "publishedAt": "2026-12-23T05:00:16.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/qx3WKFAObdo/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-23-midnight-02",
+          "type": "podcast",
+          "title": "Mormon Church Losing Control of Narrative? Dan McClellan, Elizabeth Smart, Johnny Harris | Ep. 2258",
+          "summary": "The Mormon Stories Podcast episode features discussions on recent high-profile podcast appearances regarding Mormonism, including Dan McClellan, Elizabeth Smart, and Johnny Harris.",
+          "source": "Mormon Stories Podcast",
+          "url": "https://podcasters.spotify.com/pod/show/mormonstories/episodes/Mormon-Church-Losing-Control-of-Narrative--Dan-McClellan--Elizabeth-Smart--Johnny-Harris--Ep--2258-e3us78v",
+          "publishedAt": "2026-12-23T07:05:32.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/41473873/41473873-1774439842873-4051333073691.jpg",
+          "audioUrl": "https://traffic.megaphone.fm/APO8377230252.mp3"
+        },
+        {
+          "id": "2026-12-23-midnight-03",
+          "type": "article",
+          "title": "BYU’s Aaron Roderick talks about how expectations, injuries tested Cougars before playoff",
+          "summary": "KJZZ covers how expectations and injuries tested the Cougars before the playoff according to BYU’s Aaron Roderick.",
+          "source": "KJZZ",
+          "url": "https://kjzz.com/sports/byu/byus-aaron-roderick-talks-about-how-expectations-injuries-tested-cougars-before-playoff?teaserSource",
+          "publishedAt": "2026-12-23T05:14:32.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://kjzz.com/resources/media2/16x9/4046/1320/0x1/90/53c4c251-4806-40fc-ac7f-f072ba1144ad-AP26353102706256.jpg"
+        },
+        {
+          "id": "2026-12-23-midnight-04",
+          "type": "article",
+          "title": "“God is Good”",
+          "summary": "Wheat & Tares author writes about what it means when someone says that God is good.",
+          "source": "Wheat & Tares",
+          "url": "https://wheatandtares.org/2026/12/23/god-is-good/",
+          "publishedAt": "2026-12-23T09:19:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-23-midnight-04.jpg"
+        }
+      ]
+    }
+  ]
+}
