@@ -13,11 +13,14 @@ import { parseFeed } from './curate/parse-feed.mjs';
 import { toFeedItem, withDate } from './curate/publish.mjs';
 import {
   attribution,
+  byuSportsRank,
   chooseItems,
   descriptionSummary,
+  dropExcessByuSports,
   dropRepeats,
   firstSentences,
   isBoxScore,
+  isByuSports,
   isGenericSports,
   isShoppingPost,
   isTitleEcho,
@@ -131,26 +134,26 @@ test('caps keep one own-channel video, one of each subreddit, and the source lim
   const pool = [
     candidate({ candidateId: 'short', type: 'video', source: 'Mormon News Roundup', ownChannel: true, short: true, show: 'own-channel', url: 'https://www.youtube.com/shorts/aaa', title: 'Short take' }),
     candidate({ candidateId: 'long', type: 'video', source: 'Mormon News Roundup', ownChannel: true, short: false, show: 'own-channel', url: 'https://www.youtube.com/watch?v=bbb', title: 'Nightly episode' }),
-    candidate({ candidateId: 'gu1', type: 'video', source: 'Generally Unquotable', generallyUnquotable: true, show: 'generally-unquotable', title: 'First GU' }),
-    candidate({ candidateId: 'gu2', type: 'video', source: 'Generally Unquotable', generallyUnquotable: true, show: 'generally-unquotable', title: 'Second GU' }),
-    candidate({ candidateId: 'ex1', type: 'reddit', source: 'r/exmormon', subreddit: 'r/exmormon', newsy: true, title: 'Lawsuit thread', url: 'https://www.reddit.com/r/exmormon/comments/aaa111/lawsuit/' }),
-    candidate({ candidateId: 'ex2', type: 'reddit', source: 'r/exmormon', subreddit: 'r/exmormon', title: 'Another thread', url: 'https://www.reddit.com/r/exmormon/comments/bbb222/another/' }),
-    candidate({ candidateId: 'mo', type: 'reddit', source: 'r/mormon', subreddit: 'r/mormon', newsy: true, title: 'Policy thread', url: 'https://www.reddit.com/r/mormon/comments/ccc333/policy/' }),
-    candidate({ candidateId: 'land', type: 'podcast', source: 'Mormon Land', tribune: true, show: 'mormon-land', title: 'Mormon Land interview' }),
-    candidate({ candidateId: 'trib1', source: 'The Salt Lake Tribune', tribune: true, title: 'Tribune lawsuit one' }),
-    candidate({ candidateId: 'trib2', source: 'The Salt Lake Tribune', tribune: true, title: 'Tribune lawsuit two' }),
-    candidate({ candidateId: 'trib3', source: 'The Salt Lake Tribune', tribune: true, title: 'Tribune lawsuit three' }),
-    candidate({ candidateId: 'blog1', blog: true, source: 'By Common Consent', show: 'by-common-consent', title: 'A consent essay' }),
-    candidate({ candidateId: 'blog2', blog: true, source: 'Wheat & Tares', show: 'wheat-and-tares', title: 'A wheat essay' }),
-    candidate({ candidateId: 'blog3', blog: true, source: 'Times & Seasons', show: 'times-and-seasons', title: 'A seasons essay' }),
-    candidate({ candidateId: 'bee', satire: true, source: 'The Babylon Bee', title: 'Bee headline' }),
-    candidate({ candidateId: 'bee2', satire: true, source: 'The Babylon Bee', title: 'Second bee' }),
-    candidate({ candidateId: 'church1', church: true, source: 'Deseret News', title: 'Church notes one' }),
-    candidate({ candidateId: 'church2', church: true, source: 'KSL', title: 'Church notes two' }),
-    candidate({ candidateId: 'church3', church: true, source: 'Church News', title: 'Church notes three' }),
-    candidate({ candidateId: 'church4', church: true, source: 'Church News', title: 'Major lawsuit against the church', major: true, description: 'A lawsuit was filed.' }),
-    candidate({ candidateId: 'pod', type: 'podcast', source: 'Radio Free Mormon', show: 'radio-free-mormon', title: 'Hotline lawyer' }),
-    candidate({ candidateId: 'hall', type: 'podcast', source: 'The Cultural Hall', culturalHall: true, culturalHallNews: false, show: 'cultural-hall', title: 'Old history chat' }),
+    candidate({ candidateId: 'gu1', type: 'video', source: 'Generally Unquotable', generallyUnquotable: true, show: 'generally-unquotable', title: 'First GU', description: 'A video essay about temple garments.' }),
+    candidate({ candidateId: 'gu2', type: 'video', source: 'Generally Unquotable', generallyUnquotable: true, show: 'generally-unquotable', title: 'Second GU', description: 'A second video about a mission president.' }),
+    candidate({ candidateId: 'ex1', type: 'reddit', source: 'r/exmormon', subreddit: 'r/exmormon', newsy: true, title: 'Lawsuit thread', description: 'A poster describes a records request.', url: 'https://www.reddit.com/r/exmormon/comments/aaa111/lawsuit/' }),
+    candidate({ candidateId: 'ex2', type: 'reddit', source: 'r/exmormon', subreddit: 'r/exmormon', title: 'Another thread', description: 'A poster asks about ward council.', url: 'https://www.reddit.com/r/exmormon/comments/bbb222/another/' }),
+    candidate({ candidateId: 'mo', type: 'reddit', source: 'r/mormon', subreddit: 'r/mormon', newsy: true, title: 'Policy thread', description: 'A poster quotes a handbook change.', url: 'https://www.reddit.com/r/mormon/comments/ccc333/policy/' }),
+    candidate({ candidateId: 'land', type: 'podcast', source: 'Mormon Land', tribune: true, show: 'mormon-land', title: 'Mormon Land interview', description: 'Hosts interview a historian about Nauvoo.' }),
+    candidate({ candidateId: 'trib1', source: 'The Salt Lake Tribune', tribune: true, title: 'Tribune lawsuit one', description: 'A filing names Ensign Peak advisers.' }),
+    candidate({ candidateId: 'trib2', source: 'The Salt Lake Tribune', tribune: true, title: 'Tribune lawsuit two', description: 'A second filing concerns a Utah stake.' }),
+    candidate({ candidateId: 'trib3', source: 'The Salt Lake Tribune', tribune: true, title: 'Tribune lawsuit three', description: 'A third filing involves a Provo landlord.' }),
+    candidate({ candidateId: 'blog1', blog: true, source: 'By Common Consent', show: 'by-common-consent', title: 'A consent essay', description: 'The author argues about Sunday meetings.' }),
+    candidate({ candidateId: 'blog2', blog: true, source: 'Wheat & Tares', show: 'wheat-and-tares', title: 'A wheat essay', description: 'The author writes about Relief Society.' }),
+    candidate({ candidateId: 'blog3', blog: true, source: 'Times & Seasons', show: 'times-and-seasons', title: 'A seasons essay', description: 'The author comments on scripture study.' }),
+    candidate({ candidateId: 'bee', satire: true, source: 'The Babylon Bee', title: 'Bee headline', description: 'A satire piece about ward potlucks.' }),
+    candidate({ candidateId: 'bee2', satire: true, source: 'The Babylon Bee', title: 'Second bee', description: 'Another satire piece about youth camp.' }),
+    candidate({ candidateId: 'church1', church: true, source: 'Deseret News', title: 'Church notes one', description: 'A report on a new visitors center.' }),
+    candidate({ candidateId: 'church2', church: true, source: 'KSL', title: 'Church notes two', description: 'A report on choir tickets.' }),
+    candidate({ candidateId: 'church3', church: true, source: 'Church News', title: 'Church notes three', description: 'A report on a youth conference.' }),
+    candidate({ candidateId: 'church4', church: true, source: 'Church News', title: 'Major lawsuit against the church', major: true, description: 'A lawsuit was filed over abuse reports.' }),
+    candidate({ candidateId: 'pod', type: 'podcast', source: 'Radio Free Mormon', show: 'radio-free-mormon', title: 'Hotline lawyer', description: 'The host interviews a hotline attorney.' }),
+    candidate({ candidateId: 'hall', type: 'podcast', source: 'The Cultural Hall', culturalHall: true, culturalHallNews: false, show: 'cultural-hall', title: 'Old history chat', description: 'A conversation about pioneer diaries.' }),
   ];
   const chosen = chooseItems(pool, [], openCaps);
   const ids = chosen.map((item) => item.candidateId);
@@ -697,4 +700,101 @@ test('the same BYU game result dedupes, and a real recap beats a box score', () 
   assert.deepEqual(chooseItems([yahooBox, deseretCfp, tribuneRecap], [], openCaps).map((item) => item.candidateId), ['trib-cfp']);
   assert.deepEqual(chooseItems([yahooBox, deseretCfp], [], openCaps).map((item) => item.candidateId), ['deseret-cfp']);
   assert.deepEqual(dropRepeats([yahooBox, deseretCfp]).map((item) => item.candidateId), ['deseret-cfp']);
+});
+
+test('BYU sports stay capped, and major results beat previews and coach quotes', () => {
+  const cfpWin = candidate({
+    candidateId: 'cfp-win',
+    source: 'The Salt Lake Tribune',
+    tribune: true,
+    title: 'BYU knocks off Indiana 31-21 in College Football Playoff debut',
+    description: 'The Cougars beat Indiana in the playoff.',
+    publishedAt: '2026-12-19T02:29:00.000Z',
+    score: 1,
+  });
+  const preview = candidate({
+    candidateId: 'preview',
+    source: 'Deseret News',
+    church: true,
+    title: 'BYU football preview against Cincinnati',
+    description: 'A game preview of the matchup.',
+    publishedAt: '2026-12-23T11:00:00.000Z',
+    score: 1,
+  });
+  const quotes = candidate({
+    candidateId: 'quotes',
+    source: 'KJZZ',
+    title: 'BYU’s Aaron Roderick talks about how expectations, injuries tested Cougars before playoff',
+    description: 'The offensive coordinator spoke to reporters.',
+    publishedAt: '2026-12-23T05:14:32.000Z',
+    score: 1,
+  });
+  const peach = candidate({
+    candidateId: 'peach',
+    source: 'Fox 13',
+    title: "BYU's Bear Bachmeier, Georgia's Stockton bring similar rugged, cerebral games to the Peach Bowl",
+    description: 'A College Football Playoff quarterfinal preview.',
+    publishedAt: '2026-12-22T21:46:50.000Z',
+    score: 1,
+  });
+  const laSalle = candidate({
+    candidateId: 'la-salle',
+    source: 'Sports Illustrated',
+    title: 'BYU Beats La Salle in Final Non-Conference Game of the 2026-27 Season',
+    description: 'The Cougars closed non-conference play.',
+    url: 'https://www.si.com/college/byu/basketball/byu-beats-la-salle',
+    publishedAt: '2026-12-23T17:00:04.000Z',
+    score: 1,
+  });
+  const coachDeath = candidate({
+    candidateId: 'coach-death',
+    source: 'Honolulu Star-Advertiser',
+    title: 'Legendary BYU-Hawaii volleyball coach Wil Navalta dies at 81',
+    description: 'The longtime coach died in Hilo.',
+    publishedAt: '2026-12-23T10:07:45.000Z',
+    score: 1,
+  });
+  const churchScandal = candidate({
+    candidateId: 'honor-code',
+    title: 'BYU honor code football scandal leads to a lawsuit',
+    description: 'A lawsuit followed the investigation.',
+  });
+
+  assert.equal(isByuSports(cfpWin), true);
+  assert.equal(isByuSports(preview), true);
+  assert.equal(isByuSports(quotes), true);
+  assert.equal(isByuSports(laSalle), true);
+  assert.equal(isByuSports(coachDeath), true);
+  assert.equal(isByuSports(churchScandal), false);
+  assert.equal(isGenericSports(cfpWin), false);
+  assert.equal(isGenericSports({ title: 'Indiana wins College Football Playoff game', description: 'The Hoosiers advanced.' }), true);
+  assert.equal(isGenericSports({ title: 'BYU vs Indiana odds, spread and sportsbook picks', description: '' }), true);
+  assert.ok(byuSportsRank(cfpWin) > byuSportsRank(coachDeath));
+  assert.ok(byuSportsRank(coachDeath) > byuSportsRank(laSalle));
+  assert.ok(byuSportsRank(laSalle) > byuSportsRank(preview));
+  assert.ok(byuSportsRank(cfpWin) > byuSportsRank(quotes));
+  assert.ok(byuSportsRank(cfpWin) > byuSportsRank(peach));
+
+  assert.deepEqual(
+    chooseItems([preview, quotes, peach, laSalle, cfpWin], [], openCaps).map((item) => item.candidateId),
+    ['cfp-win'],
+  );
+  assert.deepEqual(
+    chooseItems([preview, quotes, peach, laSalle, cfpWin], [], { ...openCaps, preferredIds: ['preview', 'quotes', 'peach'] }).map((item) => item.candidateId),
+    ['cfp-win'],
+  );
+  assert.equal(rejectionReason(preview, [], [cfpWin], openCaps), 'byu-sports-cap');
+  assert.equal(rejectionReason(cfpWin, [], [preview], openCaps), '');
+
+  const midnightSports = { ...cfpWin, id: '2026-12-19-midnight-02' };
+  assert.equal(rejectionReason(coachDeath, [midnightSports], [], { ...openCaps, headlineItems: [midnightSports] }), '');
+  const olderSports = { ...laSalle, id: '2026-12-18-noon-02', publishedAt: '2026-12-18T18:00:00.000Z' };
+  assert.equal(
+    rejectionReason(preview, [], [], { ...openCaps, headlineItems: [midnightSports, olderSports] }),
+    'byu-sports-cap',
+  );
+  assert.deepEqual(
+    dropExcessByuSports([preview, cfpWin, quotes]).map((item) => item.candidateId),
+    ['cfp-win'],
+  );
 });

@@ -21,6 +21,7 @@ import {
   annotateFeedItem,
   canonicalUrl,
   chooseItems,
+  dropExcessByuSports,
   dropRepeats,
   feedItemsOn,
   itemIsLate,
@@ -104,7 +105,7 @@ async function keepValid(pool, existing, date, options, warnings) {
     }
   }
   const prior = [...(options.headlineItems || []), ...existing];
-  return dropRepeats(kept, prior);
+  return dropExcessByuSports(dropRepeats(kept, prior), prior);
 }
 
 function needsPicture(item) {
