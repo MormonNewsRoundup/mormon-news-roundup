@@ -9,17 +9,17 @@
         {
           "id": "2026-12-23-midnight-01",
           "type": "video",
-          "title": "How “Think Celestial” Controls Mormon Thought",
-          "summary": "The Mormon News Roundup video examines how the phrase \"Think Celestial\" can function as a form of thought control within a high-demand religion.",
+          "title": "HOW MUCH MONEY DID I ACTUALLY MAKE From 5 Years of Mormon News Roundup?!",
+          "summary": "Mormon News Roundup asks how much money was made from five years of producing the channel.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/qx3WKFAObdo",
-          "publishedAt": "2026-12-23T05:00:16.000Z",
+          "url": "https://www.youtube.com/watch?v=L5gZF5kSek8",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/L5gZF5kSek8/hqdefault.jpg",
+          "publishedAt": "2026-12-24T02:30:09.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i2.ytimg.com/vi/qx3WKFAObdo/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-23-midnight-02",
@@ -99,6 +99,31 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://www.staradvertiser.com/wp-content/uploads/2026/12/web1_20261223_WEB_NAVALTA--copy.jpeg"
+        },
+        {
+          "id": "2026-12-23-noon-07",
+          "type": "podcast",
+          "title": "The Church of All Good Things: Patricia Noelle",
+          "summary": "What happens when protecting the image of the perfect Mormon family becomes more important than protecting the people within it?",
+          "source": "Mormon Discussions",
+          "url": "https://mormondiscussionpodcast.org/2026/12/episode-video-rsnatiqbgps/",
+          "publishedAt": "2026-12-23T19:49:11.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormondiscussionpodcast.org/wp-content/uploads/sites/2/2026/12/c2padefault-3.jpg",
+          "audioUrl": "https://media.blubrry.com/mormondiscussions/ins.blubrry.com/mormondiscussions/The_Church_of_All_Good_Things_Patricia_Noelle.mp3"
+        },
+        {
+          "id": "2026-12-23-noon-08",
+          "type": "article",
+          "title": "YSA leaders of the LDS Church bring Christmas cheer and essential supplies to Daulomani Safe Home",
+          "summary": "Fijivillage reports that Christmas came early for the children of Daulomani Safe Home as they received essential items from the Young Single Adults of The Church of Jesus Ch.",
+          "source": "Fijivillage",
+          "url": "https://www.fijivillage.com/fashion/ysa-leaders-of-the-lds-church-bring-christmas-cheer-and-essential-supplies-to-daulomani-safe-home-b2bc3e/",
+          "publishedAt": "2026-12-24T04:54:53.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.fijivillage.com/news_images/20261224165542_media_6b2c5cd77bf000_39110220.jpg"
         }
       ]
     }
