@@ -19,6 +19,8 @@ export const LIMITS = {
   tribune: 3,
   blog: 2,
   satire: 1,
+  byuSportsEdition: 1,
+  byuSportsHeadlines: 2,
 };
 
 export const TOPIC_RE =
@@ -216,6 +218,85 @@ export function isGenericSports(item) {
   return true;
 }
 
+const BYU_TEAM_RE = /\b(?:byu|brigham young|cougars)\b/i;
+
+const BYU_SPORTS_EXTRA_RE =
+  /\b(football|basketball|playoff|heisman|coach|touchdown|quarterback|volleyball|soccer|golf|tournament|cfp|college football playoff|\bbowl\b|non-?conference|kickoff|matchup|recap|box score|hoops|big 12)\b/i;
+
+const ROUTINE_BYU_SPORTS_RE =
+  /\b(preview|plans to|talks about|ahead of|before (?:the )?(?:playoff|game|bowl)|pre-?game|how to watch|keys to|what to watch|injury report)\b/i;
+
+const MAJOR_BYU_SPORTS_NEWS_RE =
+  /\b(dies|died|death|dead at|obituar(?:y|ies)|fired|resigns?|resignation|suspended)\b/i;
+
+const MAJOR_BYU_GAME_RE =
+  /\b(cfp|college football playoff|playoff|championship|holy war|rivalry|ncaa tournament|sweet 16|elite eight|final four|ranked|no\.\s*\d+)\b/i;
+
+const MINOR_BYU_GAME_RE = /\b(non-?conference|exhibition|preseason)\b/i;
+
+function sportsBlob(item) {
+  return `${item?.title || ''} ${item?.description || ''} ${item?.summary || ''} ${item?.url || ''}`;
+}
+
+/**
+ * BYU athletics coverage. Church scandals that mention a team stay Mormon
+ * news. Betting stays out through the generic-sports drop.
+ */
+export function isByuSports(item) {
+  const blob = sportsBlob(item);
+  if (!BYU_TEAM_RE.test(blob)) return false;
+  if (CHURCH_ITSELF_RE.test(blob)) return false;
+  if (isBettingStory(blob)) return false;
+  return SPORTS_RE.test(blob) || GAME_RE.test(blob) || GAME_RESULT_RE.test(blob) || BYU_SPORTS_EXTRA_RE.test(blob) || isBoxScore(item);
+}
+
+/**
+ * Higher is better among BYU sports candidates: a major game result, then
+ * major sports news or a conference result, then a minor non-conference
+ * result, then a routine preview or coach quote.
+ */
+export function byuSportsRank(item) {
+  if (!isByuSports(item)) return -1;
+  const blob = sportsBlob(item);
+  const title = String(item?.title || '');
+  const result = GAME_RESULT_RE.test(blob);
+  if (ROUTINE_BYU_SPORTS_RE.test(blob) && !GAME_RESULT_RE.test(title)) return 0;
+  if (MAJOR_BYU_SPORTS_NEWS_RE.test(blob)) return 2;
+  if (result && MAJOR_BYU_GAME_RE.test(blob) && !MINOR_BYU_GAME_RE.test(blob)) return 3;
+  if (result && !MINOR_BYU_GAME_RE.test(blob)) return 2;
+  if (result) return 1;
+  return 0;
+}
+
+function editionByuSports(existing, chosen) {
+  return [...(existing || []).filter((item) => !item.id), ...(chosen || [])].filter(isByuSports);
+}
+
+function uniqueHeadlinePool(items) {
+  const seen = new Set();
+  const pool = [];
+  for (const item of items) {
+    const id = item.id || item.candidateId || canonicalUrl(item.url || '');
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    pool.push(item);
+  }
+  return pool;
+}
+
+function headlineByuSports(items) {
+  return headlineWindow(uniqueHeadlinePool(items)).filter(isByuSports);
+}
+
+function itemInHeadlineWindow(item, items) {
+  const top = headlineWindow(uniqueHeadlinePool(items));
+  return top.includes(item) || top.some((entry) => (
+    (item.id && entry.id === item.id)
+    || (item.candidateId && entry.candidateId === item.candidateId)
+    || (item.url && canonicalUrl(entry.url || '') === canonicalUrl(item.url || ''))
+  ));
+}
+
 /** Deals, coupons, and shopping posts, including a Mormon show mentioned only as a product. */
 export function isShoppingPost(item) {
   const blob = `${item.title || ''} ${item.description || ''}`;
@@ -359,6 +440,31 @@ export function dropRepeats(picks, prior = []) {
   return accepted;
 }
 
+/**
+ * Last guard for the BYU sports cap. Keeps the highest-ranked sports story in
+ * this edition, and drops a kept sports story that would put more than two in
+ * the newest 15 headlines.
+ */
+export function dropExcessByuSports(picks, prior = []) {
+  const kept = [...picks];
+  const sportsKept = () => kept
+    .filter(isByuSports)
+    .sort((left, right) => byuSportsRank(right) - byuSportsRank(left) || (right.score || 0) - (left.score || 0));
+  while (sportsKept().length > LIMITS.byuSportsEdition) {
+    const weakest = sportsKept()[sportsKept().length - 1];
+    kept.splice(kept.indexOf(weakest), 1);
+  }
+  while (headlineByuSports([...prior, ...kept]).length > LIMITS.byuSportsHeadlines) {
+    const windowSports = headlineByuSports([...prior, ...kept]);
+    const droppable = windowSports
+      .filter((item) => kept.includes(item))
+      .sort((left, right) => byuSportsRank(left) - byuSportsRank(right) || (left.score || 0) - (right.score || 0));
+    if (!droppable.length) break;
+    kept.splice(kept.indexOf(droppable[0]), 1);
+  }
+  return kept;
+}
+
 export function stripPublisherSuffix(title, source = '') {
   let next = String(title || '').replace(/\s+/g, ' ').trim();
   const names = [source, source.replace(/^the /i, '')].filter((name) => name && name.toLowerCase() !== 'google news');
@@ -381,6 +487,11 @@ export function scoreCandidate(candidate) {
   if (TOPIC_RE.test(blob)) score += 1;
   if (SPORTS_RE.test(blob) && !HARD_NEWS_RE.test(blob)) score -= 3;
   if (isBoxScore(candidate)) score -= 6;
+  if (isByuSports(candidate)) {
+    const rank = byuSportsRank(candidate);
+    if (rank >= 3) score += 2;
+    else if (rank <= 0) score -= 2;
+  }
   if (/\bbyu\b/i.test(blob) && HARD_NEWS_RE.test(blob)) score += 2;
   if (candidate.newsy) score += 2;
   return score;
@@ -870,6 +981,23 @@ export function rejectionReason(candidate, existing, chosen, options = {}) {
   const { allowReddit = true, satireAllowed = true } = options;
   if (isGenericSports(candidate)) return 'sports';
   if (isShoppingPost(candidate)) return 'shopping';
+  if (isByuSports(candidate)) {
+    const editionSports = editionByuSports(existing, chosen);
+    if (
+      editionSports.length >= LIMITS.byuSportsEdition
+      && !editionSports.some((item) => byuSportsRank(candidate) > byuSportsRank(item))
+    ) {
+      return 'byu-sports-cap';
+    }
+    const prior = [...(options.headlineItems || []), ...existing, ...chosen, candidate];
+    if (
+      itemInHeadlineWindow(candidate, prior)
+      && headlineByuSports(prior).length > LIMITS.byuSportsHeadlines
+      && !editionSports.some((item) => byuSportsRank(candidate) > byuSportsRank(item))
+    ) {
+      return 'byu-sports-cap';
+    }
+  }
   if (candidate.type === 'tiktok' || /tiktok\.com/i.test(candidate.url)) return 'tiktok';
   if (candidate.type === 'reddit' && !allowReddit) return 'reddit-images-off';
   if (candidate.culturalHall && !candidate.culturalHallNews) return 'cultural-hall';
@@ -909,7 +1037,18 @@ function byPreference(left, right) {
   if (left.ownChannel !== right.ownChannel) return left.ownChannel ? -1 : 1;
   if (left.ownChannel && left.short !== right.short) return left.short ? 1 : -1;
   if (left.newsy !== right.newsy) return left.newsy ? -1 : 1;
+  if (isByuSports(left) && isByuSports(right)) {
+    const rank = byuSportsRank(right) - byuSportsRank(left);
+    if (rank) return rank;
+  }
   return (right.score || 0) - (left.score || 0) || right.publishedAt.localeCompare(left.publishedAt);
+}
+
+/** Keep non-sports order, but try higher-ranked BYU sports candidates first. */
+function prioritizeByuSports(list) {
+  const sports = list.filter(isByuSports).sort(byPreference);
+  let index = 0;
+  return list.map((item) => (isByuSports(item) ? sports[index++] : item));
 }
 
 /**
@@ -930,13 +1069,23 @@ export function chooseItems(pool, existing, options) {
   for (const item of ordered) {
     if (!seen.has(item.candidateId)) preferred.push(item);
   }
+  preferred.splice(0, preferred.length, ...prioritizeByuSports(preferred));
   const chosen = [];
   const take = (item, extra = {}) => {
     const twins = isOwnSource(item) ? [] : chosen.filter((entry) => !isOwnSource(entry) && sameStory(entry, item));
     if (twins.some((entry) => storyPreference(entry) <= storyPreference(item))) return false;
-    const withoutTwin = twins.length ? chosen.filter((entry) => !twins.includes(entry)) : chosen;
+    let withoutTwin = twins.length ? chosen.filter((entry) => !twins.includes(entry)) : chosen;
+    if (isByuSports(item)) {
+      const weaker = withoutTwin.filter((entry) => isByuSports(entry) && byuSportsRank(entry) < byuSportsRank(item));
+      if (weaker.length) withoutTwin = withoutTwin.filter((entry) => !weaker.includes(entry));
+    }
     if (rejectionReason(item, existing, withoutTwin, { ...options, ...extra })) return false;
     for (const twin of twins) chosen.splice(chosen.indexOf(twin), 1);
+    if (isByuSports(item)) {
+      for (const weaker of chosen.filter((entry) => isByuSports(entry) && byuSportsRank(entry) < byuSportsRank(item))) {
+        chosen.splice(chosen.indexOf(weaker), 1);
+      }
+    }
     chosen.push(item);
     return true;
   };
