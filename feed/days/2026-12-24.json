@@ -22,6 +22,49 @@
           "thumbnailUrl": "https://i1.ytimg.com/vi/T0Sf9VXPOTk/hqdefault.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-24T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-24-noon-01",
+          "type": "podcast",
+          "title": "Caught With Their Pants Down: When Lying For The Lord Backfired",
+          "summary": "Radio Free Mormon revisits instances where LDS leaders and apologists misrepresented facts.",
+          "source": "Radio Free Mormon",
+          "url": "https://radiofreemormon.org/2026/12/episode-video-2_skeoojqty/",
+          "publishedAt": "2026-12-24T15:26:18.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-24-noon-01.jpg",
+          "audioUrl": "https://media.blubrry.com/mormondiscussions/ins.blubrry.com/mormondiscussions/Caught_With_Their_Pants_Down_When_Lying_For_The_Lord_Backfired.mp3"
+        },
+        {
+          "id": "2026-12-24-noon-02",
+          "type": "video",
+          "title": "How Much Is Access to the Mormon Pulpit Worth? | Mormon News 12.24.26",
+          "summary": "Generally Unquotable reports that The Church of Jesus Christ of Latter-day Saints contributed $1 million to oppose Idaho's Proposition 1.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=huCn63l46AI",
+          "publishedAt": "2026-12-24T16:00:11.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/huCn63l46AI/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-24-noon-03",
+          "type": "article",
+          "title": "'The Book of Mormon' returns to Philadelphia for a one-week run in January",
+          "summary": "PhillyVoice reports the Broadway comedy from the creators of \"South Park\" won nine Tony Awards and will run at the Forrest Theatre from Jan. 26-31.",
+          "source": "PhillyVoice",
+          "url": "https://www.phillyvoice.com/book-of-mormon-philadelphia-2027-forrest-theatre/",
+          "publishedAt": "2026-12-24T15:46:10.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://media.phillyvoice.com/media/images/BookofMormon.2e16d0ba.fill-1200x630-c0.jpg"
+        }
+      ]
     }
   ]
 }
