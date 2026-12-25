@@ -22,6 +22,24 @@
           "thumbnailUrl": "https://i1.ytimg.com/vi/L2QT2RF_yvg/hqdefault.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-25T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-25-noon-01",
+          "type": "video",
+          "title": "What I Believe After Leaving Mormonism | My 13 Articles of Belief",
+          "summary": "Generally Unquotable reports what do I believe after leaving Mormonism?",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=C-9_qNO90NM",
+          "publishedAt": "2026-12-25T16:00:01.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i4.ytimg.com/vi/C-9_qNO90NM/hqdefault.jpg"
+        }
+      ]
     }
   ]
 }
