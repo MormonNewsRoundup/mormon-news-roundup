@@ -22,6 +22,48 @@
           "thumbnailUrl": "https://i1.ytimg.com/vi/DC6Foc9wwws/hqdefault.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-26T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-26-noon-01",
+          "type": "video",
+          "title": "Become a Patreon Saint of The Cultural Hall | Articles of News | Episode 1086",
+          "summary": "The Cultural Hall podcast discussed a mix of Mormon pop culture, church updates, weekend sports recaps, chapel seating rules, and the Affleck family divorce.",
+          "source": "The Cultural Hall",
+          "url": "https://www.youtube.com/watch?v=us6d93EkTnA",
+          "publishedAt": "2026-12-26T17:08:44.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/us6d93EkTnA/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-26-noon-02",
+          "type": "video",
+          "title": "The Book of Abraham's Fake Expert Exposed",
+          "summary": "When experts challenged Joseph Smith's interpretation of the Book of Abraham facsimiles, a seemingly qualified scholar named Robert C. Webb, PhD, came to Mormonism's defense.",
+          "source": "Mormon Discussion Inc.",
+          "url": "https://www.youtube.com/shorts/D1Pqzip1Gmk",
+          "publishedAt": "2026-12-26T16:00:06.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/D1Pqzip1Gmk/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-26-noon-03",
+          "type": "article",
+          "title": "40% of once-active LDS members have left in 25 years, report finds",
+          "summary": "Yahoo reports that a study found 40 percent of once-active members of The Church of Jesus Christ of Latter-day Saints have left over a 25-year period.",
+          "source": "Yahoo",
+          "url": "https://www.yahoo.com/news/us/articles/40-once-active-lds-members-155900776.html",
+          "publishedAt": "2026-12-26T15:59:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://s.yimg.com/lo/mysterio/api/e04f26465d5967242c76459709dea1317695e64ee6212210020735e7b8a7f56f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fnewsnation_articles_600%2F2f8bf370328842ab71cb1073612dca24.jpg_up.jpg"
+        }
+      ]
     }
   ]
 }
