@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-27",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-27T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-27-midnight-01",
+          "type": "video",
+          "title": "Mormon News Roundup Hits 10,000 Subscribers — Are You Subscribed?",
+          "summary": "We did it — the Mormon News Roundup has officially hit 10,000 subscribers!",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/Ez1gsdHYkqQ",
+          "publishedAt": "2026-12-27T17:00:28.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/Ez1gsdHYkqQ/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-27-midnight-02",
+          "type": "video",
+          "title": "Bishop Calls the Church Abuse Hotline: \"You Do Not Have to Report\" #shorts",
+          "summary": "A woman confessed to her bishop (the unpaid leader of a local Mormon congregation) that she had a relationship with a 14-year-old boy.",
+          "source": "Mormon Stories Podcast",
+          "url": "https://www.youtube.com/shorts/HM3C2ja8L9Y",
+          "publishedAt": "2026-12-27T14:45:37.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/HM3C2ja8L9Y/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-27-midnight-03",
+          "type": "article",
+          "title": "Letter: The rebuttal to LDS apostle Bednar’s ‘nutjobs’ comment is self-evident",
+          "summary": "The Salt Lake Tribune published a letter discussing the rebuttal to LDS apostle Bednar's 'nutjobs' comment.",
+          "source": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/opinion/letters/2026/12/27/letter-rebuttal-lds-apostle/",
+          "publishedAt": "2026-12-27T13:01:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.sltrib.com/resizer/v2/IAA7GXJCVZEWLH5TTCZD4SVI2Q.jpg?auth=121f5dfef8d0c5fa51cdafe138d15e8b5e84ba1c9efccfdc32f72a218272fa62&width=1200&height=630&quality=88&smart=true"
+        },
+        {
+          "id": "2026-12-27-midnight-04",
+          "type": "article",
+          "title": "Pew-sitting: The upgrade that isn’t",
+          "summary": "By Common Consent writes in a post that Maybe I got less doctrine while sitting back in the greige glacier, but I definitely think I got a lot more church in those days.",
+          "source": "By Common Consent",
+          "url": "https://bycommonconsent.com/2026/12/27/pew-sitting-the-upgrade-that-isnt/",
+          "publishedAt": "2026-12-27T16:00:51.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i0.wp.com/bycommonconsent.com/wp-content/uploads/2026/12/IMG_9478.jpeg"
+        },
+        {
+          "id": "2026-12-27-midnight-05",
+          "type": "article",
+          "title": "Kirby Smart Put on Notice as ESPN’s Delivers Bold NFL Verdict on BYU Star Ahead of Georgia’s CFP Clash: “Keep an Eye”",
+          "summary": "Yahoo Sports reports that Georgia is preparing for a tough CFP test against BYU, and the Cougars have another storyline grabbing the spotlight.",
+          "source": "Yahoo Sports",
+          "url": "https://sports.yahoo.com/college-football/articles/kirby-smart-put-notice-espn-173426040.html",
+          "publishedAt": "2026-12-27T17:34:26.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://s.yimg.com/lo/mysterio/api/b3e749953fb732fca54d0aa739bbbb59b4c282ecaf343fb04dca4dc1e5a63a68/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fessentiallysports_articles_591%2Fc03723ca9668eb5f768410ab4c6f4a9d.jpg"
+        }
+      ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-27T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-27-noon-01",
+          "type": "article",
+          "title": "Latter-day Saint Linda Kirk Larsen remembered for faith, music and family",
+          "summary": "The Mormon Newscast reports that Linda Kirk Larsen, a lifelong member of The Church of Jesus Christ of Latter-day Saints, died, according to her Legacy obituary.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/linda-kirk-larsen-death-sandy-2026/",
+          "publishedAt": "2026-12-27T19:30:53.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-27-noon-01.jpg"
+        }
+      ]
+    }
+  ]
+}
