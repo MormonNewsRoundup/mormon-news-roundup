@@ -46,6 +46,24 @@
           "thumbnailUrl": "https://wp-media.patheos.com/blogs/sites/186/2016/09/Disapprove.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-28T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-28-noon-01",
+          "type": "article",
+          "title": "How Do We Worship?",
+          "summary": "Times & Seasons writes in a post that I’ve noticed that the sacrament is introduced as the most important part of the service.",
+          "source": "Times & Seasons",
+          "url": "https://timesandseasons.org/index.php/2026/12/how-do-we-worship/",
+          "publishedAt": "2026-12-28T19:00:47.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://timesandseasons.org/wp-content/uploads/2026/12/IMG_5126.jpeg"
+        }
+      ]
     }
   ]
 }
