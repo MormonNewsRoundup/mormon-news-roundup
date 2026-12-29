@@ -9,17 +9,17 @@
         {
           "id": "2026-12-28-midnight-01",
           "type": "video",
-          "title": "How Mormonism Banned Its Own Founders’ Challenge",
-          "summary": "Mormon News Roundup discusses how Apostle Orson Pratt in the 1850s challenged critics to use reason, evidence, and logic regarding the Book of Mormon.",
+          "title": "Su*cide in Mormonism: The “Unforgivable Sin”? | From Sin to Sympathy",
+          "summary": "What does Mormonism actually teach about the eternal fate of someone who dies by su*cide?",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/MQ5lGqYDDTc",
-          "publishedAt": "2026-12-28T05:00:26.000Z",
+          "url": "https://www.youtube.com/watch?v=hYs0j2sCMsk",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/hYs0j2sCMsk/hqdefault.jpg",
+          "publishedAt": "2026-12-29T02:30:06.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i2.ytimg.com/vi/MQ5lGqYDDTc/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-28-midnight-02",
@@ -62,6 +62,18 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://timesandseasons.org/wp-content/uploads/2026/12/IMG_5126.jpeg"
+        },
+        {
+          "id": "2026-12-28-noon-02",
+          "type": "article",
+          "title": "Sienna June Went From Edgy Hippie to Wholesome Mormon to OnlyFans",
+          "summary": "The Blast reports when Sienna June talks about her transformation since starting OnlyFans, the first thing she points to is how unexpected it is.",
+          "source": "The Blast",
+          "url": "https://theblast.com/907165/sienna-june-hippie-mormon-woman-home/",
+          "publishedAt": "2026-12-29T03:42:06.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://media.theblast.com/wp-content/uploads/2026/12/page1_image1-6-960x900.jpeg"
         }
       ]
     }
