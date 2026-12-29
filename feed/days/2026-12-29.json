@@ -22,6 +22,36 @@
           "thumbnailUrl": "https://i2.ytimg.com/vi/AZhkRs4BGl8/hqdefault.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-29T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-29-noon-01",
+          "type": "video",
+          "title": "Why Mormons Leave—and Why Some Feel They Can't | Jeff Strong Response",
+          "summary": "Generally Unquotable released a video responding to Jeff Strong's appearance on the Latter-Day Bridge Builders podcast regarding research on why people leave the Mormon Church.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=A-pIo_3RGQQ",
+          "publishedAt": "2026-12-29T16:00:19.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/A-pIo_3RGQQ/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-29-noon-02",
+          "type": "video",
+          "title": "Mold found in the San Antonio LDS Temple: members asked to fast and pray for relief",
+          "summary": "Mormonish Podcast released a video discussing reports of mold found in the San Antonio LDS Temple and members being asked to fast and pray.",
+          "source": "Mormonish Podcast",
+          "url": "https://www.youtube.com/shorts/TLrrB4cryR8",
+          "publishedAt": "2026-12-29T17:13:27.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/TLrrB4cryR8/hqdefault.jpg"
+        }
+      ]
     }
   ]
 }
