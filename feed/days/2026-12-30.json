@@ -60,6 +60,61 @@
           "thumbnailUrl": "https://i2.ytimg.com/vi/-5aV4wwFQsM/hqdefault.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-30T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-30-noon-01",
+          "type": "video",
+          "title": "I Put Mormonism's AI Apologist on Trial. The Results Shocked Me.",
+          "summary": "What happens when you put two artificial intelligence programs in a room together and have them debate the truth claims of Mormonism?",
+          "source": "Mormon Discussion Inc.",
+          "url": "https://www.youtube.com/watch?v=0-AJXgBt3Is",
+          "publishedAt": "2026-12-30T21:26:24.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/0-AJXgBt3Is/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-30-noon-02",
+          "type": "article",
+          "title": "Those millions of visitors to the Salt Lake LDS Temple will bring how many millions of dollars to Utah?",
+          "summary": "The Salt Lake Tribune reports six months of visitors to the Salt Lake Temple's open house could bring close to half a billion dollars to the state's economy, reports the University of Utah's Gardner Policy Institute.",
+          "source": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/news/2026/12/30/big-crowds-salt-lake-lds-temple/",
+          "publishedAt": "2026-12-30T13:00:01.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.sltrib.com/resizer/v2/AGG4BAJLNVGI7IGVSHHRGEKZXE.jpg?auth=4b99e86c3792d4171b60b402ddf34e29bacd538509150a94e50088e4de92628b&width=1200&height=630&quality=88&smart=true"
+        },
+        {
+          "id": "2026-12-30-noon-03",
+          "type": "podcast",
+          "title": "Is It the Spirit or Your Brain? - LDS Discussions Pt. 87 | Ep. 2260",
+          "summary": "Mormon Stories Podcast explores whether spiritual experiences stem from the spirit or the brain through a scientific lens.",
+          "source": "Mormon Stories Podcast",
+          "url": "https://podcasters.spotify.com/pod/show/mormonstories/episodes/Is-It-the-Spirit-or-Your-Brain----LDS-Discussions-Pt--87--Ep--2260-e3v91es",
+          "publishedAt": "2026-12-30T19:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/41473873/41473873-1774439842873-4051333073691.jpg",
+          "audioUrl": "https://traffic.megaphone.fm/APO3891514530.mp3"
+        },
+        {
+          "id": "2026-12-30-noon-04",
+          "type": "article",
+          "title": "‘The Book of Mormon’ brings mission to Segerstrom Center for the Arts",
+          "summary": "Los Angeles Times reports the nine-time Tony Award winning Best Musical, “The Book of Mormon” opens in Costa Mesa on the Segerstrom Hall stage.",
+          "source": "Los Angeles Times",
+          "url": "https://www.latimes.com/socal/daily-pilot/entertainment/story/2026-12-30/the-book-of-mormon-brings-mission-to-segerstrom-center-for-arts",
+          "publishedAt": "2026-12-30T20:06:51.000Z",
+          "paywalled": true,
+          "tags": [],
+          "thumbnailUrl": "https://ca-times.brightspotcdn.com/dims4/default/be98416/2147483647/strip/true/crop/7394x3882+0+471/resize/1200x630!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F12%2F1a%2Fa28fc7f24dd6b4bc402f9366cf74%2Fphoto-3.jpg"
+        }
+      ]
     }
   ]
 }
