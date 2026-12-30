@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-30",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-30T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-30-midnight-01",
+          "type": "video",
+          "title": "The Mormon First Vision: 3 Historical Contradictions the Church Can’t Ignore",
+          "summary": "The Mormon Church teaches that Joseph Smith’s First Vision is the foundational event of the Restoration.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/d8QIWhC1cKk",
+          "publishedAt": "2026-12-30T05:00:20.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/d8QIWhC1cKk/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-30-midnight-02",
+          "type": "podcast",
+          "title": "Best of 2026: The ‘crisis’ of members leaving the LDS Church",
+          "summary": "Mormon Land reports this much is true: Readers are torn about “Torn.” Eight months after its release, Jeff Strong’s book, “ Torn: Why People We Love Are Leaving the Church and What We Can Learn From Them ,” has its fans and foes.",
+          "source": "Mormon Land",
+          "url": "https://mormonland.podbean.com/e/best-of-2026-the-crisis-of-members-leaving-the-lds-church/",
+          "publishedAt": "2026-12-30T13:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-30-midnight-02.jpg",
+          "audioUrl": "https://mcdn.podbean.com/mf/web/hmqd9wqifpscntsg/mormon_land_12_30_26_rerun9u5mc.mp3"
+        },
+        {
+          "id": "2026-12-30-midnight-03",
+          "type": "podcast",
+          "title": "The Rise and Fall of an American Prophet, Pt. 1",
+          "summary": "RadioWest reports that Author John Turner has a biography of Joseph Smith, and his approach is new in the world of books about Mormonism’s charismatic founder.",
+          "source": "RadioWest",
+          "url": "https://radiowest.kuer.org/podcast/radiowest/2026-12-30/the-rise-and-fall-of-an-american-prophet-pt-1",
+          "publishedAt": "2026-12-30T11:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://npr.brightspotcdn.com/dims4/default/e375b27/2147483647/strip/true/crop/1961x1030+0+46/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F49%2F28%2F26057eb5425eb78cb022700c0e76%2Fjoseph-smith-1-web-photo.jpg",
+          "audioUrl": "https://kuer-od.streamguys1.com/radiowest/20261216150813_298069-rw123026.mp3"
+        },
+        {
+          "id": "2026-12-30-midnight-04",
+          "type": "video",
+          "title": "Does Religion Really Make People Happier and Healthier?",
+          "summary": "Generally Unquotable reports that Does religion really make people happier, healthier and more fulfilled?",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=-5aV4wwFQsM",
+          "publishedAt": "2026-12-30T16:00:15.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/-5aV4wwFQsM/hqdefault.jpg"
+        }
+      ]
+    }
+  ]
+}
