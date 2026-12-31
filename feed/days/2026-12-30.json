@@ -9,17 +9,17 @@
         {
           "id": "2026-12-30-midnight-01",
           "type": "video",
-          "title": "The Mormon First Vision: 3 Historical Contradictions the Church Can’t Ignore",
-          "summary": "The Mormon Church teaches that Joseph Smith’s First Vision is the foundational event of the Restoration.",
+          "title": "The Anatomy of a SECRET: The $110K “Unpaid” Mormon Mission President's Luxury Compensation Package",
+          "summary": "Mormon News Roundup examines the leaked 2006 Mission President’s Handbook and the compensation packages provided to mission presidents.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/d8QIWhC1cKk",
-          "publishedAt": "2026-12-30T05:00:20.000Z",
+          "url": "https://www.youtube.com/watch?v=TbdDRU1O5Yk",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/TbdDRU1O5Yk/hqdefault.jpg",
+          "publishedAt": "2026-12-31T02:30:08.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i1.ytimg.com/vi/d8QIWhC1cKk/hqdefault.jpg"
+          ]
         },
         {
           "id": "2026-12-30-midnight-02",
@@ -113,6 +113,30 @@
           "paywalled": true,
           "tags": [],
           "thumbnailUrl": "https://ca-times.brightspotcdn.com/dims4/default/be98416/2147483647/strip/true/crop/7394x3882+0+471/resize/1200x630!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F12%2F1a%2Fa28fc7f24dd6b4bc402f9366cf74%2Fphoto-3.jpg"
+        },
+        {
+          "id": "2026-12-30-noon-05",
+          "type": "article",
+          "title": "Moving the Mormon Temple and Building a Brand New Island: Our Five Feats of Engineering in 2026",
+          "summary": "Good News Network reports from building a new island in the North Sea to lifting an enormous stadium roof 180 feet into the air, engineers found some remarkable solutions.",
+          "source": "Good News Network",
+          "url": "https://www.goodnewsnetwork.org/moving-the-mormon-temple-and-building-a-brand-new-island-our-five-feats-of-engineering-in-2026/",
+          "publishedAt": "2026-12-30T20:00:07.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.goodnewsnetwork.org/wp-content/uploads/2026/12/credit-%C2%A9-SNAPePhoto-released-via-sbp.jpg"
+        },
+        {
+          "id": "2026-12-30-noon-06",
+          "type": "article",
+          "title": "‘Mormon Wives’ Star Bobbi Althoff’s Ex Hits Back Over Bankrolling Claims",
+          "summary": "Reality Tea reports that Tyler Hawkins responds to Bobbi Althoff’s claim that she supported him financially during their relationship in a video.",
+          "source": "Reality Tea",
+          "url": "https://www.realitytea.com/2026/12/30/bobbi-althoff-ex-tyler-hawkins-financial-support-claims/",
+          "publishedAt": "2026-12-30T17:29:55.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.realitytea.com/wp-content/uploads/sites/6/2026/12/Untitled-Design-2026-12-30T225914.065.png?resize=1200,630"
         }
       ]
     }

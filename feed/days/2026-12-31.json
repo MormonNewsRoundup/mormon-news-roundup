@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-31",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-31-midnight-01",
+          "type": "video",
+          "title": "D&C 132 EXPOSED: 4 Modern Abuse Tactics Hidden in Mormon Scripture",
+          "summary": "Mormon News Roundup examines Doctrine and Covenants 132 and its parallels to modern patterns of intimate partner abuse.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/vuTK1rIQWAE",
+          "publishedAt": "2026-12-31T05:00:23.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/vuTK1rIQWAE/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-31-midnight-02",
+          "type": "article",
+          "title": "Utah, BYU Share Remarkable Feat Against Ranked Teams",
+          "summary": "Yahoo Sports reports the only ranked team to beat either Utah or BYU this season is Utah.The Utes improved to 14-0 and advanced to the College Football Playoff (CFP) semifinals with a 35-18 victory over Miami on Wednesday, Dec. 30.",
+          "source": "Yahoo Sports",
+          "url": "https://sports.yahoo.com/college-football/articles/utah-byu-share-remarkable-feat-084722592.html",
+          "publishedAt": "2026-12-31T08:47:22.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://s.yimg.com/lo/mysterio/api/e27a95de6bfe4940ce938aeb258c6cab77895a127446b7cd098e9abf1a8598ae/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fheavy_214%2Fa1de435587652a1ab9b0f3e6d5f0d405.jpg"
+        },
+        {
+          "id": "2026-12-31-midnight-03",
+          "type": "article",
+          "title": "Church-funded classroom and facility projects completed at two Ugandan schools",
+          "summary": "The Mormon Newscast states that The Church of Jesus Christ of Latter-day Saints funded classroom and facility projects at two schools in Uganda.",
+          "source": "The Mormon Newscast",
+          "url": "https://mormonnewscast.org/uganda-school-projects-bumunji-nabubya/",
+          "publishedAt": "2026-12-31T07:30:54.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://news-africa.churchofjesuschrist.org/media/640x480/*Nabubya6.jpg"
+        }
+      ]
+    }
+  ]
+}
