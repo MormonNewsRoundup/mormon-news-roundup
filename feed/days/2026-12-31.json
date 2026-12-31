@@ -46,6 +46,73 @@
           "thumbnailUrl": "https://news-africa.churchofjesuschrist.org/media/640x480/*Nabubya6.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2026-12-31T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2026-12-31-noon-01",
+          "type": "video",
+          "title": "Mormons Are Building Their Own Social Media Apps | Mormon News Update 12.31.26",
+          "summary": "Generally Unquotable discusses new social media apps by Jacob Hansen and Cameron Mayer, changes to the children and youth program, a biography of Jeffrey R. Holland, and new Primary advisory council appointments.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=z9Pe57vV_FA",
+          "publishedAt": "2026-12-31T16:00:39.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i3.ytimg.com/vi/z9Pe57vV_FA/hqdefault.jpg"
+        },
+        {
+          "id": "2026-12-31-noon-02",
+          "type": "article",
+          "title": "Cutting Edge Latter-day Saint Research, December 2026",
+          "summary": "Times & Seasons writes in a post that there are a lot this month. Evidently all the journals decided to publish an end-of-the-year issue at the same time.",
+          "source": "Times & Seasons",
+          "url": "https://timesandseasons.org/index.php/2026/12/cutting-edge-latter-day-saint-research-december-2026/",
+          "publishedAt": "2026-12-31T10:32:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://mormonnewsroundup.github.io/mormon-news-roundup/feed/images/cards/2026-12-31-noon-02.jpg"
+        },
+        {
+          "id": "2026-12-31-noon-03",
+          "type": "article",
+          "title": "On Resolutions",
+          "summary": "Wheat & Tares writes in a post that for most of my life, I have gamely made resolutions for the new year.",
+          "source": "Wheat & Tares",
+          "url": "https://wheatandtares.org/2026/12/31/on-resolutions/",
+          "publishedAt": "2026-12-31T14:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i0.wp.com/wheatandtares.org/wp-content/uploads/2026/12/erwinbosman-eurasian-tree-sparrow-10622391.jpeg?fit=805%2C1200&ssl=1"
+        },
+        {
+          "id": "2026-12-31-noon-04",
+          "type": "article",
+          "title": "BYU, Georgia prepare for a physical Peach Bowl showdown with a spot in the CFP semifinals at stake",
+          "summary": "Fox 13 reports that Georgia and BYU are set to meet for the first time since 1982, and it's safe to say this one will have more eyes on it as the two battle in the Peach Bowl for a trip to the playoff semifinals.",
+          "source": "Fox 13",
+          "url": "https://www.fox13now.com/sports/byu-cougars/byu-georgia-prepare-for-a-physical-peach-bowl-showdown-with-a-spot-in-the-cfp-semifinals-at-stake",
+          "publishedAt": "2026-12-31T17:30:10.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://ewscripps.brightspotcdn.com/dims4/default/b13b9a3/2147483647/strip/true/crop/6007x3154+0+426/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Fae%2Fc9%2F4dad4d5344a0a3456de8f2996cf2%2Fap26353169665943.jpg"
+        },
+        {
+          "id": "2026-12-31-noon-05",
+          "type": "podcast",
+          "title": "The Rise and Fall of an American Prophet, Pt. 2",
+          "summary": "RadioWest broadcasts an interview with historian John Turner discussing Joseph Smith, the Book of Mormon, and the question of golden plates.",
+          "source": "RadioWest",
+          "url": "https://radiowest.kuer.org/podcast/radiowest/2026-12-31/the-rise-and-fall-of-an-american-prophet-pt-2",
+          "publishedAt": "2026-12-31T11:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://npr.brightspotcdn.com/dims4/default/9f0bf14/2147483647/strip/true/crop/1961x1030+0+46/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fbe%2F8e%2Fc440334943aab56ade142cd19f25%2Fjoseph-smith-2-web-photo.jpg",
+          "audioUrl": "https://kuer-od.streamguys1.com/radiowest/20261216152238_421881-rw123126.mp3"
+        }
+      ]
     }
   ]
 }
