@@ -111,6 +111,30 @@
           "tags": [],
           "thumbnailUrl": "https://npr.brightspotcdn.com/dims4/default/9f0bf14/2147483647/strip/true/crop/1961x1030+0+46/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fbe%2F8e%2Fc440334943aab56ade142cd19f25%2Fjoseph-smith-2-web-photo.jpg",
           "audioUrl": "https://kuer-od.streamguys1.com/radiowest/20261216152238_421881-rw123126.mp3"
+        },
+        {
+          "id": "2026-12-31-noon-06",
+          "type": "article",
+          "title": "Mormon Wives' Jessi Draper and Marciano Brunette Reveal False Positive Pregnancy Test on Christmas",
+          "summary": "E! News reports the Secret Lives of Mormon Wives' Jessi Draper shared a video of the moment she and boyfriend Marciano Brunette learned of her positive pregnancy test, before discovering it was a \"false positive.\".",
+          "source": "E! News",
+          "url": "https://www.eonline.com/news/1439201/mormon-wives-jessi-draper-reveals-false-positive-pregnancy-test",
+          "publishedAt": "2027-01-01T01:00:00.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://akns-images.eonline.com/eol_images/Entire_Site/20261231/c431304e-a96a-466c-b7cf-6069f7d49470_1798764217.jpg?fit=around%7C1200:1200&output-quality=90&crop=1200:1200;center,top"
+        },
+        {
+          "id": "2026-12-31-noon-07",
+          "type": "article",
+          "title": "Utah Supreme Court hands LDS Church another win in Heber temple fight",
+          "summary": "The Salt Lake Tribune reports that Wasatch County and Latter-day Saint officials notch another legal win in favor of a temple project, with a ruling Thursday from the Utah Supreme Court.",
+          "source": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/religion/2026/12/31/utah-supreme-court-dismisses/",
+          "publishedAt": "2026-12-31T20:39:10.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://www.sltrib.com/resizer/v2/ZOF3GHOPHZFSRL73MXTWTBJ7VQ.jpeg?auth=fdc17c0ef275ad649daa4716bef65dfee41414c6e2aaebf7ee7ac98e91465335&width=1200&height=630&quality=88&smart=true"
         }
       ]
     }
