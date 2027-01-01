@@ -22,6 +22,48 @@
           "thumbnailUrl": "https://i3.ytimg.com/vi/VP7CvRxaBGQ/hqdefault.jpg"
         }
       ]
+    },
+    {
+      "name": "noon",
+      "publishedAt": "2027-01-01T17:00:00.000Z",
+      "items": [
+        {
+          "id": "2027-01-01-noon-01",
+          "type": "video",
+          "title": "Why Does the Mormon Church Have Such a Bad Reputation? | FAIR Friday 1.1.27",
+          "summary": "Generally Unquotable discusses media representations of the church.",
+          "source": "Generally Unquotable",
+          "url": "https://www.youtube.com/watch?v=TO41IzvQ46U",
+          "publishedAt": "2027-01-01T16:00:18.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i1.ytimg.com/vi/TO41IzvQ46U/hqdefault.jpg"
+        },
+        {
+          "id": "2027-01-01-noon-02",
+          "type": "article",
+          "title": "President Oaks Begins 2027 with Invitation to Salt Lake Temple Celebration",
+          "summary": "Newsroom.churchofjesuschrist.org reports that President Oaks has issued an invitation to a Salt Lake Temple celebration.",
+          "source": "newsroom.churchofjesuschrist.org",
+          "url": "https://newsroom.churchofjesuschrist.org/article/president-oaks-begins-2027-with-invitation-to-salt-lake-temple-celebration",
+          "publishedAt": "2027-01-01T16:03:53.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://newsroom.churchofjesuschrist.org/media/640x480/president-oaks-2025.jpg"
+        },
+        {
+          "id": "2027-01-01-noon-03",
+          "type": "video",
+          "title": "Her Bishop Said No to a Temple Recommend. Her Husband's Reply... #shorts",
+          "summary": "Mormon Stories Podcast shares a short interview clip about a temple recommend denial.",
+          "source": "Mormon Stories Podcast",
+          "url": "https://www.youtube.com/shorts/I_ZUJV3EbjI",
+          "publishedAt": "2027-01-01T14:45:30.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/I_ZUJV3EbjI/hqdefault.jpg"
+        }
+      ]
     }
   ]
 }
