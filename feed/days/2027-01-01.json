@@ -9,17 +9,17 @@
         {
           "id": "2027-01-01-midnight-01",
           "type": "video",
-          "title": "How Information Control Isolates You: Russell M. Nelson’s “Never Take Counsel” Directive",
-          "summary": "Mormon News Roundup examines LDS President Russell M. Nelson’s 2023 directive to never take counsel from those who do not believe.",
+          "title": "PBS FRONTLINE — The Mormons (2007) | Full Documentary, Part 1 | YouTube EXCLUSIVE!",
+          "summary": "Mormon News Roundup shares a full documentary part one from PBS Frontline examining the history and controversies of the Church of Jesus Christ of Latter-day Saints.",
           "source": "Mormon News Roundup",
-          "url": "https://www.youtube.com/shorts/VP7CvRxaBGQ",
-          "publishedAt": "2027-01-01T05:00:21.000Z",
+          "url": "https://www.youtube.com/watch?v=c-pJLJhTvdk",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/c-pJLJhTvdk/hqdefault.jpg",
+          "publishedAt": "2027-01-02T02:30:10.000Z",
           "paywalled": false,
           "tags": [
             "mormon-news-roundup",
             "own-channel"
-          ],
-          "thumbnailUrl": "https://i3.ytimg.com/vi/VP7CvRxaBGQ/hqdefault.jpg"
+          ]
         }
       ]
     },
@@ -62,6 +62,18 @@
           "paywalled": false,
           "tags": [],
           "thumbnailUrl": "https://i2.ytimg.com/vi/I_ZUJV3EbjI/hqdefault.jpg"
+        },
+        {
+          "id": "2027-01-01-noon-04",
+          "type": "article",
+          "title": "Secret Lives of Mormon Wives star Jessi Draper reveals shock positive pregnancy test",
+          "summary": "Nine.com.au reports it comes just months after her divorce was finalised.",
+          "source": "Nine.com.au",
+          "url": "https://www.nine.com.au/entertainment/celebrity/secret-lives-of-mormon-wives-star-jessi-draper-shock-pregnancy-20270102-p61ppe.html",
+          "publishedAt": "2027-01-01T22:51:05.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://static.ffx.io/images/$zoom_0.9813%2C$multiply_2%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_38/t_crop_custom/c_scale%2Cw_1200%2Cq_88%2Cf_auto/f95b2c4e6e38aa6bca02650be933d1eb7c1674c0a05226a0d00dcc505e197308"
         }
       ]
     }

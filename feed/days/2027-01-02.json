@@ -1,0 +1,39 @@
+{
+  "date": "2027-01-02",
+  "sample": false,
+  "editions": [
+    {
+      "name": "midnight",
+      "publishedAt": "2027-01-02T05:00:00.000Z",
+      "items": [
+        {
+          "id": "2027-01-02-midnight-01",
+          "type": "video",
+          "title": "The Sacred Mormon Data Leak: Did an LDS Apostle Help Tim Ballard Target Wealthy Members?",
+          "summary": "Mormon News Roundup reports that a criminal investigation in Davis County, Utah, raised allegations regarding whether tithing records were violated by someone at the highest levels of LDS leadership.",
+          "source": "Mormon News Roundup",
+          "url": "https://www.youtube.com/shorts/UBIwvAlCh9s",
+          "publishedAt": "2027-01-02T05:00:05.000Z",
+          "paywalled": false,
+          "tags": [
+            "mormon-news-roundup",
+            "own-channel"
+          ],
+          "thumbnailUrl": "https://i2.ytimg.com/vi/UBIwvAlCh9s/hqdefault.jpg"
+        },
+        {
+          "id": "2027-01-02-midnight-02",
+          "type": "article",
+          "title": "Important connections: How can science students talk across divides? BYU professors say universities can help",
+          "summary": "heraldextra.com reports as families gather for the holidays, they often find themselves divided and unyielding on subjects such as climate change, vaccines and AI.",
+          "source": "heraldextra.com",
+          "url": "https://www.heraldextra.com/news/community/2027/jan/02/important-connections-how-can-science-students-talk-across-divides-byu-professors-say-universities-can-help/",
+          "publishedAt": "2027-01-02T14:26:15.000Z",
+          "paywalled": false,
+          "tags": [],
+          "thumbnailUrl": "https://ogden_images.s3.amazonaws.com/www.heraldextra.com/images/2027/01/01081203/Liz-Bailey-photo.jpeg"
+        }
+      ]
+    }
+  ]
+}
